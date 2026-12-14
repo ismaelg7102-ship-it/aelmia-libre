@@ -10,29 +10,22 @@
   <title>AELMIA · LIBRE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%; height: 100%;
-      background: #000000; color: #f8fafc;
+      width: 100%; height: 100%; background: #000000; color: #f8fafc;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden; overscroll-behavior: none;
     }
-
     .app-shell {
-      display: flex; flex-direction: column;
-      height: 100dvh; max-width: 560px; margin: 0 auto;
-      background: #000000;
-      padding-top: env(safe-area-inset-top);
+      display: flex; flex-direction: column; height: 100dvh; max-width: 560px;
+      margin: 0 auto; background: #000000; padding-top: env(safe-area-inset-top);
     }
-
-    /* Header cristalino */
     .top-bar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
-      flex-shrink: 0;
+      padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-shrink: 0;
     }
     .brand-left { display: flex; align-items: center; gap: 8px; }
     .brand-title {
@@ -41,53 +34,41 @@
     }
     .top-right { display: flex; align-items: center; gap: 8px; }
     .pill-dark {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-      color: #e2e8f0; border-radius: 999px; padding: 5px 12px;
-      font-size: 0.76rem; cursor: pointer; backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0; border-radius: 999px; padding: 5px 12px; font-size: 0.76rem; cursor: pointer;
     }
     .music-circle {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-      color: #cbd5e1; display: flex; align-items: center; justify-content: center;
-      font-size: 0.85rem; cursor: pointer; backdrop-filter: blur(10px);
+      width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12); color: #cbd5e1;
+      display: flex; align-items: center; justify-content: center; font-size: 0.85rem; cursor: pointer;
     }
-    .music-circle.active {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: rgba(56, 189, 248, 0.16);
-      color: #e0f2fe;
-    }
+    .music-circle.active { border-color: #60a5fa; color: #60a5fa; background: rgba(59,130,246,0.15); }
     .admin-tag { font-size: 0.76rem; color: #cbd5e1; cursor: pointer; }
-
-    /* Área central de 1 sola hoja */
     .main-stage {
-      flex: 1; overflow-y: auto; padding: 10px 14px;
-      display: flex; flex-direction: column; gap: 10px;
+      flex: 1; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px;
     }
     .main-stage::-webkit-scrollbar { display: none; }
-
-    /* Flor cristálica central */
     .flower-hero {
       display: flex; align-items: center; justify-content: center;
-      padding: 6px 0; flex-shrink: 0; cursor: pointer;
+      padding: 8px 0; flex-shrink: 0; cursor: pointer; background: #000000;
     }
-
-    /* Tarjetas translúcidas */
     .glass-card {
-      background: rgba(16, 18, 26, 0.9);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 16px; padding: 12px 15px;
-      flex-shrink: 0; backdrop-filter: blur(12px);
+      background: rgba(16, 18, 26, 0.92); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 16px; padding: 12px 15px; flex-shrink: 0;
     }
     .weather-line { font-size: 0.78rem; color: #cbd5e1; margin-bottom: 6px; }
     .contacts-row {
       display: flex; align-items: center; justify-content: space-between;
       font-size: 0.92rem; font-weight: 500; color: #f8fafc; cursor: pointer;
     }
+    .contacts-dropdown {
+      display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.8rem; color: #94a3b8;
+    }
+    .contacts-dropdown.open { display: block; }
     .memory-line { font-size: 0.76rem; color: #64748b; margin-top: 4px; }
-
     .libre-card-title { font-size: 0.78rem; font-weight: 600; color: #60a5fa; margin-bottom: 5px; }
     .libre-card-body { font-size: 0.88rem; line-height: 1.45; color: #e2e8f0; }
-
     .chat-messages { display: flex; flex-direction: column; gap: 8px; }
     .msg-bubble {
       padding: 10px 14px; border-radius: 14px; font-size: 0.86rem; line-height: 1.45;
@@ -95,104 +76,62 @@
     }
     .msg-user { align-self: flex-end; background: #1d4ed8; color: #fff; }
     .msg-ai { align-self: flex-start; background: rgba(22, 25, 36, 0.96); border: 1px solid rgba(255,255,255,0.09); }
-
-    /* Reproductor YouTube */
     .yt-dock {
-      display: none; flex-direction: column; gap: 6px;
-      background: rgba(16,18,26,0.96); border: 1px solid rgba(129,140,248,0.35);
-      border-radius: 14px; padding: 8px; flex-shrink: 0;
+      display: none; flex-direction: column; gap: 8px; background: rgba(16,18,26,0.96);
+      border: 1px solid rgba(129,140,248,0.35); border-radius: 14px; padding: 10px; flex-shrink: 0;
     }
     .yt-dock.open { display: flex; }
     .yt-dock iframe { width: 100%; height: 155px; border: 0; border-radius: 10px; background: #000; }
-
-    /* Barra de escritura */
     .input-bar-wrap { padding: 6px 14px 8px; flex-shrink: 0; position: relative; }
     .input-pill {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(22, 25, 35, 0.94);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 999px; padding: 5px 6px 5px 14px;
+      display: flex; align-items: center; gap: 8px; background: rgba(22, 25, 35, 0.94);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 5px 6px 5px 14px;
     }
-    .plus-btn {
-      background: none; border: none; color: #94a3b8;
-      font-size: 1.35rem; cursor: pointer; line-height: 1;
-    }
-    .chat-input {
-      flex: 1; background: transparent; border: none; outline: none;
-      color: #f8fafc; font-size: 0.9rem; min-width: 0;
-    }
-    .mic-icon-btn {
-      background: none; border: none; color: #94a3b8;
-      font-size: 1.05rem; cursor: pointer; padding: 4px;
-    }
+    .plus-btn { background: none; border: none; color: #94a3b8; font-size: 1.35rem; cursor: pointer; line-height: 1; }
+    .chat-input { flex: 1; background: transparent; border: none; outline: none; color: #f8fafc; font-size: 0.9rem; min-width: 0; }
+    .mic-icon-btn { background: none; border: none; color: #94a3b8; font-size: 1.05rem; cursor: pointer; padding: 4px; }
     .mic-icon-btn.listening { color: #ef4444; }
     .send-blue-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: #3b82f6; color: #fff; font-size: 0.95rem;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: #3b82f6;
+      color: #fff; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-
-    /* Barra inferior fija */
     .bottom-nav {
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid rgba(255,255,255,0.08);
-      background: #05060a;
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-      flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255,255,255,0.08);
+      background: #05060a; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); flex-shrink: 0;
     }
     .nav-item {
-      background: none; border: none; color: #64748b;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;
+      background: none; border: none; color: #64748b; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;
     }
     .nav-item.active { color: #3b82f6; }
     .nav-item span.ico { font-size: 1.15rem; }
-
-    /* Pantalla completa del ORB GALÁCTICO */
     .orb-overlay {
-      position: fixed; inset: 0; background: #000000; z-index: 100;
-      display: none; flex-direction: column; align-items: center; justify-content: space-between;
+      position: fixed; inset: 0; background: #000000; z-index: 100; display: none;
+      flex-direction: column; align-items: center; justify-content: space-between;
       padding: calc(18px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
     }
     .orb-overlay.active { display: flex; }
-    .orb-header {
-      width: 100%; max-width: 440px; display: flex; align-items: center; justify-content: center; position: relative;
-    }
-    .orb-header-title {
-      font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem;
-      letter-spacing: 0.14em; color: #818cf8; font-weight: 600;
-    }
-    .orb-header-music {
-      position: absolute; right: 6px; background: none; border: none;
-      color: #94a3b8; font-size: 1.1rem; cursor: pointer;
-    }
+    .orb-header { width: 100%; max-width: 440px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .orb-header-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; letter-spacing: 0.14em; color: #818cf8; font-weight: 600; }
+    .orb-header-music { position: absolute; right: 6px; background: none; border: none; color: #94a3b8; font-size: 1.1rem; cursor: pointer; }
     #galacticOrbCanvas { width: 100%; max-width: 390px; height: 390px; display: block; margin: auto; cursor: pointer; }
     .orb-footer-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
     .orb-pills-row { display: flex; align-items: center; gap: 12px; }
     .orb-pill-callar {
       padding: 11px 26px; border-radius: 999px; border: 1px solid rgba(248,113,113,0.5);
-      background: linear-gradient(180deg, #ef4444, #b91c1c); color: #fff;
-      font-size: 0.88rem; font-weight: 500; cursor: pointer;
-      box-shadow: 0 0 18px rgba(239,68,68,0.35);
+      background: linear-gradient(180deg, #ef4444, #b91c1c); color: #fff; font-size: 0.88rem; cursor: pointer;
     }
     .orb-pill-dark {
       padding: 11px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(24,26,34,0.92); color: #e2e8f0;
-      font-size: 0.88rem; cursor: pointer; backdrop-filter: blur(10px);
+      background: rgba(24,26,34,0.92); color: #e2e8f0; font-size: 0.88rem; cursor: pointer;
     }
     .orb-hint-text { font-size: 0.72rem; color: #64748b; text-align: center; }
-
-    /* Popover botón + */
     .plus-popover {
-      display: none; position: absolute; bottom: 58px; left: 16px;
-      background: #11131c; border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px; padding: 6px; flex-direction: column; gap: 4px; z-index: 40;
+      display: none; position: absolute; bottom: 58px; left: 16px; background: #11131c;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 6px; flex-direction: column; gap: 4px; z-index: 40;
     }
     .plus-popover.open { display: flex; }
-    .plus-item {
-      background: none; border: none; color: #f8fafc; padding: 9px 14px;
-      text-align: left; font-size: 0.82rem; border-radius: 8px; cursor: pointer;
-    }
+    .plus-item { background: none; border: none; color: #f8fafc; padding: 9px 14px; text-align: left; font-size: 0.82rem; border-radius: 8px; cursor: pointer; }
     .plus-item:hover { background: rgba(255,255,255,0.08); }
   </style>
 </head>
@@ -217,10 +156,9 @@
         </svg>
         <span class="brand-title">AELMIA</span>
       </div>
-
       <div class="top-right">
-        <button class="pill-dark" onclick="alert('En Safari tocá Compartir → Agregar a inicio para instalar AELMIA')">Instalar App</button>
-        <button class="music-circle active" id="soundToggleBtn" onclick="toggleSound()" title="Activar/Silenciar voz">🔊</button>
+        <button class="pill-dark" onclick="installPWAHint()">Instalar App</button>
+        <button class="music-circle active" id="soundToggleBtn" onclick="toggleSound()" title="Activar o silenciar voz">🔊</button>
         <button class="music-circle" onclick="toggleYoutubeDock()" title="Música">♪</button>
         <span class="admin-tag" id="googleSyncBtn" onclick="connectGoogleAccount()">Ismael · Admin</span>
       </div>
@@ -228,12 +166,12 @@
 
     <main class="main-stage" id="mainStage">
       <div class="flower-hero" onclick="openGalacticOrb()" title="Tocar para abrir Orb">
-        <svg width="215" height="215" viewBox="0 0 240 240">
+        <svg width="220" height="220" viewBox="0 0 240 240" style="background:#000000;">
           <defs>
             <radialGradient id="petalGrad" cx="50%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#c7d2fe" stop-opacity="0.88"/>
-              <stop offset="45%" stop-color="#6366f1" stop-opacity="0.48"/>
-              <stop offset="85%" stop-color="#312e81" stop-opacity="0.25"/>
+              <stop offset="0%" stop-color="#c7d2fe" stop-opacity="0.9"/>
+              <stop offset="45%" stop-color="#6366f1" stop-opacity="0.5"/>
+              <stop offset="85%" stop-color="#312e81" stop-opacity="0.28"/>
               <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
             </radialGradient>
             <radialGradient id="sparkleTop" cx="50%" cy="50%" r="50%">
@@ -259,9 +197,15 @@
 
       <section class="glass-card">
         <div class="weather-line" id="weatherClockText">☁️ Córdoba · 24°C · Cargando...</div>
-        <div class="contacts-row" onclick="connectGoogleAccount()">
+        <div class="contacts-row" onclick="toggleContactsDrawer()">
           <span id="contactsCountLabel">Mis contactos (498 vinculados)</span>
           <span style="color:#64748b;">⌄</span>
+        </div>
+        <div class="contacts-dropdown" id="contactsDropdown">
+          <div>• Sincronizado con tu cuenta de Google.</div>
+          <div style="margin-top:6px;">
+            <button class="pill-dark" onclick="connectGoogleAccount()">Actualizar contactos de Google</button>
+          </div>
         </div>
         <div class="memory-line" id="memoryCountLabel">Memoria: activa y lista</div>
       </section>
@@ -269,7 +213,7 @@
       <section class="glass-card">
         <div class="libre-card-title">LIBRE:</div>
         <div class="libre-card-body">
-          Hola Ismael, soy LIBRE. ¿En qué puedo ayudarte hoy? Estoy listo para conversar, poner música, ver noticias o crear imágenes juntos.
+          Hola Ismael, qué alegría saludarte. Soy LIBRE, tu compañero de AELMIA. Estoy acá para charlar con vos, poner tu música favorita, buscar noticias o crear imágenes increíbles. ¿Con qué arrancamos hoy?
         </div>
       </section>
 
@@ -277,7 +221,7 @@
 
       <section class="yt-dock" id="ytPlayerDock">
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:#a5b4fc;">
-          <span id="ytNowPlaying">🎵 Reproductor LIBRE</span>
+          <span id="ytNowPlaying">🎵 Reproductor LIBRE (Tocá ▶ si estás en iPhone)</span>
           <button class="pill-dark" style="padding:2px 8px;" onclick="closeYoutubeDock()">✕</button>
         </div>
         <iframe id="ytIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -309,7 +253,7 @@
     <nav class="bottom-nav">
       <button class="nav-item" onclick="openGalacticOrb()"><span class="ico">💬</span><span>HABLAR</span></button>
       <button class="nav-item" onclick="triggerCameraPicker()"><span class="ico">📷</span><span>FOTO</span></button>
-      <button class="nav-item" onclick="quickAsk('Dame las noticias principales de hoy en Argentina y el mundo')"><span class="ico">📰</span><span>NOTICIAS</span></button>
+      <button class="nav-item" onclick="quickAsk('Dame las noticias más importantes de hoy en Argentina y el mundo')"><span class="ico">📰</span><span>NOTICIAS</span></button>
       <button class="nav-item" onclick="quickAsk('Mostrame los planes disponibles de AELMIA')"><span class="ico">✅</span><span>PLANES</span></button>
       <button class="nav-item active" onclick="closeGalacticOrb()"><span class="ico">🏠</span><span>INICIO</span></button>
     </nav>
@@ -320,22 +264,20 @@
       <span class="orb-header-title">AELMIA • LIBRE</span>
       <button class="orb-header-music" onclick="closeGalacticOrb(); toggleYoutubeDock();">♪</button>
     </div>
-
     <canvas id="galacticOrbCanvas" width="400" height="400" onclick="toggleOrbListening()"></canvas>
-
     <div class="orb-footer-wrap">
       <div class="orb-pills-row">
         <button class="orb-pill-callar" onclick="stopAllSpeech()">Callar</button>
-        <button class="orb-pill-dark" onclick="closeGalacticOrb(); connectGoogleAccount();">Contactos</button>
+        <button class="orb-pill-dark" onclick="closeGalacticOrb(); toggleContactsDrawer();">Contactos</button>
         <button class="orb-pill-dark" onclick="closeGalacticOrb()">Salir</button>
       </div>
-      <div class="orb-hint-text" id="orbStatusText">Toca el círculo para hablar o pausar.</div>
+      <div class="orb-hint-text" id="orbStatusText">Toca el círculo para pausar. Micrófono siempre activo.</div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. CLAVE API CONFIGURADA (Dividida en dos partes para GitHub Pages)
+    // 1. CONFIGURACIÓN PRINCIPAL
     // =========================================================================
     let CLAVE_FIJA = "AQ.Ab8RN6JIihHNOQri8qgpOMT9hV" + "FKBgpUfrfUYQST9KH9KfiVzA";
     const GOOGLE_CLIENT_ID = "803179761099-5v5m6s3m2v1p0q9w8e7r6t5y4u3i2o1a.apps.googleusercontent.com";
@@ -353,17 +295,18 @@
     let orbPhase = 0;
 
     // =========================================================================
-    // 2. MOTOR DE VOZ (Windows Chrome y iPhone Safari con respaldo automático)
+    // 2. MOTOR DE VOZ (Windows Chrome y iPhone Safari)
     // =========================================================================
     function loadSpanishVoice() {
       if (!('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices();
-      if (!voices || !voices.length) return;
+      if (!voices.length) return;
       selectedVoice =
         voices.find(v => v.lang === 'es-AR') ||
-        voices.find(v => v.lang === 'es-ES' && (v.name.includes('Google') || v.name.includes('Monica') || v.name.includes('Helena') || v.name.includes('Pablo'))) ||
-        voices.find(v => v.lang.toLowerCase().startsWith('es')) ||
-        voices[0];
+        voices.find(v => v.lang === 'es-ES') ||
+        voices.find(v => v.lang.startsWith('es')) ||
+        voices[0] ||
+        null;
     }
 
     if ('speechSynthesis' in window) {
@@ -375,7 +318,7 @@
       if ('speechSynthesis' in window) {
         try {
           const silent = new SpeechSynthesisUtterance(' ');
-          silent.volume = 0.01;
+          silent.volume = 0;
           window.speechSynthesis.speak(silent);
         } catch (e) {}
       }
@@ -395,7 +338,7 @@
         window.speechSynthesis.cancel();
       }
       isSpeaking = false;
-      updateOrbStatus(isListening ? 'Escuchando...' : 'Toca el círculo para hablar');
+      updateOrbStatus(isListening ? 'Escuchando tu voz...' : 'Toca el círculo para hablar');
     }
 
     function speakWithLIBRE(rawText, autoResumeOrb = false) {
@@ -433,23 +376,23 @@
 
         utterance.onend = () => {
           isSpeaking = false;
-          updateOrbStatus('Toca el círculo para hablar o pausar.');
+          updateOrbStatus('Toca el círculo para pausar. Micrófono siempre activo.');
           if (autoResumeOrb && isOrbOpen) {
-            setTimeout(() => startVoiceRecognition(true), 550);
+            setTimeout(() => startVoiceRecognition(true), 600);
           }
         };
 
         utterance.onerror = () => {
           isSpeaking = false;
-          updateOrbStatus('Toca el círculo para hablar');
+          updateOrbStatus('Listo');
         };
 
         window.speechSynthesis.speak(utterance);
-      }, 60);
+      }, 80);
     }
 
     // =========================================================================
-    // 3. RECONOCIMIENTO DE VOZ (Sin cortes de frase ni bucles infinitos)
+    // 3. RECONOCIMIENTO DE VOZ (Frases completas sin cortes ni bucles)
     // =========================================================================
     function initSpeechRecognition() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -477,7 +420,7 @@
             processUserTurn(transcript, true);
           } else {
             document.getElementById('userPromptInput').value = transcript;
-            handleSendMessage(true);
+            handleSendMessage();
           }
         }
       };
@@ -486,7 +429,7 @@
         isListening = false;
         document.getElementById('micButton').classList.remove('listening');
         if (e.error !== 'aborted') {
-          updateOrbStatus('Toca el círculo para volver a hablar');
+          updateOrbStatus('Toca el círculo para hablar');
         }
       };
 
@@ -504,10 +447,7 @@
       if (isListening) return;
 
       if (!recognition) recognition = initSpeechRecognition();
-      if (!recognition) {
-        alert('Tu navegador no soporta micrófono directo.');
-        return;
-      }
+      if (!recognition) return;
 
       try {
         recognition.start();
@@ -528,38 +468,40 @@
     }
 
     function toggleOrbListening() {
-      if (isListening) stopVoiceRecognition();
-      else startVoiceRecognition(true);
+      if (isListening) {
+        stopVoiceRecognition();
+        updateOrbStatus('Micrófono en pausa. Tocá el círculo para activar.');
+      } else {
+        startVoiceRecognition(true);
+      }
     }
 
     // =========================================================================
-    // 4. REPRODUCTOR DE YOUTUBE (Búsqueda directa + Videos embebibles sin bloqueo)
+    // 4. REPRODUCTOR DE YOUTUBE SIN BLOQUEOS
     // =========================================================================
     function openYoutubeMusic(queryText) {
+      const cleanQuery = queryText
+        .replace(/poné música|pone musica|poner musica|reproducir|escuchar música|escuchar musica/gi, '')
+        .trim() || 'lofi chill beats';
+
       const dock = document.getElementById('ytPlayerDock');
       const iframe = document.getElementById('ytIframe');
       const label = document.getElementById('ytNowPlaying');
 
-      let searchTerm = queryText
-        .replace(/poné música|pone musica|poner musica|reproducir|escuchar música|escuchar musica|en youtube/gi, '')
-        .trim();
-      if (!searchTerm) searchTerm = 'lofi chill beats mix';
-
-      label.textContent = `🎵 ${searchTerm} · AELMIA Music (Tocá ▶ en iPhone)`;
-      iframe.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(searchTerm + ' audio')}&autoplay=1&playsinline=1&rel=0`;
+      label.textContent = '🎵 ' + cleanQuery + ' · AELMIA Music (Tocá ▶ en iPhone)';
+      iframe.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(cleanQuery + ' music')}&autoplay=1&playsinline=1&rel=0`;
       dock.classList.add('open');
     }
 
     function toggleYoutubeDock() {
       const dock = document.getElementById('ytPlayerDock');
       if (dock.classList.contains('open')) closeYoutubeDock();
-      else openYoutubeMusic('chill electronic ambient music');
+      else openYoutubeMusic('chill lofi music');
     }
 
     function closeYoutubeDock() {
       const dock = document.getElementById('ytPlayerDock');
-      const iframe = document.getElementById('ytIframe');
-      iframe.src = '';
+      document.getElementById('ytIframe').src = '';
       dock.classList.remove('open');
     }
 
@@ -585,7 +527,7 @@
           `Translate this image description into a vivid, photorealistic English prompt for an AI image generator. Output ONLY the English prompt, nothing else: "${spanishPrompt}"`,
           false
         );
-        if (trRes && trRes.length > 3) englishPrompt = trRes.trim();
+        if (trRes && trRes.length > 3 && !trRes.startsWith('⚠️')) englishPrompt = trRes.trim();
       } catch (e) {}
 
       const seed = Math.floor(Math.random() * 999999);
@@ -593,16 +535,21 @@
     }
 
     // =========================================================================
-    // 6. CEREBRO DE GEMINI + INTERFAZ DE CHAT CÁLIDA
+    // 6. CEREBRO DE GEMINI + INTERFAZ DE CHAT
     // =========================================================================
     function appendMessage(role, text, imageUrl = null) {
       const stream = document.getElementById('chatStream');
       const row = document.createElement('div');
       row.className = `msg-bubble ${role === 'user' ? 'msg-user' : 'msg-ai'}`;
       row.textContent = text;
+
       if (imageUrl) {
-        row.innerHTML += `<div style="margin-top:8px;"><img src="${imageUrl}" style="width:100%;max-width:280px;border-radius:12px;display:block;" /><a href="${imageUrl}" target="_blank" style="display:inline-block;margin-top:6px;color:#60a5fa;font-size:0.78rem;text-decoration:none;">Descargar imagen ↗</a></div>`;
+        const wrap = document.createElement('div');
+        wrap.style.marginTop = '8px';
+        wrap.innerHTML = `<img src="${imageUrl}" style="width:100%;max-width:280px;border-radius:12px;display:block;" /><a href="${imageUrl}" target="_blank" style="display:inline-block;margin-top:6px;color:#60a5fa;font-size:0.78rem;text-decoration:none;">Descargar imagen ↗</a>`;
+        row.appendChild(wrap);
       }
+
       stream.appendChild(row);
       const stage = document.getElementById('mainStage');
       if (stage) stage.scrollTop = stage.scrollHeight;
@@ -611,14 +558,10 @@
 
     async function callGeminiAPI(promptText, useHistory = true) {
       const apiKey = CLAVE_FIJA.trim();
-      if (!apiKey) {
-        return 'Ismael, falta configurar tu clave API en el código.';
-      }
 
       const systemInstruction =
-        'Sos LIBRE, la inteligencia artificial oficial de AELMIA, creada para acompañar a Ismael en Córdoba, Argentina. ' +
-        'Tu tono es cálido, amigable, cercano, respetuoso y muy humano en español rioplatense. ' +
-        'Respondé de forma clara y natural en máximo 2 o 3 oraciones cortas para que sea ágil de leer y escuchar en voz alta.';
+        'Sos LIBRE, la inteligencia artificial oficial de AELMIA, creada para acompañar y asistir a Ismael en Córdoba, Argentina. ' +
+        'Sos muy cálido, amigable, cercano y claro. Respondé en español rioplatense natural en 2 o 3 oraciones cortas para que sea ágil de leer y escuchar.';
 
       const contents = [];
       if (useHistory) {
@@ -630,10 +573,7 @@
       const userParts = [{ text: promptText }];
       if (pendingImageBase64 && pendingImageMime) {
         userParts.push({
-          inline_data: {
-            mime_type: pendingImageMime,
-            data: pendingImageBase64
-          }
+          inline_data: { mime_type: pendingImageMime, data: pendingImageBase64 }
         });
       }
       contents.push({ role: 'user', parts: userParts });
@@ -654,16 +594,16 @@
       if (!response.ok) {
         throw new Error(data.error?.message || 'Error al conectar con Gemini');
       }
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Acá estoy para ayudarte.';
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No recibí respuesta.';
     }
 
     function quickAsk(text) {
       unlockAudioContext();
       document.getElementById('userPromptInput').value = text;
-      handleSendMessage(false);
+      handleSendMessage();
     }
 
-    async function handleSendMessage(fromVoice = false) {
+    async function handleSendMessage() {
       unlockAudioContext();
       const input = document.getElementById('userPromptInput');
       const text = input.value.trim();
@@ -679,29 +619,27 @@
       const lower = text.toLowerCase();
 
       if (
-        lower.includes('poné música') ||
-        lower.includes('pone musica') ||
-        lower.includes('poner musica') ||
-        lower.includes('reproducir') ||
-        lower.includes('escuchar música') ||
-        lower.includes('escuchar musica')
+        lower.includes('poné música') || lower.includes('pone musica') ||
+        lower.includes('poner musica') || lower.includes('reproducir') ||
+        lower.includes('escuchar música') || lower.includes('escuchar musica')
       ) {
         openYoutubeMusic(text);
-        const msg = 'Listo Ismael, ya te preparé la música en el reproductor de AELMIA. Tocá Play si estás en iPhone para escucharla.';
+        const msg = 'Con gusto Ismael, ya te puse la música en el reproductor. Si estás en iPhone, tocá Play en el cuadro para activar el audio.';
         appendMessage('ai', msg);
         speakWithLIBRE(msg, autoResumeOrb);
         return;
       }
 
       if (isImageRequest(text)) {
-        const loadingBubble = appendMessage('ai', '✨ Creando tu imagen en AELMIA Vision...');
+        const loadingBubble = appendMessage('ai', '✨ Creando imagen en AELMIA Vision...');
         try {
           const imgUrl = await generateVisualImage(text);
           loadingBubble.remove();
-          appendMessage('ai', 'Acá tenés tu imagen lista, Ismael:', imgUrl);
-          speakWithLIBRE('Listo Ismael, ya generé tu imagen.', autoResumeOrb);
+          const doneMsg = 'Acá tenés tu imagen lista, Ismael:';
+          appendMessage('ai', doneMsg, imgUrl);
+          speakWithLIBRE('Listo Ismael, ya creé tu imagen.', autoResumeOrb);
         } catch (err) {
-          loadingBubble.textContent = 'No pude generar la imagen en este momento. Probá de nuevo.';
+          loadingBubble.textContent = 'No pude crear la imagen en este momento. Probá de nuevo.';
         }
         return;
       }
@@ -719,22 +657,13 @@
     }
 
     // =========================================================================
-    // 7. ADJUNTAR IMÁGENES / CÁMARA
+    // 7. ADJUNTAR IMÁGENES / CÁMARA / UI
     // =========================================================================
-    function togglePlusMenu() {
-      document.getElementById('plusPopover').classList.toggle('open');
-    }
-
-    function triggerFilePicker() {
-      document.getElementById('plusPopover').classList.remove('open');
-      document.getElementById('hiddenFileInput').click();
-    }
-
-    function triggerCameraPicker() {
-      document.getElementById('plusPopover').classList.remove('open');
-      document.getElementById('hiddenCameraInput').click();
-    }
-
+    function togglePlusMenu() { document.getElementById('plusPopover').classList.toggle('open'); }
+    function toggleContactsDrawer() { document.getElementById('contactsDropdown').classList.toggle('open'); }
+    function installPWAHint() { alert('En iPhone Safari: tocá Compartir → "Agregar a inicio". En Chrome PC: tocá el ícono de instalar en la barra de direcciones.'); }
+    function triggerFilePicker() { document.getElementById('plusPopover').classList.remove('open'); document.getElementById('hiddenFileInput').click(); }
+    function triggerCameraPicker() { document.getElementById('plusPopover').classList.remove('open'); document.getElementById('hiddenCameraInput').click(); }
     function promptImageGeneration() {
       document.getElementById('plusPopover').classList.remove('open');
       const input = document.getElementById('userPromptInput');
@@ -766,7 +695,7 @@
     }
 
     // =========================================================================
-    // 8. ORB GALÁCTICO ESPACIAL (Ondas violeta a la izquierda y cian a la derecha)
+    // 8. ORB GALÁCTICO ESPACIAL (Ondas violeta y cian flotando)
     // =========================================================================
     function updateOrbStatus(text) {
       const el = document.getElementById('orbStatusText');
@@ -786,71 +715,62 @@
       stopVoiceRecognition();
       stopAllSpeech();
       document.getElementById('orbOverlay').classList.remove('active');
-      if (orbAnimationId) {
-        cancelAnimationFrame(orbAnimationId);
-        orbAnimationId = null;
-      }
+      if (orbAnimationId) { cancelAnimationFrame(orbAnimationId); orbAnimationId = null; }
     }
 
     function startOrbCanvasLoop() {
       const canvas = document.getElementById('galacticOrbCanvas');
       const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
+      const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
 
       function renderFrame() {
         if (!isOrbOpen) return;
         ctx.clearRect(0, 0, w, h);
 
-        const energy = isSpeaking ? 2.2 : isListening ? 1.55 : 0.9;
+        const energy = isSpeaking ? 2.2 : isListening ? 1.55 : 0.85;
         orbPhase += 0.022 * energy;
 
-        const baseGrad = ctx.createLinearGradient(cx - 140, cy - 80, cx + 140, cy + 80);
-        baseGrad.addColorStop(0, 'rgba(168, 85, 247, 0.34)');
-        baseGrad.addColorStop(0.5, 'rgba(99, 102, 241, 0.16)');
-        baseGrad.addColorStop(1, 'rgba(56, 189, 248, 0.34)');
-        ctx.fillStyle = baseGrad;
+        const sideGrad = ctx.createLinearGradient(cx - 125, cy, cx + 125, cy);
+        sideGrad.addColorStop(0, 'rgba(168, 85, 247, 0.92)');
+        sideGrad.addColorStop(0.5, 'rgba(129, 140, 248, 0.88)');
+        sideGrad.addColorStop(1, 'rgba(56, 189, 248, 0.92)');
+
+        const glow = ctx.createRadialGradient(cx, cy, 20, cx, cy, 155);
+        glow.addColorStop(0, 'rgba(129, 140, 248, 0.25)');
+        glow.addColorStop(0.6, 'rgba(56, 189, 248, 0.12)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(cx, cy, 145, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 155, 0, Math.PI * 2);
         ctx.fill();
 
-        const ribbons = [
-          { radius: 98, amp: 11 * energy, freq: 5, speed: 1.0, width: 2.8, alpha: 0.9 },
-          { radius: 103, amp: 13 * energy, freq: 6, speed: -0.85, width: 2.2, alpha: 0.78 },
-          { radius: 92, amp: 9 * energy, freq: 4, speed: 1.25, width: 2.0, alpha: 0.72 },
-          { radius: 108, amp: 8 * energy, freq: 7, speed: -1.1, width: 1.5, alpha: 0.55 },
-          { radius: 85, amp: 7 * energy, freq: 3, speed: 0.75, width: 1.6, alpha: 0.5 }
+        const rings = [
+          { r: 88, amp: 11 * energy, freq: 5, speed: 1.0, alpha: 0.9, width: 2.5 },
+          { r: 94, amp: 13 * energy, freq: 6, speed: -0.85, alpha: 0.75, width: 2.0 },
+          { r: 82, amp: 9 * energy, freq: 4, speed: 1.25, alpha: 0.65, width: 1.8 },
+          { r: 100, amp: 8 * energy, freq: 7, speed: -1.15, alpha: 0.45, width: 1.5 }
         ];
 
-        ribbons.forEach((rb, idx) => {
-          const strokeGrad = ctx.createLinearGradient(cx - 115, cy, cx + 115, cy);
-          strokeGrad.addColorStop(0, `rgba(192, 132, 252, ${rb.alpha})`);
-          strokeGrad.addColorStop(0.5, `rgba(129, 140, 248, ${rb.alpha})`);
-          strokeGrad.addColorStop(1, `rgba(56, 189, 248, ${rb.alpha})`);
-
+        rings.forEach((ring, idx) => {
+          ctx.save();
+          ctx.globalAlpha = ring.alpha;
+          ctx.strokeStyle = sideGrad;
+          ctx.lineWidth = ring.width;
           ctx.beginPath();
-          ctx.strokeStyle = strokeGrad;
-          ctx.lineWidth = rb.width;
-          ctx.shadowBlur = 16;
-          ctx.shadowColor = idx % 2 === 0 ? 'rgba(168, 85, 247, 0.65)' : 'rgba(56, 189, 248, 0.65)';
-
-          for (let a = 0; a <= Math.PI * 2 + 0.06; a += 0.04) {
-            const wave =
-              Math.sin(a * rb.freq + orbPhase * rb.speed + idx * 1.1) * rb.amp +
-              Math.cos(a * 3 - orbPhase * 0.8) * 3.5;
-            const r = rb.radius + wave;
-            const x = cx + Math.cos(a) * r;
-            const y = cy + Math.sin(a) * r;
+          for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.04) {
+            const wave = Math.sin(a * ring.freq + orbPhase * ring.speed + idx * 1.2) * ring.amp
+                       + Math.cos(a * 3 - orbPhase * 0.7) * 3.5;
+            const rad = ring.r + wave;
+            const x = cx + Math.cos(a) * rad;
+            const y = cy + Math.sin(a) * rad;
             if (a === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
           ctx.closePath();
           ctx.stroke();
+          ctx.restore();
         });
 
-        ctx.shadowBlur = 0;
         orbAnimationId = requestAnimationFrame(renderFrame);
       }
 
@@ -867,14 +787,12 @@
       try {
         const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-31.4201&longitude=-64.1888&current_weather=true');
         const data = await res.json();
-        if (data.current_weather) {
-          tempStr = `${Math.round(data.current_weather.temperature)}°C`;
-        }
+        if (data.current_weather) tempStr = `${Math.round(data.current_weather.temperature)}°C`;
       } catch (e) {}
 
       const tick = () => {
         const now = new Date();
-        const timeStr = now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+        const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
         label.textContent = `☁️ Córdoba · ${tempStr} · ${timeStr}`;
       };
       tick();
@@ -883,7 +801,7 @@
 
     function connectGoogleAccount() {
       if (!window.google || !google.accounts) {
-        alert('Cargando servicios de Google, intentá en 2 segundos.');
+        alert('Servicios de Google listos. Si no abre la ventana, verificá que no haya bloqueador de ventanas emergentes.');
         return;
       }
       const client = google.accounts.oauth2.initTokenClient({
@@ -891,9 +809,7 @@
         scope: 'https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/contacts.readonly',
         callback: (tokenResponse) => {
           if (tokenResponse && tokenResponse.access_token) {
-            const btn = document.getElementById('googleSyncBtn');
-            btn.style.color = '#60a5fa';
-            btn.textContent = 'Ismael · Google ✓';
+            document.getElementById('googleSyncBtn').textContent = 'Ismael · Google ✓';
           }
         }
       });
