@@ -210,7 +210,8 @@ nav b {
   display: none;
 }
 #barraMusicaFlotante.abierta {
-  display: block;
+  display: flex;
+  flex-direction: column;
 }
 /* ESTADO OCULTO: tarjeta invisible mientras audio y video siguen corriendo por dentro */
 #barraMusicaFlotante.modo-oculto {
@@ -1686,16 +1687,25 @@ footer {
   display: none !important;
 }
 #btnPlayMusica {
-  background: #00e5ff;
-  color: #000;
-  border: none;
-  padding: 12px 16px;
-  border-radius: 22px;
+  background: linear-gradient(135deg, #00e5ff, #3e6ae1);
+  color: #020814;
+  border: 1px solid rgba(125, 243, 255, 0.75);
+  padding: 13px 16px;
+  border-radius: 16px;
   font-size: 14px;
   font-weight: 800;
+  letter-spacing: 0.3px;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 10px;
   cursor: pointer;
+  display: block;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+}
+#btnPlayMusica.sonando {
+  background: rgba(255, 255, 255, 0.08);
+  color: #7df3ff;
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
 }
 .memoriaBar {
   display: flex;
@@ -1745,7 +1755,7 @@ footer {
     <div id="ytPlayer"></div>
   </div>
   <div class="ytPanelUI">
-    <button id="btnPlayMusica" onclick="togglePlayMusica()" style="display:none">▶ TOCÁ PARA QUE SUENE</button>
+    <button id="btnPlayMusica" onclick="activarSonidoYTDesdeBoton()" style="display:none">▶️ TOCÁ PARA QUE SUENE</button>
     <div class="ytControlesBasicos">
       <button class="btnCtrlYT" onclick="anteriorMusica()" title="Anterior" aria-label="Anterior">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
@@ -1774,7 +1784,7 @@ footer {
     <div class="orbSoloBrand">AELMIA • LIBRE</div>
     <button id="btnNotaMusicaOrb" onclick="toggleBarraMusica()" title="Abrir o esconder reproductor de YouTube" aria-label="Música">♪</button>
   </div>
-  <div class="orbCanvasStage" id="orbSoloEl" onclick="callarOrb()" title="Tocá para callar y volver a escuchar">
+  <div class="orbCanvasStage" id="orbSoloEl" onclick="tocarOrbEnModoSolo()" title="Tocá para hablar o pausar">
     <canvas id="orbCanvas" width="560" height="560" aria-label="Orb animado LIBRE"></canvas>
   </div>
   <p id="orbSoloTexto" style="display:none"></p>
@@ -1847,7 +1857,7 @@ footer {
   <p class="sub">La casa de LIBRE. Tu compañero para conversar, programar, analizar imágenes, escuchar música en YouTube e informarte en tiempo real.</p>
   <div class="btns" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">
     <button class="btn1" onclick="irASeccion('hablar')">Hablar con LIBRE</button>
-    <button class="btnGoogle" onclick="abrirOrbSolo()">Modo Orb</button>
+    <button class="btnGoogle" onclick="abrirModoOrb()">Modo Orb</button>
   </div>
   <div class="tarjetaEstadoUnificada" id="tarjetaEstadoUnificada">
     <div id="widgetClimaHora" onclick="iniciarClimaYHoraLocal(true)" title="Tocá para actualizar tu ubicación y clima">
@@ -1873,7 +1883,7 @@ footer {
     <h2>Bienvenido a AELMIA</h2>
     <p>Conversá por texto o voz continua, analizá código y documentos, editá imágenes y reproducí música sin salir de la app.</p>
     <div class="orbWrap">
-      <div class="orb" onclick="abrirOrbSolo()">
+      <div class="orb" onclick="abrirModoOrb()">
         <div class="blob"></div>
         <div class="blob2"></div>
         <div class="anillo"></div>
@@ -1978,7 +1988,7 @@ footer {
   </div>
 
   <div class="orbWrap" id="orbWrapHablar">
-    <div class="orb" id="orbGrande" onclick="abrirOrbSolo()">
+    <div class="orb" id="orbGrande" onclick="abrirModoOrb()">
       <div class="blob"></div>
       <div class="blob2"></div>
       <div class="anillo"></div>
@@ -1986,7 +1996,7 @@ footer {
     </div>
     <p class="orbTexto" id="orbTexto">Tocá el círculo para hablar solo con LIBRE.</p>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
-      <button class="voz" onclick="abrirOrbSolo()">Hablar solo con LIBRE</button>
+      <button class="voz" onclick="abrirModoOrb()">Hablar solo con LIBRE</button>
       <button class="voz" onclick="detenerOrbSolo()">Parar</button>
     </div>
     <div id="modoPsico" class="modoPsico">
@@ -2178,7 +2188,7 @@ footer {
         <input type="file" id="inputCamaraChat" accept="image/*" capture="environment" style="display:none" onchange="seleccionarAdjuntoChat(event, 'camara')">
         <input type="file" id="inputArchivoChat" accept=".html,.htm,.txt,.pdf,.js,.jsx,.ts,.tsx,.py,.css,.json,.md,.xml,.csv,.sql,.java,.c,.cpp,.php" style="display:none" onchange="seleccionarAdjuntoChat(event, 'archivo')">
         <input id="texto" placeholder="Escribí o tocá el círculo para hablar..." onkeydown="if(event.key==='Enter') preguntar()">
-        <button class="btnOrb" onclick="abrirOrbSolo()" aria-label="Abrir Orb"></button>
+        <button class="btnOrb" onclick="abrirModoOrb()" aria-label="Abrir Orb"></button>
         <button class="btnMic" id="btnMic" onclick="grabarAudio()">
           <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm7-3a7 7 0 0 1-14 0H3a9 9 0 0 0 18 0h-2zM11 19.5V22h2v-2.5z"/></svg>
         </button>
@@ -2267,12 +2277,13 @@ footer {
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
+let CLAVE_FIJA = "PEGAR_TU_LLAVE_AQUI";
+
 const GOOGLE_CLIENT_ID = "715937459963-md5e08jfoq0i4bbo5om7edj7bj9r4dr3.apps.googleusercontent.com";
 const GOOGLE_SCOPES = "openid email profile https://www.googleapis.com/auth/contacts.readonly https://www.googleapis.com/auth/drive.appdata";
-
-let CLAVE_FIJA = "AQ.Ab8RN6JIihHNOQri8qgpO" + "MT9hVFKBgpUfrfUYQST9KH9KfiVzA";
 const MODELO_GEMINI = 'gemini-3.5-flash-lite';
 
+let sonidoActivo = true;
 let conVoz = true;
 let cuenta = null;
 try {
@@ -2496,7 +2507,7 @@ function obtenerSaludoProfesional() {
     }
     return 'Hola, qué tal. Soy LIBRE, tu compañero en AELMIA. Estoy acá para acompañarte, poner música o videos en YouTube o ayudarte con lo que necesites. ¿Cómo estás hoy?';
   }
-  return 'Acá sigo. ¿En qué te ayudo ahora?';
+  return n ? ('¿En qué te ayudo hoy, ' + n + '?') : '¿En qué te ayudo hoy?';
 }
 
 function obtenerRespuestaIdentidad() {
@@ -2529,6 +2540,7 @@ const SYSTEM_PROMPT_BASE = [
   'RAZONAMIENTO LÓGICO Y CLARIDAD: Antes de responder, analizá paso a paso el problema o pedido para ir directo al grano, sin rodeos ni relleno innecesario. Estructurá las respuestas con lógica y utilidad práctica: primero la respuesta o solución concreta, después los pasos o detalles clave en orden. Distinguí siempre lo que sabés con certeza de lo que es una suposición y nunca inventes datos.',
   'FRASES CORTADAS, DICTADO POR VOZ INCOMPLETO Y MENSAJES AMBIGUOS: Cuando recibas una frase cortada por el micrófono, con errores fonéticos de dictado o ambigua, usá sentido común y el contexto reciente para deducir la intención más probable. Si la intención se entiende con claridad razonable, respondé o actuá directo y confirmá en una línea breve lo que interpretaste. Solo pedí aclaración con una pregunta corta y puntual cuando sea indispensable para no dar una respuesta equivocada.',
   'DISPARO OBLIGATORIO DE MÚSICA Y VIDEO EN YOUTUBE: Siempre que el usuario pida escuchar música, una canción, un artista, un género o ver un video (por ejemplo "poneme...", "quiero escuchar...", "buscá el video de...", o pedidos indirectos como "necesito música tranquila para estudiar"), confirmá en una sola frase breve qué vas a poner y agregá obligatoriamente al final [[PLAY_YT: nombre del tema, artista o búsqueda]] para que el reproductor de YouTube empiece a sonar de inmediato.',
+  'PROHIBIDO DEVOLVER PROMPTS DE IMAGEN PARA MIDJOURNEY O DALL-E: Nunca escribas prompts de texto ni instrucciones para herramientas externas como Midjourney o DALL-E. La plataforma genera las imágenes directamente.',
   'Podés ayudar con trabajos universitarios, tesis, matemáticas paso a paso, programación, análisis de imágenes y archivos, negocios, CV, escuelas, noticias, clima, música y videos en YouTube y gestión de contactos.',
   'En modo VOZ / ORB: hablá fluido, sereno y natural, como una persona real. PROHIBIDO usar markdown, asteriscos, almohadillas, bloques de código, guiones de lista, negritas o símbolos raros. Usá puntuación clara con comas y puntos para que la voz suene humana y nunca corte una idea.',
   'En modo TEXTO / CHAT: podés usar saltos de línea simples para ordenar ideas y bloques ```lenguaje ... ``` exclusivamente para código.',
@@ -3287,11 +3299,9 @@ document.addEventListener('visibilitychange', function() {
     const nombreC = contactoLlamadoActual || 'tu contacto';
     contactoLlamadoActual = '';
     setTimeout(function() {
-      const vuelta = 'Ya volviste de la llamada con ' + nombreC + '. Acá sigo con vos. ¿Cómo te fue?';
+      const vuelta = 'Ya volviste de la llamada con ' + nombreC + '. ¿Cómo te fue?';
       if (orbActivo) {
-        hablarOrb(vuelta, function() {
-          if (orbActivo) escucharOrb();
-        });
+        hablarOrb(vuelta, null);
       } else {
         hablar(vuelta);
       }
@@ -3535,7 +3545,7 @@ function detectarIntencionControlYT(texto) {
 function ejecutarControlYT(accion, desdeOrb) {
   const responder = function(msg) {
     if (desdeOrb) {
-      hablarOrb(msg, function() { if (orbActivo) escucharOrb(); });
+      hablarOrb(msg, null);
     } else {
       hablar(msg);
     }
@@ -3559,18 +3569,15 @@ function ejecutarControlYT(accion, desdeOrb) {
   if (accion === 'play') {
     if (!ytListaActual || !ytListaActual.length) {
       const qDef = ultimoTemaMusica || 'Mix música éxitos';
-      buscarYReproducir(qDef, false);
-      responder('Dale, te puse ' + qDef + ' en YouTube.');
+      buscarYReproducir(qDef, true);
+      responder('Dale, te abrí ' + qDef + ' en YouTube.');
       return true;
     }
-    if (!document.getElementById('barraMusicaFlotante').classList.contains('abierta')) {
-      setModoReproductorYT('oculto');
-    }
+    setModoReproductorYT('compacta');
     if (ytPlayer && !ytSonando) {
-      togglePlayMusica();
+      activarSonidoYTDesdeBoton();
     } else {
-      ytSonando = true;
-      actualizarBotonesReproduccionYT(true, ultimoTemaMusica);
+      actualizarBotonesReproduccionYT(ytSonando, ultimoTemaMusica);
     }
     responder('Dale, sigo reproduciendo en YouTube.');
     return true;
@@ -3722,12 +3729,16 @@ function extraerPedidoMusicalExacto(texto) {
 function buscarYReproducir(consulta, abrirCompacto) {
   try {
     const q = String(consulta || '').trim() || 'Mix música éxitos';
-    if (abrirCompacto === true) {
-      setModoReproductorYT('compacta');
+    if (abrirCompacto !== false) {
+      if (ytModoActual !== 'expandida') {
+        setModoReproductorYT('compacta');
+      } else {
+        setModoReproductorYT('expandida');
+      }
     } else {
       const barYT = document.getElementById('barraMusicaFlotante');
       if (barYT && !barYT.classList.contains('abierta')) {
-        setModoReproductorYT('oculto');
+        setModoReproductorYT('compacta');
       }
     }
     return buscarMusicaYouTube(q);
@@ -3764,7 +3775,7 @@ function extraerComandoYTDeRespuesta(texto) {
 function procesarFlujoMusical(textoUsuario, desdeOrb) {
   const responder = function(msg) {
     if (desdeOrb) {
-      hablarOrb(msg, function() { if (orbActivo) escucharOrb(); });
+      hablarOrb(msg, null);
     } else {
       hablar(msg);
     }
@@ -3791,8 +3802,8 @@ function procesarFlujoMusical(textoUsuario, desdeOrb) {
   const consultaFinal = temaExacto || (l.includes('video') ? 'Videos musicales éxitos' : 'Mix música éxitos');
   esperandoConfirmacionMusica = false;
   temaPendienteMusica = '';
-  buscarYReproducir(consultaFinal, false);
-  responder('Listo, te puse ' + consultaFinal + ' en YouTube.');
+  buscarYReproducir(consultaFinal, true);
+  responder('Listo, te preparé ' + consultaFinal + ' en YouTube.');
   return true;
 }
 
@@ -3832,6 +3843,7 @@ let chatRecTimer = null;
 let orbActivo = false;
 let orbReconocimiento = null;
 let orbHablando = false;
+let orbCalladoPorUsuario = false;
 let orbMemoria = [];
 let orbProcesando = false;
 let orbTimer = null;
@@ -3842,6 +3854,8 @@ let colaVoz = [];
 let hablandoAhora = false;
 let idUtteranceActual = 0;
 let ultimoFinVozTimestamp = 0;
+let vozSpeakTimer = null;
+let vozResumeTimer = null;
 let ytPlayer = null;
 let ytListo = false;
 let ytApiCargada = false;
@@ -4158,7 +4172,7 @@ function registrarEnChatDesdeOrb(rol, texto) {
   } catch (e) {}
 }
 
-function abrirOrbSolo() {
+function abrirModoOrb() {
   try {
     if (!cuenta) {
       irASeccion('hablar');
@@ -4170,6 +4184,7 @@ function abrirOrbSolo() {
       detenerReconocimientoChatSeguro();
       try { document.getElementById('btnMic').classList.remove('grabando'); } catch (e) {}
     }
+    orbCalladoPorUsuario = false;
     asegurarChatHidratadoParaOrb();
     cerrarContactosDesdeOrb();
     let ts = document.getElementById('orbSoloTexto');
@@ -4183,6 +4198,10 @@ function abrirOrbSolo() {
   } catch (e) {}
 }
 
+function abrirOrbSolo() {
+  return abrirModoOrb();
+}
+
 function detenerOrbSolo() {
   try {
     let orbEl = document.getElementById('orbSolo');
@@ -4190,6 +4209,7 @@ function detenerOrbSolo() {
     orbActivo = false;
     orbHablando = false;
     orbProcesando = false;
+    orbCalladoPorUsuario = true;
     cerrarContactosDesdeOrb();
     detenerAnimacionOrbCanvas();
     detenerReconocimientoOrbSeguro();
@@ -4213,33 +4233,79 @@ function detenerOrbSolo() {
 
 function callarOrb() {
   try {
+    orbCalladoPorUsuario = true;
     detenerVoz();
     detenerReconocimientoOrbSeguro();
     orbHablando = false;
     orbProcesando = false;
     ultimoFinVozTimestamp = Date.now();
-    setOrb('escuchando');
-    bajarVolumenMusica();
-    orbTimer = setTimeout(function() {
-      if (orbActivo && !orbHablando && !orbProcesando && !hablandoAhora) {
-        escucharOrb();
-      }
-    }, 350);
+    setOrb('idle');
+    subirVolumenMusica();
+  } catch (e) {}
+}
+
+function tocarOrbEnModoSolo() {
+  try {
+    if (!orbActivo) {
+      abrirModoOrb();
+      return;
+    }
+    if (estaHablandoLibreOSintesis()) {
+      detenerVoz();
+      orbCalladoPorUsuario = false;
+      orbProcesando = false;
+      bajarVolumenMusica();
+      setOrb('escuchando');
+      escucharOrb();
+      return;
+    }
+    if (orbReconocimiento) {
+      callarOrb();
+      return;
+    }
+    orbCalladoPorUsuario = false;
+    orbProcesando = false;
+    escucharOrb();
+  } catch (e) {}
+}
+
+function abortarReconocimientosActivos() {
+  try {
+    if (orbTimer) {
+      clearTimeout(orbTimer);
+      orbTimer = null;
+    }
+    if (chatRecTimer) {
+      clearTimeout(chatRecTimer);
+      chatRecTimer = null;
+    }
+    if (orbReconocimiento) {
+      orbReconocimiento.onend = null;
+      orbReconocimiento.onerror = null;
+      orbReconocimiento.onresult = null;
+      try { orbReconocimiento.abort(); } catch (e) { try { orbReconocimiento.stop(); } catch (e2) {} }
+      orbReconocimiento = null;
+    }
+    if (reconocimiento) {
+      reconocimiento.onend = null;
+      reconocimiento.onerror = null;
+      reconocimiento.onresult = null;
+      try { reconocimiento.abort(); } catch (e) { try { reconocimiento.stop(); } catch (e2) {} }
+      reconocimiento = null;
+    }
+    if (grabando) {
+      grabando = false;
+      try { document.getElementById('btnMic').classList.remove('grabando'); } catch (e) {}
+    }
   } catch (e) {}
 }
 
 function buscarVozHumana() {
   try {
-    let v = speechSynthesis.getVoices() || [];
+    let v = (typeof speechSynthesis !== 'undefined' && speechSynthesis.getVoices) ? (speechSynthesis.getVoices() || []) : [];
     if (!v.length) return null;
-    let es = v.filter(function(x) { return x.lang && x.lang.toLowerCase().startsWith('es'); });
-    if (!es.length) es = v;
-    let pref = ['google español', 'natural', 'neural', 'online', 'sabina', 'helena', 'laura', 'elena', 'monica', 'paulina', 'dalia', 'camila', 'es-ar', 'es-419', 'es-mx', 'es-es'];
-    for (let p of pref) {
-      let f = es.find(function(x) { return (x.name + ' ' + x.lang).toLowerCase().includes(p); });
-      if (f) return f;
-    }
-    return es[0];
+    let vozEs = v.find(function(x) { return x && x.lang && x.lang.toLowerCase().startsWith('es'); });
+    return vozEs || v[0] || null;
   } catch (e) {
     return null;
   }
@@ -4248,159 +4314,219 @@ function buscarVozHumana() {
 function detenerVoz() {
   try {
     colaVoz = [];
+    if (vozSpeakTimer) {
+      clearTimeout(vozSpeakTimer);
+      vozSpeakTimer = null;
+    }
+    if (vozResumeTimer) {
+      clearTimeout(vozResumeTimer);
+      vozResumeTimer = null;
+    }
     hablandoAhora = false;
     orbHablando = false;
     idUtteranceActual++;
-    try { speechSynthesis.cancel(); } catch (e) {}
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
   } catch (e) {}
 }
 
 function estaHablandoLibreOSintesis() {
   try {
-    const synthActivo = typeof speechSynthesis !== 'undefined' && !!(speechSynthesis.speaking || speechSynthesis.pending);
-    return !!(hablandoAhora || orbHablando || (colaVoz && colaVoz.length > 0) || synthActivo);
+    const synthActivo = typeof window !== 'undefined' && window.speechSynthesis && !!(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+    return !!(hablandoAhora || orbHablando || synthActivo);
   } catch (e) {
-    return !!(hablandoAhora || orbHablando || (colaVoz && colaVoz.length > 0));
+    return !!(hablandoAhora || orbHablando);
   }
 }
 
 function pausarMicrofonosPorVoz() {
-  detenerReconocimientoOrbSeguro();
-  detenerReconocimientoChatSeguro();
+  abortarReconocimientosActivos();
 }
 
 function reanudarMicrofonosSiCorresponde() {
   try {
     if (llamadaEnCurso || estaHablandoLibreOSintesis()) return;
-    const demora = Math.max(700, 750 - (Date.now() - ultimoFinVozTimestamp));
-    if (orbActivo && !orbProcesando) {
+    if (orbActivo && !orbCalladoPorUsuario && !orbProcesando) {
       setOrb('escuchando');
-      if (orbTimer) clearTimeout(orbTimer);
-      orbTimer = setTimeout(function() {
-        if (orbActivo && !orbProcesando && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
+      if (vozResumeTimer) clearTimeout(vozResumeTimer);
+      vozResumeTimer = setTimeout(function() {
+        if (orbActivo && !orbCalladoPorUsuario && !orbProcesando && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
           escucharOrb();
         }
-      }, demora);
-    } else if (!orbActivo) {
+      }, 600);
+    } else {
       setOrb('idle');
-    }
-    if (grabando && !orbActivo) {
-      if (chatRecTimer) clearTimeout(chatRecTimer);
-      chatRecTimer = setTimeout(function() {
-        if (grabando && !orbActivo && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
-          iniciarReconocimientoChat();
-        }
-      }, demora);
     }
   } catch (e) {}
 }
 
-function encolarVoz(texto, onFinCola) {
+function limpiarTextoParaHablarLIBRE(texto) {
   try {
-    pausarMicrofonosPorVoz();
-    if (!texto || !texto.trim()) {
-      if (onFinCola) onFinCola();
-      reanudarMicrofonosSiCorresponde();
-      return;
-    }
-    texto = limpiarParaVoz(texto);
-    if (!texto.trim()) {
-      if (onFinCola) onFinCola();
-      reanudarMicrofonosSiCorresponde();
-      return;
-    }
-    let partes = partirEnFrasesVoz(texto);
-    partes.forEach(function(p) {
-      colaVoz.push({ texto: p, onFin: null });
-    });
-    if (partes.length) {
-      colaVoz[colaVoz.length - 1].onFin = onFinCola || null;
-    }
-    procesarColaVoz();
+    if (!texto) return '';
+    let s = String(texto);
+    s = s
+      .replace(/\[\[\s*PLAY_YT\s*:[^\]]*\]\]/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'");
+    s = s
+      .replace(/```[\s\S]*?```/g, ' te dejé el código en el chat ')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/^#{1,6}\s+/gm, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/\*([^*]+)\*/g, '$1')
+      .replace(/[*#_~`>|]/g, ' ')
+      .replace(/https?:\/\/[^\s]+/g, ' enlace ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return s;
   } catch (e) {
-    if (onFinCola) onFinCola();
+    return String(texto || '').trim();
   }
 }
 
-function procesarColaVoz() {
+function hablarConLIBRE(texto, onFin) {
   try {
-    if (hablandoAhora) return;
-    if (!colaVoz.length) {
+    abortarReconocimientosActivos();
+    if (!sonidoActivo || !conVoz) {
       hablandoAhora = false;
       orbHablando = false;
-      ultimoFinVozTimestamp = Date.now();
-      if (!orbProcesando) subirVolumenMusica();
-      reanudarMicrofonosSiCorresponde();
+      if (onFin) {
+        try { onFin(); } catch (e) {}
+      }
+      if (orbActivo && !orbCalladoPorUsuario && !llamadaEnCurso) {
+        if (vozResumeTimer) clearTimeout(vozResumeTimer);
+        vozResumeTimer = setTimeout(function() {
+          if (orbActivo && !orbCalladoPorUsuario && !orbProcesando && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
+            escucharOrb();
+          }
+        }, 600);
+      }
       return;
     }
-    if (!conVoz) {
-      let ultimo = colaVoz[colaVoz.length - 1];
-      colaVoz = [];
+
+    const limpio = limpiarTextoParaHablarLIBRE(texto);
+    if (!limpio) {
       hablandoAhora = false;
       orbHablando = false;
-      if (ultimo && ultimo.onFin) ultimo.onFin();
-      if (!orbProcesando) subirVolumenMusica();
-      reanudarMicrofonosSiCorresponde();
+      if (onFin) {
+        try { onFin(); } catch (e) {}
+      }
       return;
     }
-    pausarMicrofonosPorVoz();
-    bajarVolumenMusica();
-    let item = colaVoz.shift();
+
+    if (typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+      hablandoAhora = false;
+      orbHablando = false;
+      if (onFin) {
+        try { onFin(); } catch (e) {}
+      }
+      return;
+    }
+
+    if (vozSpeakTimer) {
+      clearTimeout(vozSpeakTimer);
+      vozSpeakTimer = null;
+    }
+    if (vozResumeTimer) {
+      clearTimeout(vozResumeTimer);
+      vozResumeTimer = null;
+    }
+
+    const miId = ++idUtteranceActual;
     hablandoAhora = true;
-    orbHablando = true;
-    setOrb('hablando');
-    let miId = ++idUtteranceActual;
-    let u = new SpeechSynthesisUtterance(item.texto);
-    u.lang = 'es-AR';
-    u.rate = 0.98;
-    u.pitch = 1.02;
-    u.volume = 1;
-    let mejor = buscarVozHumana();
-    if (mejor) {
-      u.voice = mejor;
-      if (mejor.lang) u.lang = mejor.lang;
-    }
-    u.onstart = function() {
-      hablandoAhora = true;
-      orbHablando = true;
-      pausarMicrofonosPorVoz();
-    };
-    let terminado = false;
-    function fin() {
-      if (terminado) return;
-      terminado = true;
-      hablandoAhora = false;
-      ultimoFinVozTimestamp = Date.now();
-      if (!colaVoz.length) {
+    orbHablando = !!orbActivo;
+    if (orbActivo) setOrb('hablando');
+    bajarVolumenMusica();
+
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+
+    vozSpeakTimer = setTimeout(function() {
+      vozSpeakTimer = null;
+      if (!sonidoActivo || !conVoz || miId !== idUtteranceActual) return;
+
+      const utterance = new SpeechSynthesisUtterance(limpio);
+      utterance.lang = 'es-ES';
+      utterance.rate = 1.03;
+      utterance.pitch = 1.0;
+      utterance.volume = 1;
+
+      try {
+        const voces = window.speechSynthesis.getVoices ? (window.speechSynthesis.getVoices() || []) : [];
+        const vozEs = voces.find(function(v) {
+          return v && v.lang && v.lang.toLowerCase().startsWith('es');
+        });
+        if (vozEs) utterance.voice = vozEs;
+      } catch (e) {}
+
+      let terminado = false;
+      function finalizarVoz() {
+        if (terminado) return;
+        terminado = true;
+        if (miId !== idUtteranceActual) return;
+        hablandoAhora = false;
         orbHablando = false;
+        ultimoFinVozTimestamp = Date.now();
+        if (!orbProcesando) subirVolumenMusica();
+        if (onFin) {
+          const cb = onFin;
+          onFin = null;
+          try { cb(); } catch (e) {}
+        }
+        if (orbActivo && !orbCalladoPorUsuario && !llamadaEnCurso) {
+          setOrb('escuchando');
+          if (vozResumeTimer) clearTimeout(vozResumeTimer);
+          vozResumeTimer = setTimeout(function() {
+            if (orbActivo && !orbCalladoPorUsuario && !orbProcesando && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
+              escucharOrb();
+            }
+          }, 600);
+        } else {
+          setOrb('idle');
+        }
       }
-      if (item.onFin) {
-        let f = item.onFin;
-        item.onFin = null;
-        f();
+
+      utterance.onstart = function() {
+        hablandoAhora = true;
+        orbHablando = !!orbActivo;
+        abortarReconocimientosActivos();
+      };
+      utterance.onend = finalizarVoz;
+      utterance.onerror = finalizarVoz;
+
+      try {
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        finalizarVoz();
+        return;
       }
+
+      const timeoutMs = Math.max(18000, Math.min(60000, limpio.length * 120));
       setTimeout(function() {
-        procesarColaVoz();
-      }, 160);
-    }
-    u.onend = fin;
-    u.onerror = fin;
-    try {
-      speechSynthesis.speak(u);
-    } catch (e) {
-      fin();
-    }
-    setTimeout(function() {
-      if (!terminado && miId === idUtteranceActual) {
-        try { speechSynthesis.cancel(); } catch (e) {}
-        fin();
-      }
-    }, 18000);
+        if (!terminado && miId === idUtteranceActual) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          finalizarVoz();
+        }
+      }, timeoutMs);
+    }, 60);
   } catch (e) {
     hablandoAhora = false;
     orbHablando = false;
-    reanudarMicrofonosSiCorresponde();
+    if (onFin) {
+      try { onFin(); } catch (err) {}
+    }
   }
+}
+
+function encolarVoz(texto, onFinCola) {
+  return hablarConLIBRE(texto, onFinCola);
 }
 
 function partirEnFrasesVoz(texto) {
@@ -4589,7 +4715,11 @@ function hablarOrb(texto, luego, yaEnChat) {
     if (!yaEnChat && texto) {
       registrarEnChatDesdeOrb('model', texto);
     }
-    encolarVoz(texto, luego);
+    if (sonidoActivo) {
+      hablarConLIBRE(texto, luego);
+    } else if (luego) {
+      luego();
+    }
   } catch (e) {
     if (luego) luego();
   }
@@ -4605,8 +4735,8 @@ function hablar(t) {
       chatEl.scrollTop = 99999;
     }
     guardarChat();
-    if (conVoz) {
-      encolarVoz(t, null);
+    if (sonidoActivo) {
+      hablarConLIBRE(t);
     }
   } catch (e) {}
 }
@@ -4624,9 +4754,11 @@ function actualizarBotonesReproduccionYT(sonando, tituloTexto) {
     const btnPlayPausa = document.getElementById('btnPlayPausaYT');
     const iconoPP = document.getElementById('iconoPlayPausaYT');
     const tit = tituloTexto || ultimoTemaMusica || 'YouTube';
+    const hayVideoCargado = !!(ultimoTemaMusica || (ytListaActual && ytListaActual.length));
     if (btnPlay) {
-      btnPlay.style.display = 'none';
-      btnPlay.innerText = sonando ? ('⏸ PAUSA - ' + tit) : ('▶ TOCÁ PARA QUE SUENE - ' + tit);
+      btnPlay.style.display = hayVideoCargado ? 'block' : 'none';
+      btnPlay.classList.toggle('sonando', !!sonando);
+      btnPlay.innerText = sonando ? ('⏸ PAUSA · ' + tit) : '▶️ TOCÁ PARA QUE SUENE';
     }
     if (iconoPP) {
       iconoPP.innerHTML = sonando
@@ -4695,8 +4827,8 @@ function reproducirListaEnYT(resultados) {
     if (!ytPlayer) {
       ytColaResultados = filtrados;
       montarIframeYTSeguro(ids);
-      ytSonando = true;
-      actualizarBotonesReproduccionYT(true, primero.title || ultimoTemaMusica);
+      ytSonando = false;
+      actualizarBotonesReproduccionYT(false, primero.title || ultimoTemaMusica);
       asegurarReproductorYT();
       return;
     }
@@ -4704,6 +4836,7 @@ function reproducirListaEnYT(resultados) {
     if (!ytListo || !ytPlayer.loadPlaylist) {
       ytColaResultados = filtrados;
       asegurarReproductorYT();
+      actualizarBotonesReproduccionYT(false, primero.title || ultimoTemaMusica);
       return;
     }
 
@@ -4712,8 +4845,8 @@ function reproducirListaEnYT(resultados) {
     if (ytPlayer.unMute) ytPlayer.unMute();
     if (ytPlayer.setVolume) ytPlayer.setVolume(hablandoAhora ? 18 : ytVolumenNormal);
     if (ytPlayer.playVideo) ytPlayer.playVideo();
-    ytSonando = true;
-    actualizarBotonesReproduccionYT(true, primero.title || ultimoTemaMusica);
+    ytSonando = false;
+    actualizarBotonesReproduccionYT(false, primero.title || ultimoTemaMusica);
   } catch (e) {}
 }
 
@@ -4892,8 +5025,7 @@ function onYouTubeIframeAPIReady() {
             if (idsRes === ytPrimerVideoEnIframe) {
               try {
                 if (ytPlayer.playVideo) ytPlayer.playVideo();
-                ytSonando = true;
-                actualizarBotonesReproduccionYT(true, res[0].title || ultimoTemaMusica);
+                actualizarBotonesReproduccionYT(ytSonando, res[0].title || ultimoTemaMusica);
               } catch (errPlay) {}
             } else {
               reproducirListaEnYT(res);
@@ -4934,7 +5066,7 @@ function onYouTubeIframeAPIReady() {
               }
               actualizarBotonesReproduccionYT(true, document.getElementById('repTitulo').innerText);
             }
-            if (e.data === YT.PlayerState.PAUSED) {
+            if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.CUED) {
               ytSonando = false;
               actualizarBotonesReproduccionYT(false, document.getElementById('repTitulo').innerText);
             }
@@ -4959,16 +5091,14 @@ function buscarMusicaYouTube(cruda) {
     const inp = document.getElementById('inpBuscarYT');
     if (inp) inp.value = q;
     document.getElementById('repTitulo').innerText = q;
-    document.getElementById('repArtista').innerText = 'Buscando en YouTube...';
-    ytSonando = true;
-    actualizarBotonesReproduccionYT(true, q);
-
-    const bar = document.getElementById('barraMusicaFlotante');
-    if (bar && !bar.classList.contains('abierta')) {
-      setModoReproductorYT('oculto');
+    document.getElementById('repArtista').innerText = 'Cargando video en YouTube...';
+    ytSonando = false;
+    if (ytModoActual !== 'expandida') {
+      setModoReproductorYT('compacta');
     } else {
-      asegurarReproductorYT();
+      setModoReproductorYT('expandida');
     }
+    actualizarBotonesReproduccionYT(false, q);
 
     buscarVideosYouTubeReal(q).then(function(resultados) {
       if (tokenActual !== ytTokenBusqueda) return;
@@ -4987,6 +5117,37 @@ function buscarMusicaYouTube(cruda) {
   }
 }
 
+function activarSonidoYTDesdeBoton() {
+  try {
+    if (ytModoActual === 'oculto') {
+      setModoReproductorYT('compacta');
+    }
+    if (ytPlayer && ytListo) {
+      let estado = -1;
+      try {
+        estado = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+      } catch (e) { estado = -1; }
+      if (estado === 1) {
+        ytPlayer.pauseVideo();
+        ytSonando = false;
+        actualizarBotonesReproduccionYT(false, document.getElementById('repTitulo').innerText);
+      } else {
+        if (ytPlayer.unMute) ytPlayer.unMute();
+        if (ytPlayer.setVolume) ytPlayer.setVolume(hablandoAhora ? 18 : ytVolumenNormal);
+        if (ytPlayer.playVideo) ytPlayer.playVideo();
+        ytSonando = true;
+        actualizarBotonesReproduccionYT(true, document.getElementById('repTitulo').innerText);
+      }
+      return;
+    }
+    if (ytListaActual && ytListaActual.length) {
+      reproducirListaEnYT(ytListaActual);
+    } else if (ultimoTemaMusica) {
+      buscarMusicaYouTube(ultimoTemaMusica);
+    }
+  } catch (e) {}
+}
+
 function togglePlayMusica() {
   try {
     if (!ytPlayer || !ytListo) {
@@ -4997,7 +5158,11 @@ function togglePlayMusica() {
       }
       return;
     }
-    if (ytSonando) {
+    let estado = -1;
+    try {
+      estado = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+    } catch (e) { estado = ytSonando ? 1 : 2; }
+    if (estado === 1 || ytSonando) {
       ytPlayer.pauseVideo();
       ytSonando = false;
       actualizarBotonesReproduccionYT(false, document.getElementById('repTitulo').innerText);
@@ -5116,17 +5281,11 @@ function subirVolumenMusica() {
 }
 
 /* =========================================================
-   ESCUCHA ORB (1 TURNO POR VEZ, ANTI-ECO Y ANTI-BUCLE)
+   ESCUCHA ORB (1 TURNO POR VEZ, SIN REINICIO INFINITO EN SAFARI)
    ========================================================= */
 function escucharOrb() {
   try {
-    if (!orbActivo || orbProcesando || llamadaEnCurso || estaHablandoLibreOSintesis()) {
-      return;
-    }
-    const restanteEco = 750 - (Date.now() - ultimoFinVozTimestamp);
-    if (restanteEco > 0) {
-      if (orbTimer) clearTimeout(orbTimer);
-      orbTimer = setTimeout(escucharOrb, Math.max(250, restanteEco));
+    if (!orbActivo || orbCalladoPorUsuario || orbProcesando || llamadaEnCurso || estaHablandoLibreOSintesis()) {
       return;
     }
     if (orbReconocimiento) {
@@ -5148,7 +5307,7 @@ function escucharOrb() {
 
     rec.onresult = function(e) {
       try {
-        if (!orbActivo || orbProcesando || estaHablandoLibreOSintesis()) return;
+        if (!orbActivo || orbCalladoPorUsuario || orbProcesando || estaHablandoLibreOSintesis()) return;
         let txt = '';
         try {
           txt = e.results[e.results.length - 1][0].transcript;
@@ -5175,8 +5334,10 @@ function escucharOrb() {
           nombreRecienCapturado = false;
           orbProcesando = false;
           subirVolumenMusica();
-          if (!estaHablandoLibreOSintesis() && !llamadaEnCurso) {
+          if (orbActivo && !orbCalladoPorUsuario && !estaHablandoLibreOSintesis() && !llamadaEnCurso) {
             reanudarMicrofonosSiCorresponde();
+          } else if (!estaHablandoLibreOSintesis()) {
+            setOrb('idle');
           }
         });
       } catch (err) {
@@ -5184,19 +5345,21 @@ function escucharOrb() {
       }
     };
 
-    rec.onerror = function() {
+    rec.onerror = function(ev) {
       if (orbReconocimiento === rec) orbReconocimiento = null;
+      const errCode = ev && ev.error ? String(ev.error) : '';
+      if (errCode === 'not-allowed' || errCode === 'service-not-allowed' || errCode === 'audio-capture') {
+        orbCalladoPorUsuario = true;
+      }
+      if (!orbProcesando && !estaHablandoLibreOSintesis()) {
+        setOrb('idle');
+      }
     };
 
     rec.onend = function() {
       if (orbReconocimiento === rec) orbReconocimiento = null;
-      if (orbActivo && !orbProcesando && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
-        if (orbTimer) clearTimeout(orbTimer);
-        orbTimer = setTimeout(function() {
-          if (orbActivo && !orbProcesando && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
-            escucharOrb();
-          }
-        }, 700);
+      if (!orbProcesando && !estaHablandoLibreOSintesis()) {
+        setOrb('idle');
       }
     };
 
@@ -5204,6 +5367,7 @@ function escucharOrb() {
       rec.start();
     } catch (e) {
       orbReconocimiento = null;
+      setOrb('idle');
     }
   } catch (e) {}
 }
@@ -5383,12 +5547,18 @@ async function responderOrbAmplio(textoUsuario) {
     if (esIntencionDeLlamada(ml)) {
       agregarMemoria('user', textoUsuario);
       let respLlamada = 'Las llamadas están habilitadas escribiéndolo en el chat libre, no desde el Orb. Si querés llamar a alguien, escribilo en el chat.';
-      hablarOrb(respLlamada, function() { if (orbActivo) escucharOrb(); });
+      hablarOrb(respLlamada, null);
       return;
     }
 
     // Reconexión directa de música y control de YouTube desde la voz del Orb
     if (detectarYEjecutarMusicaEnEntrada(textoUsuario, true)) {
+      return;
+    }
+
+    if (detectarPedidoCreacionOEdicionImagen(textoUsuario, null, false)) {
+      agregarMemoria('user', textoUsuario);
+      await generarImagenDesdeCero(textoUsuario, false, null, true);
       return;
     }
 
@@ -5443,7 +5613,7 @@ async function responderOrbAmplio(textoUsuario) {
       agregarMemoria('model', resp);
       guardarChat();
       guardarMemoria(resp);
-      hablarOrb(resp, function() { if (orbActivo) escucharOrb(); }, true);
+      hablarOrb(resp, null, true);
       return;
     }
 
@@ -5464,7 +5634,6 @@ async function responderOrbAmplio(textoUsuario) {
         chatEl.innerHTML += '<div class="msgLibre" id="' + idS + '"><b>LIBRE:</b> </div>';
         chatEl.scrollTop = chatEl.scrollHeight;
       }
-      let largoVozEmitido = 0;
       let r = await preguntarGeminiStreaming(textoUsuario, function(chunk, total) {
         try {
           const visible = sanitizarTextoVisibleRespuesta(total);
@@ -5474,37 +5643,24 @@ async function responderOrbAmplio(textoUsuario) {
             let c = document.getElementById('chat');
             if (c) c.scrollTop = c.scrollHeight;
           }
-          const pendienteVoz = visible.slice(largoVozEmitido);
-          const idx = pendienteVoz.lastIndexOf('. ');
-          if (idx > 80) {
-            const frase = pendienteVoz.slice(0, idx + 1).trim();
-            largoVozEmitido += idx + 1;
-            if (frase) encolarVoz(frase, null);
-          }
         } catch (e) {}
       }, false);
       const parsedYT = extraerComandoYTDeRespuesta(r || '');
       if (parsedYT.queryYT) {
-        buscarYReproducir(parsedYT.queryYT, false);
+        buscarYReproducir(parsedYT.queryYT, true);
       }
-      const textoBase = parsedYT.textoLimpio || (parsedYT.queryYT ? ('Listo, te puse ' + parsedYT.queryYT + ' en YouTube.') : '');
+      const textoBase = parsedYT.textoLimpio || (parsedYT.queryYT ? ('Listo, te preparé ' + parsedYT.queryYT + ' en YouTube.') : '');
       resp = anexarIntrigaNombreSiCorresponde(textoBase || ('No pude obtener respuesta de Google: ' + (ultimoErrorGemini || 'revisá tu clave de API en el panel de administración.')));
       let elFinal = document.getElementById(idS);
       if (elFinal) {
         elFinal.innerHTML = '<b>LIBRE:</b> ' + resp;
         if (chatEl) chatEl.scrollTop = chatEl.scrollHeight;
       }
-      const colaFinal = resp.slice(largoVozEmitido).trim();
-      if (colaFinal) {
-        encolarVoz(colaFinal, null);
-      } else if (!r) {
-        encolarVoz(resp, null);
-      }
       agregarMemoria('user', textoUsuario);
       agregarMemoria('model', resp);
       guardarChat();
       guardarMemoria(resp);
-      encolarVoz('', function() { if (orbActivo) escucharOrb(); });
+      hablarOrb(resp, null, true);
       return;
     } else if (nombreRecienCapturado) {
       resp = 'Mucho gusto, ' + nombreReal + '. Qué bueno saber con quién estoy hablando. ¿En qué te gustaría que sigamos?';
@@ -5522,7 +5678,7 @@ async function responderOrbAmplio(textoUsuario) {
     agregarMemoria('model', resp);
     guardarChat();
     guardarMemoria(resp);
-    hablarOrb(resp, function() { if (orbActivo) escucharOrb(); }, true);
+    hablarOrb(resp, null, true);
   } catch (e) {
     orbProcesando = false;
     reanudarMicrofonosSiCorresponde();
@@ -5539,21 +5695,24 @@ function iniciarOrbSolo() {
     if (orbActivo) return;
     orbActivo = true;
     orbProcesando = false;
+    orbCalladoPorUsuario = false;
     detenerReconocimientoOrbSeguro();
     asegurarChatHidratadoParaOrb();
     document.getElementById('modoPsico').classList.add('activo');
-    let t = obtenerSaludoProfesional();
-    let chatEl = document.getElementById('chat');
-    if (chatEl) {
-      chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + t + '</div>';
-      chatEl.scrollTop = chatEl.scrollHeight;
+    if (!yaSePresentoEnSesion) {
+      let t = obtenerSaludoProfesional();
+      let chatEl = document.getElementById('chat');
+      if (chatEl) {
+        chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + t + '</div>';
+        chatEl.scrollTop = chatEl.scrollHeight;
+      }
+      agregarMemoria('model', t);
+      guardarMemoria(t);
+      guardarChat();
+      hablarOrb(t, null, true);
+    } else {
+      escucharOrb();
     }
-    agregarMemoria('model', t);
-    guardarMemoria(t);
-    guardarChat();
-    hablarOrb(t, function() {
-      if (orbActivo) escucharOrb();
-    }, true);
   } catch (e) {}
 }
 
@@ -6367,13 +6526,12 @@ function salirAdmin() {
 
 function cambiarVoz() {
   try {
-    conVoz = !conVoz;
+    sonidoActivo = !sonidoActivo;
+    conVoz = sonidoActivo;
     detenerVoz();
-    document.getElementById('btnVoz').innerHTML = conVoz ? 'Sonido: ACTIVADO' : 'Sonido: SILENCIADO';
-    if (conVoz) {
+    document.getElementById('btnVoz').innerHTML = sonidoActivo ? 'Sonido: ACTIVADO' : 'Sonido: SILENCIADO';
+    if (sonidoActivo) {
       hablar('Sonido activado.');
-    } else {
-      reanudarMicrofonosSiCorresponde();
     }
   } catch (e) {}
 }
@@ -6417,16 +6575,18 @@ function grabarAudio() {
     let btn = document.getElementById('btnMic');
     let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Rec) {
-      hablar('Tu navegador no admite dictado por voz acá. Probá en Chrome.');
+      hablar('Tu navegador no admite dictado por voz acá. Probá en Chrome o Safari.');
       return;
     }
     if (!grabando) {
+      detenerVoz();
+      detenerReconocimientoChatSeguro();
       grabando = true;
-      btn.classList.add('grabando');
-      hablar('Te escucho. Hablá tranquilo.');
+      if (btn) btn.classList.add('grabando');
+      iniciarReconocimientoChat();
     } else {
       grabando = false;
-      btn.classList.remove('grabando');
+      if (btn) btn.classList.remove('grabando');
       detenerReconocimientoChatSeguro();
     }
   } catch (e) {}
@@ -6434,13 +6594,7 @@ function grabarAudio() {
 
 function iniciarReconocimientoChat() {
   try {
-    if (!grabando || orbActivo || reconocimiento || llamadaEnCurso || estaHablandoLibreOSintesis()) {
-      return;
-    }
-    const restanteEco = 750 - (Date.now() - ultimoFinVozTimestamp);
-    if (restanteEco > 0) {
-      if (chatRecTimer) clearTimeout(chatRecTimer);
-      chatRecTimer = setTimeout(iniciarReconocimientoChat, Math.max(250, restanteEco));
+    if (!grabando || orbActivo || reconocimiento || llamadaEnCurso) {
       return;
     }
     let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -6454,10 +6608,18 @@ function iniciarReconocimientoChat() {
 
     rec.onresult = function(e) {
       try {
-        if (orbActivo || estaHablandoLibreOSintesis()) return;
-        let txt = e.results[e.results.length - 1][0].transcript;
-        if (!txt || !txt.trim()) return;
+        if (orbActivo) return;
+        let txt = '';
+        try {
+          txt = e.results[e.results.length - 1][0].transcript;
+        } catch (errRes) {
+          txt = e.results[0][0].transcript;
+        }
+        txt = String(txt || '').trim();
+        grabando = false;
+        try { document.getElementById('btnMic').classList.remove('grabando'); } catch (errB) {}
         detenerReconocimientoChatSeguro();
+        if (!txt) return;
         document.getElementById('texto').value = txt;
         preguntar();
       } catch (err) {}
@@ -6465,26 +6627,22 @@ function iniciarReconocimientoChat() {
 
     rec.onerror = function() {
       if (reconocimiento === rec) reconocimiento = null;
+      grabando = false;
+      try { document.getElementById('btnMic').classList.remove('grabando'); } catch (errB) {}
     };
 
     rec.onend = function() {
       if (reconocimiento === rec) reconocimiento = null;
-      if (grabando && !orbActivo && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
-        if (chatRecTimer) clearTimeout(chatRecTimer);
-        chatRecTimer = setTimeout(function() {
-          if (grabando && !orbActivo && !llamadaEnCurso && !estaHablandoLibreOSintesis()) {
-            iniciarReconocimientoChat();
-          }
-        }, 750);
-      } else if (!grabando) {
-        try { document.getElementById('btnMic').classList.remove('grabando'); } catch (e) {}
-      }
+      grabando = false;
+      try { document.getElementById('btnMic').classList.remove('grabando'); } catch (errB) {}
     };
 
     try {
       rec.start();
     } catch (e) {
       reconocimiento = null;
+      grabando = false;
+      try { document.getElementById('btnMic').classList.remove('grabando'); } catch (errB) {}
     }
   } catch (err) {}
 }
@@ -6541,11 +6699,8 @@ function buscarYouTube(tema) {
   try {
     let q = extraerPedidoMusicalExacto(tema);
     if (!q) q = 'Mix música éxitos';
-    if (!document.getElementById('barraMusicaFlotante').classList.contains('abierta')) {
-      setModoReproductorYT('oculto');
-    }
-    buscarMusicaYouTube(q);
-    hablar('Listo, poniendo ' + q + ' en YouTube.');
+    buscarYReproducir(q, true);
+    hablar('Listo, te preparé ' + q + ' en YouTube.');
   } catch (e) {}
 }
 
@@ -6923,23 +7078,143 @@ async function descargarImagenChat(url, nombreArchivo) {
   }
 }
 
-async function intentarImagenGoogleAPI(descripcion) {
+function detectarPedidoCreacionOEdicionImagen(texto, adjunto, crearImagenActivo) {
+  if (crearImagenActivo) return true;
+  const ml = normalizar(texto).trim();
+  if (!ml) return false;
+
+  const excluidosNoVisuales = /\b(?:cv|curriculum|resumen|codigo|programa|script|funcion|html|css|javascript|python|sql|lista|tabla|carta|correo|mail|trabajo|tesis|calculo|cuenta|musica|cancion|tema|playlist|videoclip|noticia|clima|llamada|llamar)\b/.test(ml);
+
+  if (adjunto && adjunto.tipo === 'imagen') {
+    const soloAnalisis = /\b(?:analiza|explica|describi|decime que ves|que dice|que es|lee|traducime|resumi)\b/.test(ml);
+    const pideEditar = /\b(?:edita|editame|editar|modifica|modificame|modificar|cambia|cambiame|cambiar|cambiale|agrega|agregale|agregar|pone|ponele|poner|saca|sacale|sacar|quita|quitale|quitar|transforma|converti|convertilo|convertila|reemplaza|dibuja|genera|crea|hace|haceme|hacele|mejora|vestilo|vestila|fondo|estilo|version|dibujo|anime|realista|caricatura|sombrero|gafas|lentes|pelo|ropa|color)\b/.test(ml);
+    if (pideEditar && !soloAnalisis) return true;
+  }
+
+  if (excluidosNoVisuales && !/\b(?:imagen|foto|fotografia|dibujo|ilustracion|retrato|logo|pintura)\b/.test(ml)) {
+    return false;
+  }
+
+  if (/\b(?:genera|generame|generar|crea|creame|crear|dibuja|dibujame|dibujar|hazme|haceme|hace|hacer|imagina|diseña|diseñame|renderiza|pinta|pintame|ilustra|ilustrame)\b/.test(ml) &&
+      /\b(?:imagen|foto|fotografia|dibujo|ilustracion|retrato|logo|icono|avatar|fondo|wallpaper|paisaje|poster|cuadro|escena|arte|personaje)\b/.test(ml)) {
+    return true;
+  }
+
+  if (/\b(?:dibuja|dibujame|dibujar|pinta|pintame|pintar|ilustra|ilustrame|renderiza|boceta)\s+(?:a\s+|un\s+|una\s+|el\s+|la\s+|los\s+|las\s+)?[a-z0-9]{2,}/.test(ml)) {
+    return true;
+  }
+
+  if (/\b(?:quiero ver|quiero)\s+(?:una?\s+)?(?:imagen|foto|fotografia|dibujo|ilustracion|retrato)\s+de\b/.test(ml)) {
+    return true;
+  }
+
+  if (/^(?:che\s+|hola\s+|libre\s+|por favor\s+)*(?:haceme|hazme|creame|generame|hace)\s+(?:un|una|unos|unas)\s+(?!favor\b|pregunta\b|ejemplo\b|plan\b|horario\b|rutina\b)[a-z0-9]{3,}/.test(ml)) {
+    return true;
+  }
+
+  if (/^(?:un|una)\s+[a-z0-9\s]{2,45}\s+(?:real|realista|hiperrealista|en 4k|en hd|estilo anime|animado|animada|dibujado|dibujada|en acuarela|en 3d|futurista)$/i.test(ml)) {
+    return true;
+  }
+
+  return false;
+}
+
+function limpiarComandoEspParaImagen(texto) {
+  return String(texto || '')
+    .replace(/^(?:che|hola|libre|por favor)\s+/gi, '')
+    .replace(/^(?:haceme|hazme|hace|creame|crea|generame|genera|dibujame|dibuja|pintame|pinta|ilustrame|ilustra|renderiza|mostrame|quiero ver|quiero)\s+/gi, '')
+    .replace(/^(?:una?\s+(?:imagen|foto|fotograf[ií]a|dibujo|ilustraci[oó]n|retrato)\s+de\s+)/gi, '')
+    .trim();
+}
+
+async function traducirPromptImagenAlIngles(pedidoEsp, adjuntoImagen) {
+  const baseLimpia = limpiarComandoEspParaImagen(pedidoEsp) || String(pedidoEsp || '').trim();
+  try {
+    if (claveGemini && claveGemini.length >= 10) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODELO_GEMINI + ':generateContent?key=' + encodeURIComponent(claveGemini);
+      const parts = [];
+      if (adjuntoImagen && adjuntoImagen.base64 && adjuntoImagen.mimeType) {
+        parts.push({
+          inlineData: {
+            mimeType: adjuntoImagen.mimeType,
+            data: adjuntoImagen.base64
+          }
+        });
+      }
+      const instruccion = adjuntoImagen
+        ? 'Look closely at the attached image and read this user edit request: "' + pedidoEsp + '". Write ONE single detailed English image-generation prompt that preserves the main subject/composition of the attached photo while applying the exact modification requested. Output ONLY the English prompt text, no quotes, no markdown, no explanation.'
+        : 'Translate and expand this image request into ONE clear, photorealistic or stylistically faithful English image prompt: "' + baseLimpia + '". Output ONLY the English prompt text, no quotes, no markdown, no explanation.';
+      parts.push({ text: instruccion });
+
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: parts }],
+          generationConfig: { maxOutputTokens: 240, temperature: 0.35 }
+        })
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        const out = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+        const limpio = String(out).replace(/^["'`]+|["'`]+$/g, '').replace(/\s+/g, ' ').trim();
+        if (limpio) return limpio;
+      }
+    }
+  } catch (e) {}
+
+  // Fallback offline de palabras frecuentes español -> inglés si no hubo traducción API
+  const mapaBasico = {
+    'perro': 'dog', 'perrito': 'puppy', 'gato': 'cat', 'gatito': 'kitten',
+    'caballo': 'horse', 'leon': 'lion', 'tigre': 'tiger', 'lobo': 'wolf',
+    'pajaro': 'bird', 'aguila': 'eagle', 'mariposa': 'butterfly',
+    'auto': 'car', 'coche': 'car', 'moto': 'motorcycle', 'avion': 'airplane',
+    'casa': 'house', 'castillo': 'castle', 'ciudad': 'city', 'playa': 'beach',
+    'montaña': 'mountain', 'bosque': 'forest', 'flor': 'flower', 'rosa': 'rose',
+    'persona': 'person', 'mujer': 'woman', 'hombre': 'man', 'niño': 'boy', 'niña': 'girl',
+    'robot': 'robot', 'dragon': 'dragon', 'astronauta': 'astronaut',
+    'real': 'photorealistic, ultra realistic, natural lighting, high detail',
+    'realista': 'photorealistic, ultra realistic, natural lighting, high detail',
+    'blanco y negro': 'black and white', 'noche': 'at night', 'dia': 'daylight',
+    'atardecer': 'at sunset', 'lluvia': 'in the rain', 'nieve': 'in the snow',
+    'espacio': 'in outer space', 'futurista': 'futuristic', 'animado': '3D animated style'
+  };
+  let traducido = baseLimpia.toLowerCase();
+  for (let k in mapaBasico) {
+    const rx = new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+    traducido = traducido.replace(rx, mapaBasico[k]);
+  }
+  return traducido || 'detailed realistic photograph';
+}
+
+async function intentarImagenGoogleAPI(descripcionIngles, adjuntoImagen) {
   try {
     if (!claveGemini || claveGemini.length < 10) return '';
     const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=' + encodeURIComponent(claveGemini);
+    const parts = [];
+    if (adjuntoImagen && adjuntoImagen.base64 && adjuntoImagen.mimeType) {
+      parts.push({
+        inlineData: {
+          mimeType: adjuntoImagen.mimeType,
+          data: adjuntoImagen.base64
+        }
+      });
+    }
+    parts.push({ text: descripcionIngles });
+
     const resp = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: descripcion }] }],
+        contents: [{ parts: parts }],
         generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
       })
     });
     if (!resp.ok) return '';
     const data = await resp.json();
-    const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-    for (let i = 0; i < parts.length; i++) {
-      const p = parts[i];
+    const outParts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+    for (let i = 0; i < outParts.length; i++) {
+      const p = outParts[i];
       if (p && p.thought) continue;
       if (p && p.inlineData && p.inlineData.data) {
         const mime = p.inlineData.mimeType || 'image/png';
@@ -6952,9 +7227,10 @@ async function intentarImagenGoogleAPI(descripcion) {
   }
 }
 
-async function generarImagenDesdeCero(pr, esPro) {
+async function generarImagenDesdeCero(pr, esPro, adjuntoImagen, desdeOrb) {
   try {
-    const descripcion = String(pr || '').trim() || 'Ilustración artística detallada';
+    const pedidoOriginal = String(pr || '').trim() || 'Ilustración artística detallada';
+    asegurarChatHidratadoParaOrb();
     const chatEl = document.getElementById('chat');
     const id = 'img_' + Date.now();
     if (chatEl) {
@@ -6963,13 +7239,22 @@ async function generarImagenDesdeCero(pr, esPro) {
       guardarChat();
     }
 
-    let imgUrl = await intentarImagenGoogleAPI(descripcion);
-    let origenTxt = 'Generada con Google';
+    const promptIngles = await traducirPromptImagenAlIngles(pedidoOriginal, adjuntoImagen);
+    let imgUrl = await intentarImagenGoogleAPI(promptIngles, adjuntoImagen);
+    let origenTxt = adjuntoImagen ? 'Imagen editada lista' : 'Generada con Google';
     if (!imgUrl) {
-      const promptFinal = esPro ? (descripcion + ', ultra detailed, 4K') : descripcion;
-      imgUrl = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(promptFinal) + '?nologo=true';
-      origenTxt = 'Imagen generada lista';
+      const promptFinal = esPro ? (promptIngles + ', ultra detailed, 4K') : promptIngles;
+      imgUrl = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(promptFinal) + '?nologo=true&seed=' + Math.floor(Math.random() * 999999);
+      origenTxt = adjuntoImagen ? 'Imagen editada lista' : 'Imagen generada lista';
     }
+
+    const notificarListo = function(textoVoz) {
+      if (desdeOrb) {
+        hablarOrb(textoVoz, null, true);
+      } else if (sonidoActivo) {
+        hablarConLIBRE(textoVoz);
+      }
+    };
 
     const renderResultado = function(srcFinal, etiqueta) {
       const el = document.getElementById(id);
@@ -6985,13 +7270,14 @@ async function generarImagenDesdeCero(pr, esPro) {
 
     if (imgUrl.startsWith('data:')) {
       renderResultado(imgUrl, origenTxt);
-      hablar('Listo, acá tenés tu imagen creada.');
+      notificarListo(adjuntoImagen ? 'Listo, acá tenés tu imagen modificada.' : 'Listo, acá tenés tu imagen creada.');
       return;
     }
 
     const imgLoader = new Image();
     imgLoader.onload = function() {
       renderResultado(imgUrl, origenTxt);
+      notificarListo(adjuntoImagen ? 'Listo, acá tenés tu imagen modificada.' : 'Listo, acá tenés tu imagen creada.');
     };
     imgLoader.onerror = function() {
       const el = document.getElementById(id);
@@ -6999,13 +7285,14 @@ async function generarImagenDesdeCero(pr, esPro) {
         el.innerHTML = '<b>LIBRE:</b> No pude generar la imagen en este momento, probá de nuevo en unos segundos.';
       }
       guardarChat();
+      notificarListo('No pude generar la imagen en este momento, probá de nuevo en unos segundos.');
     };
     imgLoader.src = imgUrl;
   } catch (e) {}
 }
 
 function generarImagen(pr, esPro) {
-  return generarImagenDesdeCero(pr, esPro);
+  return generarImagenDesdeCero(pr, esPro, null, false);
 }
 
 function rapido(t) {
@@ -7183,32 +7470,29 @@ async function preguntar() {
 
     // Edición y filtros en tiempo real con Canvas HTML5 sobre fotos subidas
     const fotoObjetivo = (adjunto && adjunto.tipo === 'imagen') ? adjunto : ultimaFotoSubidaChat;
-    if (fotoObjetivo && detectarPedidoFiltroCanvas(ml)) {
+    if (fotoObjetivo && !crearImagenActivo && detectarPedidoFiltroCanvas(ml)) {
       const resCanvas = await aplicarFiltroCanvasEnChat(fotoObjetivo, m);
       if (resCanvas && resCanvas.dataUrl) {
         if (chatEl) {
           chatEl.innerHTML +=
             '<div class="msgLibre"><b>LIBRE:</b> Listo, apliqué ' + escaparHTMLChat(resCanvas.resumen) + ' sobre tu foto.' +
             '<img class="fotoGrande" src="' + escaparHTMLChat(resCanvas.dataUrl) + '" onclick="verFotoGrande(this.src)" alt="Foto editada">' +
-            '<a class="btnDescargaChat" href="' + escaparHTMLChat(resCanvas.dataUrl) + '" download="foto-editada-aelmia.png">Descargar foto</a></div>';
+            '<a class="btnDescargaChat" href="' + escaparHTMLChat(resCanvas.dataUrl) + '" download="foto-editada-aelmia.png">Descargar imagen</a></div>';
           chatEl.scrollTop = 99999;
           guardarChat();
         }
         agregarMemoria('user', m);
         agregarMemoria('model', 'Apliqué ' + resCanvas.resumen + ' sobre la foto.');
-        if (conVoz) encolarVoz('Listo, apliqué ' + resCanvas.resumen + ' sobre tu foto.', null);
+        if (sonidoActivo) hablarConLIBRE('Listo, apliqué ' + resCanvas.resumen + ' sobre tu foto.');
         return;
       }
     }
 
-    // Creación de imágenes desde cero (botón Crear imagen o pedido explícito)
-    const pideCrearImagen = crearImagenActivo || (
-      !adjunto &&
-      (/\b(?:genera|generame|crea|creame|dibuja|dibujame|hazme|haceme|imagina)\b/.test(ml) && /\b(?:imagen|foto|dibujo|ilustracion|retrato|logo)\b/.test(ml))
-    );
-    if (pideCrearImagen) {
+    // Creación y edición real de imágenes (nunca devolver prompts de texto)
+    const fotoParaEditar = (adjunto && adjunto.tipo === 'imagen') ? adjunto : ((!adjunto && /\b(?:foto|imagen)\b/.test(ml) && ultimaFotoSubidaChat) ? ultimaFotoSubidaChat : null);
+    if (detectarPedidoCreacionOEdicionImagen(m, fotoParaEditar, crearImagenActivo)) {
       agregarMemoria('user', m);
-      await generarImagenDesdeCero(m, false);
+      await generarImagenDesdeCero(m, false, fotoParaEditar, false);
       return;
     }
 
@@ -7236,7 +7520,9 @@ async function preguntar() {
       }, true);
       if (!r) {
         let el2 = document.getElementById(idS);
-        if (el2) el2.innerHTML = '<b>LIBRE:</b> Error de conexión: ' + escaparHTMLChat(ultimoErrorGemini || 'verificá tu clave de API.');
+        const errTxt = 'Error de conexión: ' + (ultimoErrorGemini || 'verificá tu clave de API.');
+        if (el2) el2.innerHTML = '<b>LIBRE:</b> ' + escaparHTMLChat(errTxt);
+        if (sonidoActivo) hablarConLIBRE(errTxt);
         return;
       }
       const finalTxt = anexarIntrigaNombreSiCorresponde(r);
@@ -7245,7 +7531,7 @@ async function preguntar() {
       agregarMemoria('user', m);
       agregarMemoria('model', finalTxt);
       guardarChat();
-      encolarVoz(finalTxt, null);
+      if (sonidoActivo) hablarConLIBRE(finalTxt);
       return;
     }
 
@@ -7255,7 +7541,6 @@ async function preguntar() {
         chatEl.innerHTML += '<div class="msgLibre" id="' + idS2 + '"><b>LIBRE:</b> </div>';
         chatEl.scrollTop = 99999;
       }
-      let largoVozEmitidoChat = 0;
       let r = await preguntarGeminiStreaming(m, function(chunk, total) {
         try {
           const visible = sanitizarTextoVisibleRespuesta(total);
@@ -7265,41 +7550,33 @@ async function preguntar() {
             let c = document.getElementById('chat');
             if (c) c.scrollTop = 99999;
           }
-          if (!visible.includes('```')) {
-            const pendienteVoz = visible.slice(largoVozEmitidoChat);
-            const idx = pendienteVoz.lastIndexOf('. ');
-            if (idx > 80) {
-              const frase = pendienteVoz.slice(0, idx + 1).trim();
-              largoVozEmitidoChat += idx + 1;
-              if (frase) encolarVoz(frase, null);
-            }
-          }
         } catch (e) {}
       }, !!adjunto, adjunto);
       if (r) {
         const parsedYTChat = extraerComandoYTDeRespuesta(r);
         if (parsedYTChat.queryYT) {
-          buscarYReproducir(parsedYTChat.queryYT, false);
+          buscarYReproducir(parsedYTChat.queryYT, true);
         }
-        const textoBaseChat = parsedYTChat.textoLimpio || (parsedYTChat.queryYT ? ('Listo, te puse ' + parsedYTChat.queryYT + ' en YouTube.') : '');
+        const textoBaseChat = parsedYTChat.textoLimpio || (parsedYTChat.queryYT ? ('Listo, te preparé ' + parsedYTChat.queryYT + ' en YouTube.') : '');
         const finalResp = anexarIntrigaNombreSiCorresponde(textoBaseChat);
         let elFinal = document.getElementById(idS2);
         if (elFinal) {
           elFinal.innerHTML = '<b>LIBRE:</b> ' + formatearMensajeChatHTML(finalResp);
         }
-        const colaFinalChat = finalResp.slice(largoVozEmitidoChat).trim();
-        if (colaFinalChat) encolarVoz(colaFinalChat, null);
         agregarMemoria('user', adjunto ? (m + ' [Adjunto: ' + adjunto.nombre + ']') : m);
         agregarMemoria('model', finalResp);
         guardarChat();
         nombreRecienCapturado = false;
+        if (sonidoActivo) hablarConLIBRE(finalResp);
         return;
       }
       nombreRecienCapturado = false;
       let elErr = document.getElementById(idS2);
+      const errResp = 'Error de conexión: ' + (ultimoErrorGemini || 'revisá tu clave de API en el panel de administración.');
       if (elErr) {
-        elErr.innerHTML = '<b>LIBRE:</b> Error de conexión: ' + escaparHTMLChat(ultimoErrorGemini || 'revisá tu clave de API en el panel de administración.');
+        elErr.innerHTML = '<b>LIBRE:</b> ' + escaparHTMLChat(errResp);
       }
+      if (sonidoActivo) hablarConLIBRE(errResp);
       return;
     }
 
@@ -7314,5 +7591,7 @@ async function preguntar() {
   }
 }
 </script>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
