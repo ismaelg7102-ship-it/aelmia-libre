@@ -1,0 +1,6 @@
+{
+  "name": "AELMIA - La Casa de LIBRE",
+  "description": "La casa de LIBRE. Tu compañero inteligente, editor PRO, música y video en YouTube y noticias.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

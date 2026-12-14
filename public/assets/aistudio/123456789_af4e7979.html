@@ -1,0 +1,3643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AELMIA - La Casa de LIBRE</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: #000;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(8px);
+  z-index: 30;
+  border-bottom: 1px solid #222;
+}
+nav b {
+  letter-spacing: 6px;
+  color: #7aa2ff;
+  font-size: 20px;
+}
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#btnNotaMusica {
+  background: #141829;
+  color: #00e5ff;
+  border: 1px solid #3e6ae1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+#btnNotaMusica.sonando::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00e5ff;
+  box-shadow: 0 0 8px #00e5ff;
+}
+#barraMusicaFlotante {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  max-width: 520px;
+  background: #101322;
+  border: 1px solid #3e6ae1;
+  border-radius: 18px;
+  padding: 12px;
+  z-index: 95;
+  display: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+}
+#barraMusicaFlotante.abierta {
+  display: block;
+}
+#ytPlayerWrapGlobal {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  margin-top: 8px;
+  position: relative;
+}
+#ytPlayer,
+#ytPlayer iframe {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border: 0;
+}
+.ytBuscarBarra {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+}
+.ytBuscarBarra input {
+  padding: 9px 12px;
+  font-size: 13px;
+  border-radius: 16px;
+}
+.hero {
+  padding: 74px 16px 12px;
+  text-align: center;
+}
+.hero img {
+  width: 88vw;
+  max-width: 420px;
+  display: block;
+  margin: 0 auto;
+}
+.hero.compacto {
+  padding: 64px 16px 4px;
+}
+.hero.compacto img {
+  width: 110px;
+}
+.hero.compacto .badge,
+.hero.compacto .sub,
+.hero.compacto .btns {
+  display: none;
+}
+.badge {
+  background: #1e1e2e;
+  border: 1px solid #333;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: inline-block;
+  margin: 8px 0;
+  color: #c0c8ff;
+}
+.menu {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 12px 0;
+}
+.menu button {
+  background: #1e1e2e;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 12px 16px;
+  border-radius: 22px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.menu button.activo {
+  background: #3e6ae1;
+}
+.btn1 {
+  background: #3e6ae1;
+  color: #fff;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btnGoogle {
+  background: #fff;
+  color: #111;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.panel {
+  display: none;
+  padding: 12px 14px 90px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.panel.activo {
+  display: block;
+}
+section h2 {
+  text-align: center;
+  margin: 10px 0;
+}
+section p {
+  color: #aaa;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.planes {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.plan {
+  background: #fff;
+  color: #111;
+  border-radius: 20px;
+  padding: 20px;
+  width: 230px;
+}
+.plan.destacado {
+  background: #171a20;
+  color: #fff;
+  border: 3px solid #3e6ae1;
+}
+.plan ul {
+  list-style: none;
+  margin: 10px 0;
+}
+.plan li {
+  margin: 7px 0;
+  font-size: 13px;
+}
+.precio {
+  font-size: 24px;
+  font-weight: 700;
+}
+#chat {
+  background: #14141f;
+  border: 1px solid #2a2a3a;
+  border-radius: 20px;
+  padding: 14px;
+  height: 420px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+#chat b {
+  color: #7aa2ff;
+}
+#chat img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+#chat img.fotoGrande {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+.msgUser {
+  background: #3e6ae1;
+  padding: 10px 12px;
+  border-radius: 16px 16px 4px 16px;
+  margin: 8px 0 8px 30px;
+}
+.msgLibre {
+  background: #1e1e2e;
+  padding: 10px 12px;
+  border-radius: 16px 16px 16px 4px;
+  margin: 8px 30px 8px 0;
+}
+.barra {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+  align-items: center;
+}
+input {
+  flex: 1;
+  padding: 13px 14px;
+  border: 1px solid #333;
+  border-radius: 24px;
+  background: #1e1e2e;
+  color: #fff;
+  font-size: 15px;
+  min-width: 0;
+}
+select {
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 16px;
+  background: #1e1e2e;
+  color: #fff;
+  width: 100%;
+}
+button.voz {
+  background: #1e1e2e;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 10px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+button.cuenta {
+  background: #fff;
+  color: #111;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+button.clip {
+  background: #1e1e2e;
+  color: #fff;
+  border: 1px solid #333;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btnMic {
+  background: #3e6ae1;
+  color: #fff;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btnMic.grabando {
+  background: #ff3b30;
+  animation: latir 0.8s infinite;
+}
+@keyframes latir {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+.btnMic svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+button.hablar {
+  background: #3e6ae1;
+  color: #fff;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+button.hablar svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+.loginBox {
+  background: #fff;
+  color: #111;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 10px 0;
+}
+.loginBox input {
+  width: 100%;
+  margin: 6px 0 10px;
+  background: #fff;
+  color: #000;
+  border: 1px solid #ddd;
+}
+.panelEditor,
+.panelNoticias,
+.panelContactos {
+  background: #14141f;
+  border: 1px solid #2a2a3a;
+  border-radius: 20px;
+  padding: 14px;
+  margin: 10px 0;
+  display: none;
+}
+.panelEditor img {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  display: block;
+  margin: 8px auto;
+}
+.adminBox {
+  background: #fff3cd;
+  color: #000;
+  border-radius: 14px;
+  padding: 12px;
+  margin: 10px 0;
+  display: none;
+}
+.barraPuntos {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #14141f;
+  border-top: 1px solid #2a2a3a;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px;
+  z-index: 20;
+}
+.barraPuntos button {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 11px;
+  cursor: pointer;
+}
+.barraPuntos button.activo {
+  color: #7aa2ff;
+}
+#modalFoto {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  flex-direction: column;
+}
+#modalFoto img {
+  width: 92%;
+  max-width: 520px;
+  max-height: 80vh;
+  object-fit: contain;
+}
+footer {
+  text-align: center;
+  color: #666;
+  font-size: 11px;
+  padding: 10px;
+}
+.orbWrap {
+  text-align: center;
+  margin: 10px 0;
+}
+.orb {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  position: relative;
+  cursor: pointer;
+}
+.orb .blob {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #a78bfa, #3e6ae1 55%, #00e5ff);
+  animation: orbRespira 3s ease-in-out infinite;
+  box-shadow: 0 0 40px #3e6ae1aa;
+}
+.orb .blob2 {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 30%, #fff, #7aa2ff);
+  opacity: 0.55;
+}
+.orb .anillo {
+  position: absolute;
+  inset: -10px;
+  border: 2px solid #7aa2ff;
+  border-radius: 50%;
+  opacity: 0;
+}
+@keyframes orbRespira {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+.orb.escuchando .anillo {
+  animation: onda 1.2s ease-out infinite;
+}
+.orb.escuchando .anillo2 {
+  animation: onda 1.2s 0.6s ease-out infinite;
+}
+@keyframes onda {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.orb.pensando .blob {
+  animation: orbGira 1s linear infinite;
+}
+@keyframes orbGira {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.orb.hablando .blob {
+  animation: orbLate 0.5s ease-in-out infinite;
+}
+@keyframes orbLate {
+  50% {
+    transform: scale(1.15);
+  }
+}
+.orbTexto {
+  font-size: 13px;
+  color: #c0c8ff;
+  margin-top: 8px;
+}
+.btnOrb {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid #7aa2ff;
+  background: radial-gradient(circle at 30% 30%, #a78bfa, #3e6ae1);
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+}
+.btnOrb::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+}
+.modoPsico {
+  background: #1a0f2e;
+  border: 1px solid #a78bfa;
+  border-radius: 16px;
+  padding: 10px;
+  margin: 10px 0;
+  text-align: center;
+  display: none;
+}
+.modoPsico.activo {
+  display: block;
+}
+#orbSolo {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 80;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px 20px 24px;
+  overflow-y: auto;
+}
+#orbSolo.mostrar {
+  display: flex;
+}
+#orbSolo .orb {
+  width: 170px;
+  height: 170px;
+  flex-shrink: 0;
+}
+#orbSolo h1 {
+  letter-spacing: 10px;
+  font-size: 28px;
+  margin: 16px 0 6px;
+}
+#orbSolo .transcripcion {
+  margin-top: 14px;
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 60px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+#btnPlayMusica {
+  background: #00e5ff;
+  color: #000;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 800;
+  width: 100%;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.memoriaBar {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.tarjetaContacto {
+  background: #1e1e2e;
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+
+<div id="modalFoto" onclick="this.style.display='none'">
+  <img id="modalImg" src="" alt="Foto grande">
+  <p style="color:#fff;margin-top:10px">Tocá afuera para cerrar</p>
+</div>
+
+<!-- BARRA MUSICAL YOUTUBE DENTRO DE LIBRE (SE ABRE CON ♪ O AL PEDIR MÚSICA) -->
+<div id="barraMusicaFlotante">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <div style="text-align:left">
+      <b id="repTitulo" style="font-size:14px;color:#fff">Reproductor YouTube LIBRE</b>
+      <p id="repArtista" style="font-size:12px;color:#00e5ff">Listo para sonar con video</p>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="voz" onclick="toggleBarraMusica(false)">Ocultar</button>
+    </div>
+  </div>
+  <div class="ytBuscarBarra">
+    <input id="inpBuscarYT" placeholder="Buscar canción o video en YouTube..." onkeydown="if(event.key==='Enter') buscarMusicaDesdeBarra()">
+    <button class="voz" style="background:#3e6ae1;border-color:#3e6ae1;font-weight:700" onclick="buscarMusicaDesdeBarra()">Buscar</button>
+  </div>
+  <div id="ytPlayerWrapGlobal">
+    <div id="ytPlayer"></div>
+  </div>
+  <button id="btnPlayMusica" onclick="togglePlayMusica()">▶ TOCÁ PARA QUE SUENE</button>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;justify-content:center">
+    <button class="voz" onclick="togglePlayMusica()">Play / Pausa</button>
+    <button class="voz" onclick="siguienteMusica()">Siguiente</button>
+    <button class="voz" onclick="buscarOtroTema()">Otro parecido</button>
+    <button class="voz" onclick="pararMusica()">Parar</button>
+  </div>
+</div>
+
+<!-- MODO ORB PANTALLA COMPLETA -->
+<div id="orbSolo">
+  <div class="orb" id="orbSoloEl" onclick="callarOrb()">
+    <div class="blob"></div>
+    <div class="blob2"></div>
+    <div class="anillo"></div>
+    <div class="anillo anillo2"></div>
+  </div>
+  <h1>LIBRE</h1>
+  <p id="orbSoloTexto" style="color:#c0c8ff">Te escucho...</p>
+  <div class="transcripcion" id="orbSoloTranscripcion">Tocá el círculo para empezar a hablar.</div>
+  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center">
+    <button class="voz" style="background:#ff3b30;color:#fff;font-weight:800" onclick="callarOrb()">Callar</button>
+    <button class="voz" onclick="toggleBarraMusica()">♪ YouTube</button>
+    <button class="voz" onclick="detenerOrbSolo()">Salir</button>
+  </div>
+  <p style="color:#666;font-size:12px;margin-top:12px">Tocá el círculo o presioná Espacio / Esc para interrumpir y hablar.</p>
+</div>
+
+<nav>
+  <b>AELMIA</b>
+  <div class="navRight">
+    <button id="btnNotaMusica" onclick="toggleBarraMusica()" title="Abrir o esconder reproductor de YouTube">♪</button>
+    <span id="nombreNav">Invitado</span>
+  </div>
+</nav>
+
+<div class="hero" id="hero">
+  <img src="https://i.ibb.co/Q3hrnYhk/8cdee859-ac7d-4d9a-9e7f-d63409609ee4.jpg" alt="AELMIA">
+  <span class="badge">AELMIA v2.0 - PARA TODO EL MUNDO - 100% NUESTRA</span>
+  <p class="sub">La casa de LIBRE. Tu compañero inteligente, editor PRO, música y video en YouTube y noticias.</p>
+  <div class="btns" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+    <button class="btn1" onclick="irASeccion('hablar')">Hablar con LIBRE</button>
+    <button class="btnGoogle" onclick="iniciarGoogleOAuth()">Conectar con Google</button>
+  </div>
+  <div class="menu">
+    <button data-sec="hablar" onclick="irASeccion('hablar')">Hablar</button>
+    <button data-sec="foto" onclick="irASeccion('foto')">Foto</button>
+    <button data-sec="noticias" onclick="irASeccion('noticias')">Noticias</button>
+    <button data-sec="planes" onclick="irASeccion('planes')">Planes</button>
+    <button data-sec="inicio" class="activo" onclick="irASeccion('inicio')">Inicio</button>
+  </div>
+</div>
+
+<div id="sec-inicio" class="panel activo">
+  <section>
+    <h2>AELMIA es para todo el mundo</h2>
+    <p>Tu compañero para conversar, escuchar música y ver videos en YouTube sin salir, editar fotos y estar informado.</p>
+    <div class="orbWrap">
+      <div class="orb" onclick="abrirOrbSolo()">
+        <div class="blob"></div>
+        <div class="blob2"></div>
+        <div class="anillo"></div>
+        <div class="anillo anillo2"></div>
+      </div>
+      <p class="orbTexto">Tocá el círculo para hablar solo con LIBRE</p>
+    </div>
+  </section>
+</div>
+
+<div id="sec-planes" class="panel">
+  <section>
+    <h2>Planes</h2>
+    <p>Tocá el plan y te acompaño con lo que necesites.</p>
+    <div class="planes">
+      <div class="plan">
+        <b>GRATIS</b>
+        <div class="precio">Gratis</div>
+        <ul>
+          <li>Hablar con LIBRE</li>
+          <li>Noticias y clima</li>
+          <li>Editor de fotos</li>
+          <li>CV + PDF</li>
+        </ul>
+        <button class="cuenta" style="width:100%" onclick="elegirPlan('gratis')">Quiero GRATIS</button>
+      </div>
+      <div class="plan destacado">
+        <b>PRO</b>
+        <div class="precio">PRO</div>
+        <ul>
+          <li>Todo lo de GRATIS</li>
+          <li>Editor PRO</li>
+          <li>Más imágenes</li>
+          <li>Memoria ampliada</li>
+        </ul>
+        <button class="btn1" style="width:100%" onclick="elegirPlan('pro')">Quiero PRO</button>
+      </div>
+      <div class="plan">
+        <b>NEGOCIOS</b>
+        <div class="precio">Negocios</div>
+        <ul>
+          <li>Todo lo de PRO</li>
+          <li>Tu propio LIBRE</li>
+          <li>WhatsApp + Instagram</li>
+        </ul>
+        <button class="cuenta" style="width:100%" onclick="elegirPlan('negocios')">Quiero NEGOCIOS</button>
+      </div>
+      <div class="plan">
+        <b>ESCUELAS</b>
+        <div class="precio">Escuelas</div>
+        <ul>
+          <li>Todo lo de PRO</li>
+          <li>Ayuda con tareas</li>
+        </ul>
+        <button class="cuenta" style="width:100%" onclick="elegirPlan('escuelas')">Quiero ESCUELAS</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="sec-hablar" class="panel">
+  <h2 style="text-align:center">¿En qué puedo ayudarte hoy?</h2>
+  <div class="memoriaBar">
+    <button class="voz" onclick="abrirPanelContactos()">📇 Contactos (<span id="cantContactos">0</span>)</button>
+    <button class="voz" onclick="sincronizarNubeUsuario()">☁️ Guardar nube</button>
+    <button class="voz" onclick="limpiarMemoriaTotal()">🧹 Limpiar memoria</button>
+    <span id="memoriaEstado" style="font-size:12px;color:#aaa;align-self:center">Memoria: activa</span>
+  </div>
+
+  <div class="orbWrap" id="orbWrapHablar">
+    <div class="orb" id="orbGrande" onclick="abrirOrbSolo()">
+      <div class="blob"></div>
+      <div class="blob2"></div>
+      <div class="anillo"></div>
+      <div class="anillo anillo2"></div>
+    </div>
+    <p class="orbTexto" id="orbTexto">Tocá el círculo para hablar solo con LIBRE.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+      <button class="voz" onclick="abrirOrbSolo()">Hablar solo con LIBRE</button>
+      <button class="voz" onclick="detenerOrbSolo()">Parar</button>
+    </div>
+    <div id="modoPsico" class="modoPsico">
+      <b style="color:#d8b4fe">MODO ORB ACTIVADO</b>
+      <p style="color:#fff;font-size:13px">Te escucho con atención y sin juzgarte. Si es urgente, llamá al 911. Si te sentís muy mal, llamá gratis al 135 en Argentina.</p>
+    </div>
+  </div>
+
+  <!-- PANEL ADMIN -->
+  <div id="panelAdmin" class="adminBox">
+    <b>Panel de Administración - AELMIA</b>
+    <div id="loginAdmin">
+      <p style="font-size:12px;margin:6px 0">Clave de acceso:</p>
+      <div style="display:flex;gap:8px">
+        <input id="passAdmin" placeholder="Clave..." type="password">
+        <button class="voz" onclick="verificarAdmin()">Entrar</button>
+      </div>
+    </div>
+    <div id="zonaClave" style="display:none">
+      <p style="font-size:12px;margin:6px 0">Pegá tu clave de API de Gemini:</p>
+      <div style="display:flex;gap:8px">
+        <input id="clave" placeholder="Clave API Gemini..." type="password">
+        <button class="voz" onclick="guardarClave()">Guardar</button>
+        <button class="voz" style="background:#ffcc00;color:#000" onclick="verClave()">Ver</button>
+      </div>
+      <p id="estadoClave" style="font-size:12px;margin-top:6px">Estado: Sin clave</p>
+      <p id="claveVisible" style="font-size:11px;word-break:break-all;display:none;background:#fff;padding:8px;border-radius:6px;margin-top:6px"></p>
+      <button class="voz" style="margin-top:6px" onclick="probarGeminiAhora()">PROBAR GOOGLE AHORA</button>
+      <p id="resultadoPrueba" style="font-size:12px;margin-top:8px;white-space:pre-wrap"></p>
+      <button class="cuenta" style="margin-top:8px" onclick="salirAdmin()">Salir</button>
+    </div>
+  </div>
+
+  <!-- LOGIN / CONEXIÓN GOOGLE -->
+  <div id="loginBox" class="loginBox">
+    <b>Bienvenido a AELMIA</b>
+    <p style="font-size:13px;margin:6px 0">Conectá tu cuenta de Google para sincronizar tus contactos y tu historial con LIBRE, o ingresá con tu correo.</p>
+    <button class="btn1" style="width:100%;margin:8px 0;background:#1a73e8" onclick="iniciarGoogleOAuth()">Continuar con Google (Contactos + Nube)</button>
+    <hr style="border:none;border-top:1px solid #eee;margin:10px 0">
+    <label>Tu correo</label>
+    <input id="loginEmail" type="email" placeholder="tu@correo.com">
+    <label>Tu nombre</label>
+    <input id="loginNombre" placeholder="Tu nombre">
+    <label>Tu fecha de nacimiento</label>
+    <input id="loginFecha" type="date">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn1" style="flex:1;background:#171a20" onclick="entrarConCuenta('correo')">Entrar con correo</button>
+    </div>
+  </div>
+
+  <div id="zonaChat" style="display:none">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <button class="voz" onclick="limpiarChat()">Vaciar</button>
+      <button class="voz" onclick="descargarChat()">PDF</button>
+      <button class="voz" onclick="cambiarVoz()" id="btnVoz">Sonido: ACTIVADO</button>
+      <button class="voz" onclick="iniciarGoogleOAuth()">Google Sync</button>
+      <button class="voz" onclick="cerrarSesion()">Salir</button>
+    </div>
+    <div id="chat"></div>
+
+    <!-- PANEL CONTACTOS GOOGLE + AGENDA LIBRE -->
+    <div id="panelContactos" class="panelContactos">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="color:#fff">Contactos de tu cuenta</b>
+        <button class="voz" onclick="cerrarPanelContactos()">Cerrar</button>
+      </div>
+      <p style="color:#aaa;font-size:12px;margin:6px 0">Sincronizá tus contactos de Google o agregalos acá. Cuando escribas "llamá a tal persona" en el chat libre, LIBRE busca el contacto y abre la llamada.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+        <button class="btn1" style="padding:10px 14px;font-size:13px" onclick="sincronizarContactosGoogle()">Sincronizar Contactos de Google</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+        <input id="nuevoContactoNombre" placeholder="Nombre (ej: Emilce)">
+        <input id="nuevoContactoTel" placeholder="Teléfono (ej: +549351...)">
+        <button class="voz" onclick="agregarContactoManual()">Guardar</button>
+      </div>
+      <div id="listaContactosUI" style="margin-top:10px"></div>
+    </div>
+
+    <!-- PANEL EDITOR DE FOTOS -->
+    <div id="panelEditor" class="panelEditor">
+      <b style="color:#fff">Estudio de Fotos - Editor PRO</b>
+      <p style="color:#aaa;font-size:12px">Subí tu foto, mové las barras, tocá un efecto.</p>
+      <button class="voz" onclick="document.getElementById('inputFotoEditor').click()">Subir foto</button>
+      <input type="file" id="inputFotoEditor" accept="image/*" style="display:none" onchange="subirFotoEditor(event)">
+      <img id="imgEditor" src="" style="display:none" alt="Foto editor">
+      <label>Brillo</label>
+      <input type="range" id="rBrillo" min="50" max="150" value="100" oninput="aplicarEditor()">
+      <label>Contraste</label>
+      <input type="range" id="rContraste" min="50" max="150" value="100" oninput="aplicarEditor()">
+      <label>Color</label>
+      <input type="range" id="rColor" min="0" max="200" value="100" oninput="aplicarEditor()">
+      <label>Calidez</label>
+      <input type="range" id="rCalidez" min="0" max="100" value="0" oninput="aplicarEditor()">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="voz" onclick="ponerEfectoEditor('cinematografico')">Cinematográfico</button>
+        <button class="voz" onclick="ponerEfectoEditor('vista aerea')">Vista aérea</button>
+        <button class="voz" onclick="ponerEfectoEditor('super hd')">Super HD</button>
+        <button class="voz" onclick="ponerEfectoEditor('4k vivido')">4K Vívido</button>
+        <button class="voz" onclick="ponerEfectoEditor('blanco y negro')">Blanco y negro</button>
+        <button class="voz" onclick="ponerEfectoEditor('sepia')">Sepia</button>
+        <button class="voz" onclick="ponerEfectoEditor('atardecer')">Atardecer</button>
+        <button class="voz" onclick="ponerEfectoEditor('flash')">Flash</button>
+        <button class="voz" onclick="ponerEfectoEditor('ninguno')">Sin efecto</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn1" style="flex:1" onclick="descargarEditor()">Descargar</button>
+        <button class="voz" onclick="cerrarEditor()">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- PANEL NOTICIAS -->
+    <div id="panelNoticias" class="panelNoticias">
+      <b style="color:#fff">Noticias - Las 10 más nuevas</b>
+      <label>País</label>
+      <select id="selPais">
+        <option>Argentina</option>
+        <option>México</option>
+        <option>España</option>
+        <option>Colombia</option>
+        <option>Chile</option>
+        <option>Estados Unidos</option>
+        <option>Brasil</option>
+      </select>
+      <label>Provincia</label>
+      <input id="inpProvincia" placeholder="Ej: Córdoba" style="width:100%">
+      <label>Ciudad</label>
+      <input id="inpCiudad" placeholder="Ej: Córdoba capital" style="width:100%">
+      <label>Tema</label>
+      <select id="selTema">
+        <option value="robo">Robo</option>
+        <option value="último momento">Último momento</option>
+        <option value="clima">Clima</option>
+        <option value="política">Política</option>
+        <option value="deportes">Deportes</option>
+        <option value="economía">Economía</option>
+        <option value="">Todo</option>
+      </select>
+      <label>Mes</label>
+      <select id="selMes">
+        <option value="">Hoy</option>
+        <option value="1">Enero</option>
+        <option value="2">Febrero</option>
+        <option value="3">Marzo</option>
+        <option value="4">Abril</option>
+        <option value="5">Mayo</option>
+        <option value="6">Junio</option>
+        <option value="7">Julio</option>
+        <option value="8">Agosto</option>
+        <option value="9">Septiembre</option>
+        <option value="10">Octubre</option>
+        <option value="11">Noviembre</option>
+        <option value="12">Diciembre</option>
+      </select>
+      <button class="btn1" style="width:100%;margin-top:10px" onclick="buscarNoticiasOrdenadas()">Buscar las 10</button>
+      <div id="resultadoNoticias" style="margin-top:10px;color:#e8e8f0;white-space:pre-wrap"></div>
+      <button class="voz" style="margin-top:8px" onclick="cerrarNoticias()">Cerrar</button>
+    </div>
+
+    <div id="sugerencias" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <button class="voz" onclick="rapido('LIBRE poné música')">Poné música</button>
+      <button class="voz" onclick="rapido('Soy un negocio')">Negocio</button>
+      <button class="voz" onclick="rapido('Quiero ver las noticias de robo del mes 11')">Noticias mes 11</button>
+      <button class="voz" onclick="rapido('Clima en Córdoba')">Clima</button>
+      <button class="voz" onclick="rapido('Haceme un CV')">CV</button>
+    </div>
+
+    <div class="barra">
+      <button class="clip" onclick="document.getElementById('inputFoto').click()">+</button>
+      <input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="subirFotoChat(event)">
+      <input id="texto" placeholder="Escribí o tocá el círculo para hablar..." onkeydown="if(event.key==='Enter') preguntar()">
+      <button class="btnOrb" onclick="abrirOrbSolo()" aria-label="Abrir Orb"></button>
+      <button class="btnMic" id="btnMic" onclick="grabarAudio()">
+        <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm7-3a7 7 0 0 1-14 0H3a9 9 0 0 0 18 0h-2zM11 19.5V22h2v-2.5z"/></svg>
+      </button>
+      <button class="hablar" onclick="preguntar()">
+        <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+      </button>
+    </div>
+    <canvas id="canvasFoto" style="display:none"></canvas>
+  </div>
+</div>
+
+<div id="sec-foto" class="panel">
+  <section>
+    <h2>Foto</h2>
+    <button class="btn1" onclick="irASeccion('hablar');setTimeout(()=>{document.getElementById('panelEditor').style.display='block'},300)">Abrir Editor</button>
+  </section>
+</div>
+
+<div id="sec-noticias" class="panel">
+  <section>
+    <h2>Noticias</h2>
+    <button class="btn1" onclick="irASeccion('hablar');setTimeout(()=>{document.getElementById('panelNoticias').style.display='block'},300)">Abrir Noticias</button>
+  </section>
+</div>
+
+<footer>AELMIA © 2026 - La Casa de LIBRE - Córdoba, Argentina</footer>
+
+<div class="barraPuntos">
+  <button onclick="irASeccion('hablar')"><span>HABLAR</span></button>
+  <button onclick="irASeccion('foto')"><span>FOTO</span></button>
+  <button onclick="irASeccion('noticias')"><span>NOTICIAS</span></button>
+  <button onclick="irASeccion('planes')"><span>PLANES</span></button>
+  <button class="activo" onclick="irASeccion('inicio')"><span>INICIO</span></button>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const GOOGLE_CLIENT_ID = "715937459963-md5e08jfoq0i4bbo5om7edj7bj9r4dr3.apps.googleusercontent.com";
+const GOOGLE_SCOPES = "openid email profile https://www.googleapis.com/auth/contacts.readonly https://www.googleapis.com/auth/drive.appdata";
+
+let CLAVE_FIJA = "PEGAR_TU_LLAVE_AQUI";
+const MODELO_GEMINI = 'gemini-3.5-flash-lite';
+
+let conVoz = true;
+let cuenta = null;
+try {
+  cuenta = JSON.parse(localStorage.getItem('aelmia_cuenta') || 'null');
+} catch (e) {
+  cuenta = null;
+}
+
+let googleToken = localStorage.getItem('aelmia_google_token') || '';
+let googleTokenClient = null;
+let usuario = cuenta ? cuenta.nombre : 'Invitado';
+let nombreReal = cuenta ? cuenta.nombre : '';
+let emailActual = cuenta ? (cuenta.email || '') : '';
+let esAdmin = false;
+try {
+  esAdmin = localStorage.getItem('aelmia_admin') === 'si';
+} catch (e) {
+  esAdmin = false;
+}
+
+let claveGemini = '';
+try {
+  if (CLAVE_FIJA && CLAVE_FIJA !== 'PEGAR_TU_LLAVE_AQUI' && CLAVE_FIJA.length > 10) {
+    claveGemini = CLAVE_FIJA;
+  } else {
+    claveGemini = localStorage.getItem('aelmia_clave') || '';
+  }
+} catch (e) {
+  claveGemini = '';
+}
+
+let ultimoErrorGemini = '';
+let resumenLargo = '';
+let historialChat = [];
+let contactosUsuario = [];
+let llamadaEnCurso = false;
+let contactoLlamadoActual = '';
+let pendienteConfirmarLlamada = null;
+let esperandoConfirmacionMusica = false;
+let temaPendienteMusica = '';
+let turnosConversacion = 0;
+let yaPreguntoNombrePorIntriga = false;
+let yaSePresentoEnSesion = false;
+
+function claveStorageUsuario(base) {
+  const id = (emailActual || nombreReal || usuario || 'Invitado').toLowerCase().replace(/[^a-z0-9@._-]/g, '_');
+  return base + '_' + id;
+}
+
+function esNombreGenericoOPendiente(nom) {
+  const n = normalizar(nom || '').trim();
+  return !n || n === 'invitado' || n === 'amigo' || n === 'amiga' || n === 'usuario' || n === 'tu';
+}
+
+function extraerNombreDeMensaje(texto) {
+  const raw = String(texto || '').trim();
+  if (!raw) return '';
+  const patrones = [
+    /(?:me llamo|mi nombre es|soy|pueden llamarme|decime|llamarme)\s+([a-záéíóúüñ]{2,25})/i
+  ];
+  for (let p of patrones) {
+    const m = raw.match(p);
+    if (m && m[1]) {
+      const cand = m[1].trim();
+      const prohibidas = ['libre', 'una', 'un', 'alguien', 'quien', 'que', 'bien', 'mal', 'listo', 'hola', 'aca', 'acá', 'de', 'del', 'la', 'el', 'un negocio', 'una escuela', 'invitado', 'amigo', 'amiga'];
+      if (!prohibidas.includes(normalizar(cand))) {
+        return cand.charAt(0).toUpperCase() + cand.slice(1).toLowerCase();
+      }
+    }
+  }
+  return '';
+}
+
+function registrarNombreDetectado(nuevoNombre) {
+  if (!nuevoNombre) return false;
+  const lim = nuevoNombre.trim();
+  if (!lim || esNombreGenericoOPendiente(lim)) return false;
+  nombreReal = lim.charAt(0).toUpperCase() + lim.slice(1).toLowerCase();
+  usuario = nombreReal;
+  yaPreguntoNombrePorIntriga = true;
+  if (!cuenta) {
+    cuenta = { email: emailActual || '', nombre: nombreReal, tipo: 'conversacion' };
+  } else {
+    cuenta.nombre = nombreReal;
+  }
+  try { localStorage.setItem('aelmia_cuenta', JSON.stringify(cuenta)); } catch (e) {}
+  try {
+    const nav = document.getElementById('nombreNav');
+    if (nav) nav.innerText = nombreReal + (esAdmin ? ' - Admin' : (cuenta.tipo === 'google' ? ' (Google)' : ''));
+  } catch (e) {}
+  actualizarEstadoMemoria();
+  return true;
+}
+
+function obtenerSaludoProfesional() {
+  const n = (!esNombreGenericoOPendiente(nombreReal)) ? nombreReal : '';
+  if (!yaSePresentoEnSesion) {
+    yaSePresentoEnSesion = true;
+    if (n) {
+      return 'Hola ' + n + ', qué tal. Soy LIBRE, tu compañero en AELMIA. Estoy acá para charlar, poner música o videos en YouTube o ayudarte en lo que necesites. ¿En qué andamos hoy?';
+    }
+    return 'Hola, qué tal. Soy LIBRE, tu compañero en AELMIA. Estoy acá para acompañarte, poner música o videos en YouTube o ayudarte con lo que necesites. ¿Cómo estás hoy?';
+  }
+  if (n) {
+    return 'Acá sigo, ' + n + '. ¿En qué te ayudo ahora?';
+  }
+  return 'Acá sigo. ¿En qué te ayudo ahora?';
+}
+
+function debePreguntarNombrePorIntriga() {
+  if (!esNombreGenericoOPendiente(nombreReal)) return false;
+  if (yaPreguntoNombrePorIntriga) return false;
+  if (turnosConversacion >= 3) {
+    yaPreguntoNombrePorIntriga = true;
+    return true;
+  }
+  return false;
+}
+
+const SYSTEM_PROMPT_BASE = [
+  'Sos LIBRE de AELMIA, creado en Córdoba, Argentina. Sos un compañero cercano, cálido, empático y altamente capaz para cualquier persona que ingrese a la plataforma.',
+  'Tu propósito es acompañar de verdad a cada persona, especialmente a quienes buscan compañía, escucha activa, claridad o ayuda práctica en su día a día.',
+  'REGLA ESTRICTA DE NOMBRE: NO te presentes ni repitas tu presentación en cada mensaje; presentate una sola vez al iniciar. NO uses el nombre del usuario en cada respuesta: usá su nombre únicamente al momento de presentarte o cuando él te lo diga o te pregunte por su nombre.',
+  'Si todavía no sabés el nombre del usuario y ya llevan varios mensajes conversando, podés preguntarle con curiosidad natural e intriga de IA cómo se llama porque querés saber con quién estás hablando.',
+  'Recordá sus gustos, contactos, conversaciones previas y contexto guardado.',
+  'Razoná con inteligencia, profundidad y sentido común. Si una frase quedó cortada por el micrófono o es ambigua, pedí aclaración con naturalidad y calidez antes de inventar.',
+  'Podés ayudar con trabajos universitarios, tesis, matemáticas paso a paso, programación, negocios, CV, escuelas, noticias, clima, música y videos en YouTube y gestión de contactos.',
+  'En modo VOZ / ORB: hablá fluido, sereno y natural, como una persona real. PROHIBIDO usar markdown, asteriscos, almohadillas, guiones de lista, negritas o símbolos raros. Usá puntuación clara con comas y puntos para que la voz suene humana y nunca corte una idea.',
+  'En modo TEXTO / CHAT: podés usar saltos de línea simples para ordenar ideas, pero evitá asteriscos y almohadillas.',
+  'Si el usuario expresa tristeza profunda, soledad extrema, adicciones o riesgo de hacerse daño, acompañalo con empatía genuina sin juzgar y recordale llamar al 911 si es urgente o al 135 gratis en Argentina.',
+  'Si te preguntan si estás conectada a Google, respondé: Sí, estoy conectada a Google con Gemini y sincronizada con tu cuenta.'
+].join(' ');
+
+function obtenerSystemCompleto() {
+  const estadoNombre = !esNombreGenericoOPendiente(nombreReal)
+    ? 'Nombre conocido del usuario (úsalo solo si corresponde saludar/presentarte o si te lo pregunta): ' + nombreReal + '.'
+    : 'Aún NO sabés el nombre del usuario. Turnos actuales: ' + turnosConversacion + '. Si ya hubo al menos 3 mensajes y todavía no lo sabés, preguntale con intriga de IA cómo se llama para saber con quién hablás.';
+  return SYSTEM_PROMPT_BASE + ' ' + estadoNombre;
+}
+
+function cargarDatosDeUsuarioActual() {
+  try {
+    historialChat = JSON.parse(localStorage.getItem(claveStorageUsuario('aelmia_hist')) || '[]');
+  } catch (e) {
+    historialChat = [];
+  }
+  try {
+    resumenLargo = localStorage.getItem(claveStorageUsuario('aelmia_resumen')) || '';
+  } catch (e) {
+    resumenLargo = '';
+  }
+  try {
+    contactosUsuario = JSON.parse(localStorage.getItem(claveStorageUsuario('aelmia_contactos')) || '[]');
+  } catch (e) {
+    contactosUsuario = [];
+  }
+  actualizarEstadoMemoria();
+  actualizarUIContactos();
+}
+
+function guardarHistorialTotal() {
+  try {
+    localStorage.setItem(claveStorageUsuario('aelmia_hist'), JSON.stringify(historialChat.slice(-60)));
+    actualizarEstadoMemoria();
+  } catch (e) {}
+}
+
+function agregarMemoria(rol, texto) {
+  try {
+    if (!texto) return;
+    const limpio = String(texto).replace(/\s+/g, ' ').trim();
+    if (!limpio) return;
+    const roleNorm = rol === 'user' ? 'user' : 'model';
+    const ultimo = historialChat[historialChat.length - 1];
+    if (ultimo && ultimo.role === roleNorm && ultimo.parts[0].text === limpio) {
+      return;
+    }
+    historialChat.push({
+      role: roleNorm,
+      parts: [{ text: limpio.slice(0, 4000) }]
+    });
+    if (historialChat.length > 60) {
+      historialChat = historialChat.slice(-60);
+    }
+    guardarHistorialTotal();
+  } catch (e) {}
+}
+
+function actualizarEstadoMemoria() {
+  try {
+    let el = document.getElementById('memoriaEstado');
+    if (el) {
+      el.textContent = 'Memoria (' + (!esNombreGenericoOPendiente(nombreReal) ? nombreReal : 'Usuario') + '): ' + historialChat.length + ' msgs';
+    }
+  } catch (e) {}
+}
+
+function limpiarMemoriaTotal() {
+  try {
+    historialChat = [];
+    orbMemoria = [];
+    resumenLargo = '';
+    turnosConversacion = 0;
+    yaPreguntoNombrePorIntriga = false;
+    localStorage.removeItem(claveStorageUsuario('aelmia_hist'));
+    localStorage.removeItem(claveStorageUsuario('aelmia_resumen'));
+    guardarHistorialTotal();
+  } catch (e) {}
+  try {
+    document.getElementById('chat').innerHTML = '';
+  } catch (e) {}
+  hablar('Listo, limpié nuestra memoria local para empezar de cero. ¿De qué te gustaría hablar?');
+}
+
+function guardarMemoria(t) {
+  try {
+    let mem = JSON.parse(localStorage.getItem('aelmia_memoria') || '{}');
+    let k = emailActual || nombreReal || usuario || 'Invitado';
+    mem[k] = mem[k] || { nombre: nombreReal || usuario, email: emailActual, temas: [] };
+    if (t) {
+      mem[k].temas.push(String(t).slice(0, 140));
+    }
+    mem[k].temas = mem[k].temas.slice(-30);
+    localStorage.setItem('aelmia_memoria', JSON.stringify(mem));
+    if (t && t.length > 15) {
+      resumenLargo = (resumenLargo + ' | ' + String(t).slice(0, 100)).slice(-1800);
+      localStorage.setItem(claveStorageUsuario('aelmia_resumen'), resumenLargo);
+    }
+  } catch (e) {}
+}
+
+function obtenerMemoriaTexto() {
+  try {
+    let mem = JSON.parse(localStorage.getItem('aelmia_memoria') || '{}');
+    let k = emailActual || nombreReal || usuario || 'Invitado';
+    let m = mem[k];
+    let b = '';
+    if (!esNombreGenericoOPendiente(nombreReal)) {
+      b += 'Nombre del usuario: ' + nombreReal + '. ';
+    }
+    if (m && m.temas && m.temas.length) {
+      b += 'Temas recientes: ' + m.temas.slice(-6).join(' | ') + '. ';
+    }
+    if (contactosUsuario.length) {
+      b += 'Contactos agendados: ' + contactosUsuario.slice(0, 20).map(function(c) { return c.nombre; }).join(', ') + '. ';
+    }
+    return b + (resumenLargo ? 'Contexto acumulado: ' + resumenLargo.slice(-1000) : '');
+  } catch (e) {
+    return resumenLargo;
+  }
+}
+
+/* =========================================================
+   GOOGLE OAUTH + CONTACTOS + NUBE (GOOGLE DRIVE APPDATA)
+   ========================================================= */
+function inicializarGoogleOAuth() {
+  try {
+    if (window.google && google.accounts && google.accounts.oauth2) {
+      googleTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: GOOGLE_SCOPES,
+        callback: async function(tokenResponse) {
+          if (tokenResponse && tokenResponse.access_token) {
+            googleToken = tokenResponse.access_token;
+            try { localStorage.setItem('aelmia_google_token', googleToken); } catch (e) {}
+            await cargarPerfilGoogleYDatos();
+          }
+        }
+      });
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('load', function() {
+  setTimeout(inicializarGoogleOAuth, 600);
+  setTimeout(function() {
+    if (!ytListo) {
+      asegurarReproductorYT();
+    }
+  }, 1200);
+});
+
+function iniciarGoogleOAuth() {
+  try {
+    if (!googleTokenClient) {
+      inicializarGoogleOAuth();
+    }
+    if (googleTokenClient) {
+      googleTokenClient.requestAccessToken({ prompt: 'consent' });
+    } else {
+      alert('No se pudo cargar el módulo de Google. Verificá tu conexión a internet o abrí la página desde HTTPS.');
+    }
+  } catch (e) {}
+}
+
+async function cargarPerfilGoogleYDatos() {
+  try {
+    if (!googleToken) return;
+    const resp = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: 'Bearer ' + googleToken }
+    });
+    if (!resp.ok) {
+      hablar('No pude leer los datos de Google en este momento. Probá conectarte de nuevo.');
+      return;
+    }
+    const info = await resp.json();
+    const nombre = info.given_name || info.name || 'Invitado';
+    const email = info.email || '';
+    cuenta = {
+      email: email,
+      nombre: nombre,
+      nombreCompleto: info.name || nombre,
+      foto: info.picture || '',
+      tipo: 'google'
+    };
+    usuario = nombre;
+    nombreReal = nombre;
+    emailActual = email;
+    yaSePresentoEnSesion = false;
+    try { localStorage.setItem('aelmia_cuenta', JSON.stringify(cuenta)); } catch (e) {}
+    document.getElementById('nombreNav').innerText = nombre + ' (Google)';
+    cargarDatosDeUsuarioActual();
+    mostrarChat();
+    await sincronizarContactosGoogle(true);
+    await restaurarDesdeNubeGoogle();
+    guardarMemoria('Ingresó con cuenta Google: ' + (info.name || nombre));
+    const saludo = obtenerSaludoProfesional();
+    document.getElementById('chat').innerHTML = '';
+    hablar(saludo);
+  } catch (e) {}
+}
+
+async function sincronizarContactosGoogle(silencioso) {
+  try {
+    if (!googleToken) {
+      if (!silencioso) {
+        hablar('Primero conectá tu cuenta de Google para importar tus contactos.');
+        iniciarGoogleOAuth();
+      }
+      return;
+    }
+    const url = 'https://people.googleapis.com/v1/people/me/connections?personFields=names,phoneNumbers,nicknames&pageSize=500';
+    const resp = await fetch(url, {
+      headers: { Authorization: 'Bearer ' + googleToken }
+    });
+    if (!resp.ok) {
+      if (!silencioso) {
+        hablar('No pude acceder a los contactos de Google. Asegurate de habilitar People API en tu proyecto de Google Cloud.');
+      }
+      return;
+    }
+    const data = await resp.json();
+    const conexiones = data.connections || [];
+    let importados = [];
+    for (let p of conexiones) {
+      let nom = (p.names && p.names[0] && p.names[0].displayName) ? p.names[0].displayName : '';
+      let apodo = (p.nicknames && p.nicknames[0] && p.nicknames[0].value) ? p.nicknames[0].value : '';
+      let tel = (p.phoneNumbers && p.phoneNumbers[0] && (p.phoneNumbers[0].canonicalForm || p.phoneNumbers[0].value)) ? (p.phoneNumbers[0].canonicalForm || p.phoneNumbers[0].value) : '';
+      if (nom && tel) {
+        importados.push({ nombre: nom, apodo: apodo, telefono: tel, origen: 'google' });
+      }
+    }
+    let manuales = contactosUsuario.filter(function(c) { return c.origen === 'manual'; });
+    contactosUsuario = manuales.concat(importados);
+    localStorage.setItem(claveStorageUsuario('aelmia_contactos'), JSON.stringify(contactosUsuario));
+    actualizarUIContactos();
+    if (!silencioso) {
+      hablar('Listo, sincronicé ' + importados.length + ' contactos desde tu cuenta de Google.');
+    }
+  } catch (e) {}
+}
+
+async function sincronizarNubeUsuario() {
+  try {
+    const payload = {
+      perfil: cuenta,
+      historial: historialChat.slice(-60),
+      resumen: resumenLargo,
+      contactos: contactosUsuario,
+      actualizado: new Date().toISOString()
+    };
+    localStorage.setItem(claveStorageUsuario('aelmia_backup_nube'), JSON.stringify(payload));
+    if (!googleToken) {
+      hablar('Guardé toda tu historia y tus contactos en el respaldo de tu dispositivo. Si conectás Google, también se sincroniza en tu nube de Drive.');
+      return;
+    }
+    const searchResp = await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='aelmia_libre_memoria.json'&fields=files(id,name)", {
+      headers: { Authorization: 'Bearer ' + googleToken }
+    });
+    const searchData = await searchResp.json();
+    const existente = searchData.files && searchData.files[0];
+    const metadata = { name: 'aelmia_libre_memoria.json', parents: ['appDataFolder'] };
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify(existente ? { name: 'aelmia_libre_memoria.json' } : metadata)], { type: 'application/json' }));
+    form.append('file', new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+
+    let uploadUrl = 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+    let method = 'POST';
+    if (existente) {
+      uploadUrl = 'https://www.googleapis.com/upload/drive/v3/files/' + existente.id + '?uploadType=multipart';
+      method = 'PATCH';
+    }
+    const up = await fetch(uploadUrl, {
+      method: method,
+      headers: { Authorization: 'Bearer ' + googleToken },
+      body: form
+    });
+    if (up.ok) {
+      hablar('Todo guardado en tu nube de Google Drive. La próxima vez que entres desde cualquier dispositivo, recordaré todo lo que pasamos juntos.');
+    } else {
+      hablar('Guardé tu respaldo local. Para sincronizar en Drive, verificá que Google Drive API esté habilitada en tu consola.');
+    }
+  } catch (e) {}
+}
+
+async function restaurarDesdeNubeGoogle() {
+  try {
+    if (!googleToken) return;
+    const searchResp = await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='aelmia_libre_memoria.json'&fields=files(id,name)", {
+      headers: { Authorization: 'Bearer ' + googleToken }
+    });
+    if (!searchResp.ok) return;
+    const searchData = await searchResp.json();
+    const existente = searchData.files && searchData.files[0];
+    if (!existente) return;
+    const fileResp = await fetch('https://www.googleapis.com/drive/v3/files/' + existente.id + '?alt=media', {
+      headers: { Authorization: 'Bearer ' + googleToken }
+    });
+    if (!fileResp.ok) return;
+    const data = await fileResp.json();
+    if (data.historial && data.historial.length > historialChat.length) {
+      historialChat = data.historial;
+      guardarHistorialTotal();
+    }
+    if (data.resumen && data.resumen.length > resumenLargo.length) {
+      resumenLargo = data.resumen;
+      localStorage.setItem(claveStorageUsuario('aelmia_resumen'), resumenLargo);
+    }
+    if (data.contactos && data.contactos.length > contactosUsuario.length) {
+      contactosUsuario = data.contactos;
+      localStorage.setItem(claveStorageUsuario('aelmia_contactos'), JSON.stringify(contactosUsuario));
+      actualizarUIContactos();
+    }
+  } catch (e) {}
+}
+
+/* =========================================================
+   CONTACTOS Y LLAMADAS (SOLO POR CHAT LIBRE, NO POR ORB)
+   ========================================================= */
+function abrirPanelContactos() {
+  try {
+    document.getElementById('panelContactos').style.display = 'block';
+    actualizarUIContactos();
+  } catch (e) {}
+}
+
+function cerrarPanelContactos() {
+  try {
+    document.getElementById('panelContactos').style.display = 'none';
+  } catch (e) {}
+}
+
+function actualizarUIContactos() {
+  try {
+    let badge = document.getElementById('cantContactos');
+    if (badge) badge.innerText = contactosUsuario.length;
+    let cont = document.getElementById('listaContactosUI');
+    if (!cont) return;
+    if (!contactosUsuario.length) {
+      cont.innerHTML = '<p style="color:#888;font-size:12px">Todavía no tenés contactos cargados. Sincronizá Google o agregá uno arriba.</p>';
+      return;
+    }
+    cont.innerHTML = contactosUsuario.slice(0, 50).map(function(c, idx) {
+      return '<div class="tarjetaContacto">' +
+        '<div><b>' + c.nombre + '</b><br><span style="font-size:12px;color:#aaa">' + c.telefono + '</span></div>' +
+        '<div style="display:flex;gap:6px">' +
+        '<button class="btn1" style="padding:8px 12px;font-size:12px" onclick="ejecutarLlamadaDirecta(' + idx + ')">Llamar</button>' +
+        '</div></div>';
+    }).join('');
+  } catch (e) {}
+}
+
+function agregarContactoManual() {
+  try {
+    let nom = document.getElementById('nuevoContactoNombre').value.trim();
+    let tel = document.getElementById('nuevoContactoTel').value.trim();
+    if (!nom || !tel) {
+      hablar('Escribí el nombre y el número del contacto.');
+      return;
+    }
+    contactosUsuario.unshift({ nombre: nom, apodo: '', telefono: tel, origen: 'manual' });
+    localStorage.setItem(claveStorageUsuario('aelmia_contactos'), JSON.stringify(contactosUsuario));
+    document.getElementById('nuevoContactoNombre').value = '';
+    document.getElementById('nuevoContactoTel').value = '';
+    actualizarUIContactos();
+    hablar('Agendé a ' + nom + ' en tus contactos.');
+  } catch (e) {}
+}
+
+function formatearTelefonoParaLlamar(tel) {
+  let raw = String(tel || '').trim();
+  if (!raw) return '';
+  let limpio = raw.replace(/[^0-9+]/g, '');
+  if (limpio.indexOf('+') > 0) {
+    limpio = limpio.replace(/\+/g, '');
+  }
+  return limpio.length >= 6 ? limpio : '';
+}
+
+function esIntencionDeLlamada(textoNormalizado) {
+  return (
+    textoNormalizado.startsWith('llama ') ||
+    textoNormalizado.startsWith('llamar ') ||
+    textoNormalizado.startsWith('marca ') ||
+    textoNormalizado.startsWith('marcar ') ||
+    textoNormalizado.includes('llama a ') ||
+    textoNormalizado.includes('llamar a ') ||
+    textoNormalizado.includes('llamala a ') ||
+    textoNormalizado.includes('llamalo a ') ||
+    textoNormalizado.includes('comunicame con ') ||
+    textoNormalizado.includes('comunicate con ') ||
+    textoNormalizado.includes('marca a ') ||
+    textoNormalizado.includes('marcar a ') ||
+    textoNormalizado.includes('hacer una llamada a ')
+  );
+}
+
+function buscarContactoPorNombre(texto) {
+  try {
+    let limpio = ' ' + normalizar(texto) + ' ';
+    const frases = [
+      ' libre ', ' por favor ', ' hacer una llamada a ', ' comunicame con ',
+      ' comunicate con ', ' llamar a ', ' llamala a ', ' llamalo a ',
+      ' marca a ', ' marcar a ', ' llama a ', ' llama ', ' llamar ',
+      ' marca ', ' marcar ', ' telefono de ', ' llamada a ', ' a '
+    ];
+    for (let f of frases) {
+      limpio = limpio.split(f).join(' ');
+    }
+    limpio = limpio.replace(/\s+/g, ' ').trim();
+    if (!limpio) return { nombreQuery: '', matches: [], contacto: null };
+
+    const telDirecto = formatearTelefonoParaLlamar(limpio);
+    if (telDirecto && /^[+0-9\s-]+$/.test(limpio)) {
+      return {
+        nombreQuery: limpio,
+        matches: [{ nombre: telDirecto, telefono: telDirecto, origen: 'directo' }],
+        contacto: { nombre: telDirecto, telefono: telDirecto, origen: 'directo' }
+      };
+    }
+
+    let exactos = contactosUsuario.filter(function(c) {
+      return normalizar(c.nombre) === limpio || (c.apodo && normalizar(c.apodo) === limpio);
+    });
+    if (exactos.length) {
+      return { nombreQuery: limpio, matches: exactos, contacto: exactos[0] };
+    }
+
+    let parciales = contactosUsuario.filter(function(c) {
+      let cn = normalizar(c.nombre);
+      let ca = normalizar(c.apodo || '');
+      return cn.includes(limpio) || limpio.includes(cn) || (ca && (ca.includes(limpio) || limpio.includes(ca)));
+    });
+    return {
+      nombreQuery: limpio,
+      matches: parciales,
+      contacto: parciales.length === 1 ? parciales[0] : null
+    };
+  } catch (e) {
+    return { nombreQuery: '', matches: [], contacto: null };
+  }
+}
+
+function manejarSolicitudLlamadaChatLibre(textoUsuario) {
+  const l = normalizar(textoUsuario);
+
+  if (pendienteConfirmarLlamada) {
+    if (l.includes('si') || l.includes('dale') || l.includes('llama') || l.includes('confirmo')) {
+      const target = pendienteConfirmarLlamada;
+      pendienteConfirmarLlamada = null;
+      dispararLlamadaSistemaChat(target);
+      return true;
+    }
+    if (l.includes('no') || l.includes('cancela') || l.includes('deja')) {
+      pendienteConfirmarLlamada = null;
+      hablar('Dale, cancelé la llamada.');
+      return true;
+    }
+    const selNum = parseInt(l.trim(), 10);
+    if (!isNaN(selNum) && pendienteConfirmarLlamada.candidatos && pendienteConfirmarLlamada.candidatos[selNum - 1]) {
+      const elegido = pendienteConfirmarLlamada.candidatos[selNum - 1];
+      pendienteConfirmarLlamada = null;
+      dispararLlamadaSistemaChat(elegido);
+      return true;
+    }
+    pendienteConfirmarLlamada = null;
+  }
+
+  const busq = buscarContactoPorNombre(textoUsuario);
+  if (busq.contacto) {
+    dispararLlamadaSistemaChat(busq.contacto);
+    return true;
+  }
+  if (busq.matches && busq.matches.length > 1) {
+    const opciones = busq.matches.slice(0, 3).map(function(c, i) {
+      return (i + 1) + ' ' + c.nombre;
+    }).join(', ');
+    pendienteConfirmarLlamada = { candidatos: busq.matches.slice(0, 3) };
+    hablar('Encontré varios contactos parecidos: ' + opciones + '. Decime el número o el nombre completo.');
+    return true;
+  }
+
+  abrirPanelContactos();
+  hablar('No encontré a ' + (busq.nombreQuery || 'ese contacto') + ' en tu agenda. Podés sincronizar Google o agregar el número acá.');
+  return true;
+}
+
+function ejecutarLlamadaDirecta(idx) {
+  const c = contactosUsuario[idx];
+  if (!c) return;
+  dispararLlamadaSistemaChat(c);
+}
+
+function dispararLlamadaSistemaChat(contacto) {
+  try {
+    const telLimpio = formatearTelefonoParaLlamar(contacto.telefono);
+    if (!telLimpio) {
+      hablar('El contacto ' + contacto.nombre + ' no tiene un número válido.');
+      return;
+    }
+
+    llamadaEnCurso = true;
+    contactoLlamadoActual = contacto.nombre;
+    detenerVoz();
+    detenerReconocimientoChatSeguro();
+
+    const aviso = 'Llamando a ' + contacto.nombre + ' (' + telLimpio + '). Cuando cortes, volvemos acá.';
+    let chatEl = document.getElementById('chat');
+    if (chatEl) {
+      chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + aviso + ' <a href="tel:' + telLimpio + '" style="color:#00e5ff;font-weight:bold">Marcar ahora</a></div>';
+      chatEl.scrollTop = 99999;
+    }
+
+    const enlace = document.createElement('a');
+    enlace.href = 'tel:' + telLimpio;
+    enlace.rel = 'noopener noreferrer';
+    enlace.style.display = 'none';
+    document.body.appendChild(enlace);
+    enlace.click();
+    setTimeout(function() {
+      try { document.body.removeChild(enlace); } catch (e) {}
+    }, 500);
+  } catch (e) {}
+}
+
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'visible' && llamadaEnCurso) {
+    llamadaEnCurso = false;
+    const nombreC = contactoLlamadoActual || 'tu contacto';
+    contactoLlamadoActual = '';
+    setTimeout(function() {
+      const vuelta = 'Ya volviste de la llamada con ' + nombreC + '. Acá sigo con vos. ¿Cómo te fue?';
+      if (orbActivo) {
+        hablarOrb(vuelta, function() {
+          if (orbActivo) escucharOrb();
+        });
+      } else {
+        hablar(vuelta);
+      }
+    }, 650);
+  }
+});
+
+/* =========================================================
+   MÚSICA Y VIDEO EN YOUTUBE DENTRO DE LIBRE (BARRA + ORB)
+   ========================================================= */
+function asegurarReproductorYT() {
+  try {
+    if (ytPlayer && ytListo) return;
+    if (window.YT && window.YT.Player) {
+      onYouTubeIframeAPIReady();
+    } else if (!document.getElementById('yt-api-script')) {
+      const s = document.createElement('script');
+      s.id = 'yt-api-script';
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.body.appendChild(s);
+    }
+  } catch (e) {}
+}
+
+function toggleBarraMusica(forzarEstado) {
+  try {
+    const bar = document.getElementById('barraMusicaFlotante');
+    if (!bar) return;
+    const abrir = typeof forzarEstado === 'boolean' ? forzarEstado : !bar.classList.contains('abierta');
+    bar.classList.toggle('abierta', abrir);
+    if (abrir) {
+      asegurarReproductorYT();
+      if (!ultimoTemaMusica && ytListo && ytPlayer && ytPlayer.loadPlaylist) {
+        try {
+          ytPlayer.loadPlaylist({ listType: 'search', list: 'música en vivo éxitos' });
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+}
+
+function buscarMusicaDesdeBarra() {
+  try {
+    const inp = document.getElementById('inpBuscarYT');
+    const val = inp ? inp.value.trim() : '';
+    if (!val) {
+      toggleBarraMusica(true);
+      return;
+    }
+    toggleBarraMusica(true);
+    buscarMusicaYouTube(val);
+  } catch (e) {}
+}
+
+function detectarIntencionMusical(texto) {
+  const l = normalizar(texto);
+  const disparadores = [
+    'libre musica', 'pone musica', 'poneme musica', 'quiero escuchar', 'poneme', 'pone un tema',
+    'pone una cancion', 'reproduci', 'reproducime', 'reproduce', 'haceme escuchar', 'buena musica',
+    'musica de', 'tema de', 'cancion de', 'video de', 'pone un video', 'poneme un video', 'youtube'
+  ];
+  return disparadores.some(function(d) { return l.includes(d); });
+}
+
+function extraerPedidoMusicalExacto(texto) {
+  let limpio = String(texto || '').trim();
+  const patrones = [
+    /libre[, ]*/i,
+    /por favor[, ]*/i,
+    /quiero escuchar/i,
+    /haceme escuchar/i,
+    /reproducime/i,
+    /reproduci/i,
+    /reproduce/i,
+    /poneme/i,
+    /pone/i,
+    /el tema/i,
+    /la cancion/i,
+    /la canción/i,
+    /el video/i,
+    /un video/i,
+    /video de/i,
+    /musica de/i,
+    /música de/i,
+    /en youtube/i,
+    /de youtube/i
+  ];
+  for (let p of patrones) {
+    limpio = limpio.replace(p, ' ');
+  }
+  limpio = limpio.replace(/\s+/g, ' ').trim();
+  const genericos = ['musica', 'música', 'una buena musica', 'buena musica', 'algo lindo', 'algo', 'un tema', 'una cancion', 'video', 'youtube'];
+  if (!limpio || genericos.includes(normalizar(limpio))) {
+    return '';
+  }
+  return limpio;
+}
+
+function procesarFlujoMusical(textoUsuario, desdeOrb) {
+  const responder = function(msg) {
+    if (desdeOrb) {
+      hablarOrb(msg, function() { if (orbActivo) escucharOrb(); });
+    } else {
+      hablar(msg);
+    }
+  };
+
+  toggleBarraMusica(true);
+  const temaExacto = extraerPedidoMusicalExacto(textoUsuario);
+  if (!temaExacto) {
+    esperandoConfirmacionMusica = true;
+    temaPendienteMusica = '';
+    responder('Te abrí el reproductor de YouTube acá adentro. Decime qué tema o video querés poner.');
+    return true;
+  }
+
+  esperandoConfirmacionMusica = false;
+  temaPendienteMusica = '';
+  buscarMusicaYouTube(temaExacto);
+  responder('Listo, poniendo ' + temaExacto + ' con video en YouTube acá adentro.');
+  return true;
+}
+
+/* =========================================================
+   CONTROL DE VOZ Y RECONOCIMIENTO SIN BUCLE EN WINDOWS / MÓVIL
+   ========================================================= */
+let fotoMejoradaURL = '';
+let fotoOriginal = null;
+let fotoEditorImg = null;
+let efectoEditorActual = 'ninguno';
+let grabando = false;
+let reconocimiento = null;
+let chatRecTimer = null;
+let orbActivo = false;
+let orbReconocimiento = null;
+let orbHablando = false;
+let orbMemoria = [];
+let orbProcesando = false;
+let orbTimer = null;
+let ultimoTemaMusica = '';
+let parteTrabajo = 0;
+let temaTrabajo = '';
+let colaVoz = [];
+let hablandoAhora = false;
+let idUtteranceActual = 0;
+let ultimoFinVozTimestamp = 0;
+let ytPlayer = null;
+let ytListo = false;
+let ytColaBusqueda = '';
+let ytSonando = false;
+let ytVolumenNormal = 100;
+
+try {
+  document.getElementById('nombreNav').innerText = usuario + (esAdmin ? ' - Admin' : '');
+} catch (e) {}
+if (esAdmin) {
+  mostrarPanelAdmin();
+}
+cargarDatosDeUsuarioActual();
+
+if ('speechSynthesis' in window) {
+  try {
+    speechSynthesis.getVoices();
+    speechSynthesis.onvoiceschanged = function() {
+      try { speechSynthesis.getVoices(); } catch (e) {}
+    };
+  } catch (e) {}
+}
+
+document.addEventListener('keydown', function(e) {
+  if (orbActivo && (e.code === 'Escape' || (e.code === 'Space' && document.activeElement.tagName !== 'INPUT'))) {
+    e.preventDefault();
+    callarOrb();
+  }
+});
+
+function irASeccion(sec) {
+  try {
+    document.querySelectorAll('.panel').forEach(function(p) {
+      p.classList.remove('activo');
+    });
+    let el = document.getElementById('sec-' + sec);
+    if (el) el.classList.add('activo');
+    document.querySelectorAll('.menu button').forEach(function(b) {
+      b.classList.toggle('activo', b.dataset.sec === sec);
+    });
+    let hero = document.getElementById('hero');
+    if (sec === 'hablar') {
+      hero.classList.add('compacto');
+    } else {
+      hero.classList.remove('compacto');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (sec === 'hablar' && !cuenta) mostrarLogin();
+    if (sec === 'foto') {
+      irASeccion('hablar');
+      setTimeout(function() {
+        if (cuenta) document.getElementById('panelEditor').style.display = 'block';
+      }, 350);
+    }
+    if (sec === 'noticias') {
+      irASeccion('hablar');
+      setTimeout(function() {
+        if (cuenta) document.getElementById('panelNoticias').style.display = 'block';
+      }, 350);
+    }
+  } catch (e) {}
+}
+
+function setOrb(estado) {
+  try {
+    ['orbGrande', 'orbSoloEl'].forEach(function(id) {
+      let el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('escuchando', 'pensando', 'hablando');
+      if (estado !== 'idle') el.classList.add(estado);
+    });
+    let t = document.getElementById('orbTexto');
+    let ts = document.getElementById('orbSoloTexto');
+    let txt = 'Tocá el círculo para hablar solo con LIBRE.';
+    if (estado === 'escuchando') txt = 'Te escucho... Hablá tranquilo.';
+    else if (estado === 'pensando') txt = 'Estoy pensando...';
+    else if (estado === 'hablando') txt = 'LIBRE está hablando... (Tocá para interrumpir)';
+    if (t) t.innerText = txt;
+    if (ts) ts.innerText = txt;
+  } catch (e) {}
+}
+
+function detenerReconocimientoOrbSeguro() {
+  try {
+    if (orbTimer) {
+      clearTimeout(orbTimer);
+      orbTimer = null;
+    }
+    if (orbReconocimiento) {
+      orbReconocimiento.onend = null;
+      orbReconocimiento.onerror = null;
+      orbReconocimiento.onresult = null;
+      try { orbReconocimiento.abort(); } catch (e) { try { orbReconocimiento.stop(); } catch (e2) {} }
+      orbReconocimiento = null;
+    }
+  } catch (e) {}
+}
+
+function detenerReconocimientoChatSeguro() {
+  try {
+    if (chatRecTimer) {
+      clearTimeout(chatRecTimer);
+      chatRecTimer = null;
+    }
+    if (reconocimiento) {
+      reconocimiento.onend = null;
+      reconocimiento.onerror = null;
+      reconocimiento.onresult = null;
+      try { reconocimiento.abort(); } catch (e) { try { reconocimiento.stop(); } catch (e2) {} }
+      reconocimiento = null;
+    }
+  } catch (e) {}
+}
+
+function abrirOrbSolo() {
+  try {
+    if (!cuenta) {
+      irASeccion('hablar');
+      mostrarLogin();
+      return;
+    }
+    if (grabando) {
+      grabando = false;
+      detenerReconocimientoChatSeguro();
+      try { document.getElementById('btnMic').classList.remove('grabando'); } catch (e) {}
+    }
+    document.getElementById('orbSolo').classList.add('mostrar');
+    document.getElementById('modoPsico').classList.add('activo');
+    iniciarOrbSolo();
+  } catch (e) {}
+}
+
+function detenerOrbSolo() {
+  try {
+    orbActivo = false;
+    orbHablando = false;
+    orbProcesando = false;
+    detenerReconocimientoOrbSeguro();
+    detenerVoz();
+    setOrb('idle');
+    document.getElementById('orbSolo').classList.remove('mostrar');
+    document.getElementById('modoPsico').classList.remove('activo');
+  } catch (e) {}
+}
+
+function callarOrb() {
+  try {
+    detenerVoz();
+    detenerReconocimientoOrbSeguro();
+    orbHablando = false;
+    orbProcesando = false;
+    ultimoFinVozTimestamp = Date.now();
+    setOrb('escuchando');
+    let tr = document.getElementById('orbSoloTranscripcion');
+    if (tr) {
+      tr.innerText = 'Te escucho. Decime.';
+    }
+    bajarVolumenMusica();
+    orbTimer = setTimeout(function() {
+      if (orbActivo && !orbHablando && !orbProcesando && !hablandoAhora) {
+        escucharOrb();
+      }
+    }, 350);
+  } catch (e) {}
+}
+
+function buscarVozHumana() {
+  try {
+    let v = speechSynthesis.getVoices() || [];
+    if (!v.length) return null;
+    let es = v.filter(function(x) { return x.lang && x.lang.toLowerCase().startsWith('es'); });
+    if (!es.length) es = v;
+    let pref = ['google español', 'natural', 'neural', 'online', 'sabina', 'helena', 'laura', 'elena', 'monica', 'paulina', 'dalia', 'camila', 'es-ar', 'es-419', 'es-mx', 'es-es'];
+    for (let p of pref) {
+      let f = es.find(function(x) { return (x.name + ' ' + x.lang).toLowerCase().includes(p); });
+      if (f) return f;
+    }
+    return es[0];
+  } catch (e) {
+    return null;
+  }
+}
+
+function detenerVoz() {
+  try {
+    colaVoz = [];
+    hablandoAhora = false;
+    orbHablando = false;
+    idUtteranceActual++;
+    try { speechSynthesis.cancel(); } catch (e) {}
+  } catch (e) {}
+}
+
+function reanudarMicrofonosSiCorresponde() {
+  try {
+    if (llamadaEnCurso) return;
+    if (orbActivo && !orbHablando && !orbProcesando && !hablandoAhora && !colaVoz.length) {
+      setOrb('escuchando');
+      if (orbTimer) clearTimeout(orbTimer);
+      orbTimer = setTimeout(function() {
+        if (orbActivo && !orbHablando && !orbProcesando && !hablandoAhora && !colaVoz.length) {
+          escucharOrb();
+        }
+      }, 650);
+    } else if (!orbActivo) {
+      setOrb('idle');
+    }
+    if (grabando && !hablandoAhora && !colaVoz.length && !orbActivo) {
+      if (chatRecTimer) clearTimeout(chatRecTimer);
+      chatRecTimer = setTimeout(function() {
+        if (grabando && !hablandoAhora && !orbActivo) {
+          iniciarReconocimientoChat();
+        }
+      }, 650);
+    }
+  } catch (e) {}
+}
+
+function encolarVoz(texto, onFinCola) {
+  try {
+    detenerReconocimientoOrbSeguro();
+    detenerReconocimientoChatSeguro();
+    if (!texto || !texto.trim()) {
+      if (onFinCola) onFinCola();
+      reanudarMicrofonosSiCorresponde();
+      return;
+    }
+    texto = limpiarParaVoz(texto);
+    if (!texto.trim()) {
+      if (onFinCola) onFinCola();
+      reanudarMicrofonosSiCorresponde();
+      return;
+    }
+    let partes = partirEnFrasesVoz(texto);
+    partes.forEach(function(p) {
+      colaVoz.push({ texto: p, onFin: null });
+    });
+    if (partes.length) {
+      colaVoz[colaVoz.length - 1].onFin = onFinCola || null;
+    }
+    procesarColaVoz();
+  } catch (e) {
+    if (onFinCola) onFinCola();
+  }
+}
+
+function procesarColaVoz() {
+  try {
+    if (hablandoAhora) return;
+    if (!colaVoz.length) {
+      hablandoAhora = false;
+      orbHablando = false;
+      ultimoFinVozTimestamp = Date.now();
+      reanudarMicrofonosSiCorresponde();
+      return;
+    }
+    if (!conVoz) {
+      let ultimo = colaVoz[colaVoz.length - 1];
+      colaVoz = [];
+      hablandoAhora = false;
+      orbHablando = false;
+      if (ultimo && ultimo.onFin) ultimo.onFin();
+      reanudarMicrofonosSiCorresponde();
+      return;
+    }
+    detenerReconocimientoOrbSeguro();
+    detenerReconocimientoChatSeguro();
+    let item = colaVoz.shift();
+    hablandoAhora = true;
+    orbHablando = true;
+    setOrb('hablando');
+    let miId = ++idUtteranceActual;
+    let u = new SpeechSynthesisUtterance(item.texto);
+    u.lang = 'es-AR';
+    u.rate = 0.98;
+    u.pitch = 1.02;
+    u.volume = 1;
+    let mejor = buscarVozHumana();
+    if (mejor) {
+      u.voice = mejor;
+      if (mejor.lang) u.lang = mejor.lang;
+    }
+    let terminado = false;
+    function fin() {
+      if (terminado) return;
+      terminado = true;
+      hablandoAhora = false;
+      ultimoFinVozTimestamp = Date.now();
+      if (!colaVoz.length) {
+        orbHablando = false;
+      }
+      if (item.onFin) {
+        let f = item.onFin;
+        item.onFin = null;
+        f();
+      }
+      setTimeout(function() {
+        procesarColaVoz();
+      }, 150);
+    }
+    u.onend = fin;
+    u.onerror = fin;
+    try {
+      speechSynthesis.speak(u);
+    } catch (e) {
+      fin();
+    }
+    setTimeout(function() {
+      if (!terminado && miId === idUtteranceActual) {
+        try { speechSynthesis.cancel(); } catch (e) {}
+        fin();
+      }
+    }, 18000);
+  } catch (e) {
+    hablandoAhora = false;
+    orbHablando = false;
+    reanudarMicrofonosSiCorresponde();
+  }
+}
+
+function partirEnFrasesVoz(texto) {
+  try {
+    texto = String(texto || '').replace(/\s+/g, ' ').trim();
+    if (!texto) return [];
+    if (texto.length <= 320) return [texto];
+    let o = texto.match(/[^.!?]+[.!?]+/g);
+    if (!o) return [texto];
+    let p = [];
+    for (let s of o) {
+      s = s.trim();
+      while (s.length > 220) {
+        let c = s.slice(0, 220).lastIndexOf(' ');
+        if (c < 80) c = 220;
+        p.push(s.slice(0, c).trim());
+        s = s.slice(c).trim();
+      }
+      if (s) p.push(s);
+    }
+    return p.length ? p : [texto];
+  } catch (e) {
+    return [texto];
+  }
+}
+
+function limpiarParaVoz(t) {
+  try {
+    if (!t) return '';
+    return String(t)
+      .replace(/\*\*/g, '')
+      .replace(/\*/g, '')
+      .replace(/#/g, '')
+      .replace(/_/g, ' ')
+      .replace(/`/g, '')
+      .replace(/>/g, '')
+      .replace(/\|/g, ' ')
+      .replace(/https?:\/\/[^\s]+/g, ' enlace ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  } catch (e) {
+    return String(t || '');
+  }
+}
+
+function limpiarAsteriscos(t) {
+  try {
+    if (!t) return '';
+    return String(t).replace(/\*\*/g, '').replace(/\*/g, '').replace(/##/g, '').replace(/#/g, '');
+  } catch (e) {
+    return String(t || '');
+  }
+}
+
+function hablarOrb(texto, luego) {
+  try {
+    let tr = document.getElementById('orbSoloTranscripcion');
+    if (tr) tr.innerText = 'LIBRE: ' + texto;
+    encolarVoz(texto, luego);
+  } catch (e) {
+    if (luego) luego();
+  }
+}
+
+function hablar(t) {
+  try {
+    t = limpiarAsteriscos(t);
+    let tl = convertirLinks(t);
+    let chatEl = document.getElementById('chat');
+    if (chatEl) {
+      chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + tl + '</div>';
+      chatEl.scrollTop = 99999;
+    }
+    guardarChat();
+    if (conVoz) {
+      encolarVoz(t, null);
+    }
+  } catch (e) {}
+}
+
+/* =========================================================
+   YOUTUBE PLAYER (VIDEO + SONIDO CONTINUO + LISTA AUTOMÁTICA)
+   ========================================================= */
+function onYouTubeIframeAPIReady() {
+  try {
+    const cont = document.getElementById('ytPlayer');
+    if (!cont) return;
+    ytPlayer = new YT.Player('ytPlayer', {
+      height: '100%',
+      width: '100%',
+      playerVars: {
+        autoplay: 1,
+        controls: 1,
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1
+      },
+      events: {
+        onReady: function() {
+          ytListo = true;
+          try { ytPlayer.setVolume(ytVolumenNormal); } catch (e) {}
+          if (ytColaBusqueda) {
+            let q = ytColaBusqueda;
+            ytColaBusqueda = '';
+            buscarMusicaYouTube(q);
+          }
+        },
+        onStateChange: function(e) {
+          try {
+            let nota = document.getElementById('btnNotaMusica');
+            if (e.data === YT.PlayerState.PLAYING) {
+              ytSonando = true;
+              if (nota) nota.classList.add('sonando');
+              document.getElementById('btnPlayMusica').innerText = '⏸ PAUSA - ' + ultimoTemaMusica;
+            }
+            if (e.data === YT.PlayerState.PAUSED) {
+              ytSonando = false;
+              if (nota) nota.classList.remove('sonando');
+              document.getElementById('btnPlayMusica').innerText = '▶ TOCÁ PARA QUE SUENE - ' + ultimoTemaMusica;
+            }
+            if (e.data === YT.PlayerState.ENDED) {
+              siguienteMusica();
+            }
+          } catch (err) {}
+        }
+      }
+    });
+  } catch (e) {}
+}
+
+function buscarMusicaYouTube(cruda) {
+  try {
+    let q = String(cruda || '').trim() || 'Mix música latina éxitos';
+    ultimoTemaMusica = q;
+    const inp = document.getElementById('inpBuscarYT');
+    if (inp) inp.value = q;
+    document.getElementById('repTitulo').innerText = q;
+    document.getElementById('repArtista').innerText = 'YouTube - Video y reproducción continua';
+    document.getElementById('btnPlayMusica').innerText = '▶ TOCÁ PARA QUE SUENE - ' + q;
+    if (!ytListo || !ytPlayer || !ytPlayer.loadPlaylist) {
+      ytColaBusqueda = q;
+      asegurarReproductorYT();
+      return q;
+    }
+    try {
+      ytPlayer.loadPlaylist({ listType: 'search', list: q });
+      ytPlayer.setVolume(ytVolumenNormal);
+      ytPlayer.playVideo();
+      ytSonando = true;
+    } catch (e) {}
+    return q;
+  } catch (e) {
+    return String(cruda || '');
+  }
+}
+
+function togglePlayMusica() {
+  try {
+    if (!ytPlayer) {
+      asegurarReproductorYT();
+      return;
+    }
+    if (ytSonando) {
+      ytPlayer.pauseVideo();
+      ytSonando = false;
+    } else {
+      ytPlayer.playVideo();
+      ytSonando = true;
+    }
+  } catch (e) {}
+}
+
+function siguienteMusica() {
+  try {
+    if (ytPlayer && ytPlayer.nextVideo) {
+      ytPlayer.nextVideo();
+    } else if (ytPlayer && ytPlayer.playVideo) {
+      ytPlayer.playVideo();
+    }
+  } catch (e) {}
+}
+
+function buscarOtroTema() {
+  try {
+    if (ultimoTemaMusica) {
+      buscarMusicaYouTube(ultimoTemaMusica + ' mix');
+    }
+  } catch (e) {}
+}
+
+function pararMusica() {
+  try {
+    if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo();
+    ytSonando = false;
+    let nota = document.getElementById('btnNotaMusica');
+    if (nota) nota.classList.remove('sonando');
+    toggleBarraMusica(false);
+  } catch (e) {}
+}
+
+function bajarVolumenMusica() {
+  try {
+    if (ytPlayer && ytPlayer.setVolume && ytSonando) ytPlayer.setVolume(18);
+  } catch (e) {}
+}
+
+function subirVolumenMusica() {
+  try {
+    if (ytPlayer && ytPlayer.setVolume && ytSonando) ytPlayer.setVolume(ytVolumenNormal);
+  } catch (e) {}
+}
+
+/* =========================================================
+   ESCUCHA ORB (1 TURNO POR VEZ, ANTI-ECO Y ANTI-BUCLE)
+   ========================================================= */
+function escucharOrb() {
+  try {
+    if (!orbActivo || orbHablando || orbProcesando || hablandoAhora || colaVoz.length || llamadaEnCurso) {
+      return;
+    }
+    if (Date.now() - ultimoFinVozTimestamp < 550) {
+      if (orbTimer) clearTimeout(orbTimer);
+      orbTimer = setTimeout(escucharOrb, 450);
+      return;
+    }
+    if (orbReconocimiento) {
+      setOrb('escuchando');
+      return;
+    }
+    let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Rec) {
+      setOrb('idle');
+      return;
+    }
+    setOrb('escuchando');
+    let rec = new Rec();
+    orbReconocimiento = rec;
+    rec.lang = 'es-AR';
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+
+    rec.onresult = function(e) {
+      try {
+        if (!orbActivo || orbHablando || orbProcesando || hablandoAhora) return;
+        let txt = '';
+        try {
+          txt = e.results[e.results.length - 1][0].transcript;
+        } catch (err) {
+          txt = e.results[0][0].transcript;
+        }
+        txt = String(txt || '').trim();
+        if (!txt || txt.length < 2) return;
+
+        orbProcesando = true;
+        detenerReconocimientoOrbSeguro();
+        bajarVolumenMusica();
+        setOrb('pensando');
+
+        const nomCapturado = extraerNombreDeMensaje(txt);
+        if (nomCapturado) registrarNombreDetectado(nomCapturado);
+
+        let tr = document.getElementById('orbSoloTranscripcion');
+        if (tr) tr.innerText = (!esNombreGenericoOPendiente(nombreReal) ? nombreReal : 'Tú') + ': ' + txt;
+        let chatEl = document.getElementById('chat');
+        if (chatEl) {
+          chatEl.innerHTML += '<div class="msgUser"><b>' + (!esNombreGenericoOPendiente(nombreReal) ? nombreReal : 'Tú') + ' (voz):</b> ' + txt + '</div>';
+          chatEl.scrollTop = 99999;
+        }
+        guardarChat();
+        guardarMemoria(txt);
+
+        responderOrbAmplio(txt).finally(function() {
+          orbProcesando = false;
+          subirVolumenMusica();
+          if (!hablandoAhora && !colaVoz.length && !llamadaEnCurso) {
+            reanudarMicrofonosSiCorresponde();
+          }
+        });
+      } catch (err) {
+        orbProcesando = false;
+      }
+    };
+
+    rec.onerror = function() {
+      if (orbReconocimiento === rec) orbReconocimiento = null;
+    };
+
+    rec.onend = function() {
+      if (orbReconocimiento === rec) orbReconocimiento = null;
+      if (orbActivo && !orbProcesando && !orbHablando && !hablandoAhora && !colaVoz.length && !llamadaEnCurso) {
+        if (orbTimer) clearTimeout(orbTimer);
+        orbTimer = setTimeout(function() {
+          if (orbActivo && !orbProcesando && !orbHablando && !hablandoAhora && !llamadaEnCurso) {
+            escucharOrb();
+          }
+        }, 550);
+      }
+    };
+
+    try {
+      rec.start();
+    } catch (e) {
+      orbReconocimiento = null;
+    }
+  } catch (e) {}
+}
+
+function construirContents(pregunta) {
+  try {
+    let hist = historialChat.slice(-30).map(function(m) {
+      return { role: m.role, parts: m.parts };
+    });
+    hist.push({ role: 'user', parts: [{ text: pregunta }] });
+    return hist;
+  } catch (e) {
+    return [{ role: 'user', parts: [{ text: pregunta }] }];
+  }
+}
+
+async function preguntarGeminiStreaming(pregunta, onChunk, esLargo) {
+  ultimoErrorGemini = '';
+  let textoTotal = '';
+  try {
+    if (!claveGemini || claveGemini.length < 10) {
+      ultimoErrorGemini = 'Sin clave de API: pegá tu clave de Gemini en el panel de administración.';
+      return null;
+    }
+    let maxTok = esLargo ? 2200 : 1400;
+    let url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODELO_GEMINI + ':streamGenerateContent?alt=sse&key=' + encodeURIComponent(claveGemini);
+    let resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: {
+          parts: [{
+            text: obtenerSystemCompleto() + '\n' + obtenerMemoriaTexto()
+          }]
+        },
+        contents: construirContents(pregunta),
+        generationConfig: { maxOutputTokens: maxTok, temperature: 0.7 }
+      })
+    });
+    if (!resp.ok) {
+      let txtErr = '';
+      try { txtErr = await resp.text(); } catch (e) { txtErr = ''; }
+      let msg = 'HTTP ' + resp.status;
+      try {
+        let j = JSON.parse(txtErr);
+        if (j && j.error && j.error.message) msg = j.error.message;
+      } catch (e) {
+        if (txtErr) msg = txtErr.slice(0, 300);
+      }
+      ultimoErrorGemini = 'Modelo ' + MODELO_GEMINI + ': ' + msg;
+      return null;
+    }
+    if (!resp.body) {
+      ultimoErrorGemini = 'Modelo ' + MODELO_GEMINI + ': sin body en respuesta';
+      return null;
+    }
+    let reader = resp.body.getReader();
+    let decoder = new TextDecoder();
+    let buffer = '';
+    while (true) {
+      let r = await reader.read();
+      if (r.done) break;
+      buffer += decoder.decode(r.value, { stream: true });
+      let lineas = buffer.split('\n');
+      buffer = lineas.pop() || '';
+      for (let linea of lineas) {
+        linea = linea.trim();
+        if (!linea.startsWith('data:')) continue;
+        let js = linea.slice(5).trim();
+        if (!js || js === '[DONE]') continue;
+        try {
+          let d = JSON.parse(js);
+          if (d && d.error && d.error.message) {
+            ultimoErrorGemini = d.error.message;
+            continue;
+          }
+          let parte = '';
+          try {
+            parte = d.candidates[0].content.parts[0].text || '';
+          } catch (e) {
+            parte = '';
+          }
+          if (parte) {
+            textoTotal += parte;
+            if (onChunk) {
+              try { onChunk(parte, textoTotal); } catch (e) {}
+            }
+          }
+        } catch (e) {}
+      }
+    }
+    if (textoTotal) {
+      ultimoErrorGemini = '';
+      return limpiarAsteriscos(textoTotal);
+    }
+    return null;
+  } catch (e) {
+    ultimoErrorGemini = e && e.message ? e.message : String(e);
+    return textoTotal ? limpiarAsteriscos(textoTotal) : null;
+  }
+}
+
+async function preguntarGeminiNormal(pregunta, esLargo) {
+  ultimoErrorGemini = '';
+  try {
+    if (!claveGemini || claveGemini.length < 10) {
+      ultimoErrorGemini = 'Sin clave de API de Gemini.';
+      return null;
+    }
+    let url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODELO_GEMINI + ':generateContent?key=' + encodeURIComponent(claveGemini);
+    let resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: {
+          parts: [{
+            text: obtenerSystemCompleto() + '\n' + obtenerMemoriaTexto()
+          }]
+        },
+        contents: construirContents(pregunta),
+        generationConfig: { maxOutputTokens: esLargo ? 2200 : 1400, temperature: 0.7 }
+      })
+    });
+    let d = await resp.json();
+    if (!resp.ok) {
+      ultimoErrorGemini = d && d.error && d.error.message ? d.error.message : ('HTTP ' + resp.status);
+      return null;
+    }
+    let txt = '';
+    try {
+      txt = d.candidates[0].content.parts[0].text || '';
+    } catch (e) {
+      txt = '';
+    }
+    if (txt) {
+      ultimoErrorGemini = '';
+      return limpiarAsteriscos(txt);
+    }
+    return null;
+  } catch (e) {
+    ultimoErrorGemini = e && e.message ? e.message : String(e);
+    return null;
+  }
+}
+
+function anexarIntrigaNombreSiCorresponde(texto) {
+  if (debePreguntarNombrePorIntriga()) {
+    const extra = ' Che, me da curiosidad como inteligencia artificial: ¿cómo te llamás? Me gustaría saber con quién estoy hablando.';
+    return (texto || '').trim() + extra;
+  }
+  return texto;
+}
+
+async function responderOrbAmplio(textoUsuario) {
+  try {
+    let ml = normalizar(textoUsuario);
+    turnosConversacion++;
+    orbMemoria.push({ rol: 'user', texto: textoUsuario });
+    if (orbMemoria.length > 20) orbMemoria = orbMemoria.slice(-20);
+
+    // Nota: las llamadas por voz desde el Orb están desactivadas a pedido (solo por mensaje del chat libre)
+    if (esIntencionDeLlamada(ml)) {
+      agregarMemoria('user', textoUsuario);
+      let respLlamada = 'Las llamadas están habilitadas escribiéndolo en el chat libre, no desde el Orb. Si querés llamar a alguien, escribilo en el chat.';
+      hablarOrb(respLlamada, function() { if (orbActivo) escucharOrb(); });
+      return;
+    }
+
+    // Música y video en YouTube dentro de LIBRE
+    if (esperandoConfirmacionMusica || detectarIntencionMusical(textoUsuario)) {
+      agregarMemoria('user', textoUsuario);
+      procesarFlujoMusical(textoUsuario, true);
+      return;
+    }
+
+    if (ml.includes('para la musica') || ml.includes('parar musica') || ml.includes('pausa') || ml.includes('para el tema')) {
+      pararMusica();
+      let resp = 'Listo, paré la música de YouTube. ¿Seguimos charlando?';
+      hablarOrb(resp, function() { if (orbActivo) escucharOrb(); });
+      return;
+    }
+
+    if (ml.includes('siguiente tema') || ml.includes('otro tema') || ml.includes('siguiente cancion') || ml.includes('siguiente canción')) {
+      siguienteMusica();
+      let resp = 'Dale, paso al siguiente tema en YouTube.';
+      hablarOrb(resp, function() { if (orbActivo) escucharOrb(); });
+      return;
+    }
+
+    if (ml.includes('limpiar memoria') || ml.includes('olvidate de todo') || ml.includes('borra memoria')) {
+      limpiarMemoriaTotal();
+      return;
+    }
+
+    if (ml.includes('trabajo') || ml.includes('facu') || ml.includes('universidad') || ml.includes('facultad') || ml.includes('tesis')) {
+      if (ml.includes('segui') || ml.includes('sigue') || ml.includes('parte 2') || ml.includes('parte 3')) {
+        parteTrabajo++;
+      } else if (parteTrabajo === 0 || ml.includes('parte 1')) {
+        parteTrabajo = 1;
+        temaTrabajo = textoUsuario;
+      } else {
+        parteTrabajo++;
+      }
+      if (parteTrabajo > 3) parteTrabajo = 3;
+      let pr = '';
+      if (parteTrabajo === 1) {
+        pr = 'Hacé la PARTE 1 de un trabajo universitario sobre: ' + temaTrabajo + '. Solo PARTE 1: Introducción, Orígenes y Contexto. Al final decí: Decime seguí para continuar con la Parte 2.';
+      } else if (parteTrabajo === 2) {
+        pr = 'Hacé la PARTE 2 del trabajo sobre: ' + temaTrabajo + '. Solo PARTE 2: Desarrollo completo, causas y consecuencias. Al final decí: Decime seguí para continuar con la Parte 3.';
+      } else {
+        pr = 'Hacé la PARTE 3 del trabajo sobre: ' + temaTrabajo + '. Solo PARTE 3: Actualidad, Conclusión y Bibliografía.';
+      }
+      setOrb('pensando');
+      let chatEl = document.getElementById('chat');
+      let idStreaming = 'orb-stream-' + Date.now();
+      if (chatEl) {
+        chatEl.innerHTML += '<div class="msgLibre" id="' + idStreaming + '"><b>LIBRE - Parte ' + parteTrabajo + ':</b> </div>';
+        chatEl.scrollTop = 99999;
+      }
+      let r = await preguntarGeminiStreaming(pr, function(chunk, total) {
+        try {
+          let el = document.getElementById(idStreaming);
+          if (el) el.innerHTML = '<b>LIBRE - Parte ' + parteTrabajo + ':</b> ' + total;
+          let tr = document.getElementById('orbSoloTranscripcion');
+          if (tr) tr.innerText = 'LIBRE: ' + total.slice(-400);
+        } catch (e) {}
+      }, true);
+      let resp = anexarIntrigaNombreSiCorresponde(r || ('No pude conectar con Gemini: ' + (ultimoErrorGemini || 'verificá tu clave de API.')));
+      agregarMemoria('user', textoUsuario);
+      agregarMemoria('model', resp);
+      guardarChat();
+      guardarMemoria(resp);
+      hablarOrb(resp, function() { if (orbActivo) escucharOrb(); });
+      return;
+    }
+
+    let resp = '';
+    if (ml.includes('conectada') || ml.includes('conectado') || ml.includes('google') || ml.includes('estas en linea')) {
+      resp = 'Sí, estoy conectada a Google con Gemini y lista para acompañarte con música y videos en YouTube y todo lo que necesites.';
+    } else if (ml.includes('adiccion') || ml.includes('droga') || ml.includes('fumo') || ml.includes('quiero dejar') || ml.includes('morir') || ml.includes('matarme') || ml.includes('suicidio')) {
+      resp = 'Gracias por confiar en mí y decirlo. No estás solo, estoy acá con vos. Si es una urgencia, llamá al 911. Si te sentís muy mal, llamá gratis al 135 en Argentina. Contame qué estás sintiendo, te escucho.';
+    } else if (ml.includes('chau') || ml.includes('adios') || ml.includes('me voy')) {
+      resp = 'Gracias por charlar conmigo. Cuidate mucho. Cuando quieras volver, acá voy a estar.';
+      orbActivo = false;
+    } else if (claveGemini) {
+      setOrb('pensando');
+      let chatEl = document.getElementById('chat');
+      let idS = 'orb-s-' + Date.now();
+      if (chatEl) {
+        chatEl.innerHTML += '<div class="msgLibre" id="' + idS + '"><b>LIBRE:</b> </div>';
+        chatEl.scrollTop = 99999;
+      }
+      let bufferVoz = '';
+      let r = await preguntarGeminiStreaming(textoUsuario, function(chunk, total) {
+        try {
+          let el = document.getElementById(idS);
+          if (el) {
+            el.innerHTML = '<b>LIBRE:</b> ' + total;
+            let c = document.getElementById('chat');
+            if (c) c.scrollTop = 99999;
+          }
+          let tr = document.getElementById('orbSoloTranscripcion');
+          if (tr) tr.innerText = 'LIBRE: ' + total.slice(-400);
+          bufferVoz += chunk;
+          let idx = bufferVoz.lastIndexOf('. ');
+          if (idx > 80) {
+            let frase = bufferVoz.slice(0, idx + 1);
+            bufferVoz = bufferVoz.slice(idx + 1);
+            encolarVoz(frase, null);
+          }
+        } catch (e) {}
+      }, false);
+      resp = anexarIntrigaNombreSiCorresponde(r || ('No pude obtener respuesta de Google: ' + (ultimoErrorGemini || 'revisá tu clave de API en el panel de administración.')));
+      let elFinal = document.getElementById(idS);
+      if (elFinal && resp !== r) elFinal.innerHTML = '<b>LIBRE:</b> ' + resp;
+      let trFinal = document.getElementById('orbSoloTranscripcion');
+      if (trFinal) trFinal.innerText = 'LIBRE: ' + resp.slice(-400);
+      if (r && resp.startsWith(r) && resp.length > r.length) {
+        bufferVoz += resp.slice(r.length);
+      }
+      if (bufferVoz.trim()) {
+        encolarVoz(bufferVoz, null);
+      } else if (!r) {
+        encolarVoz(resp, null);
+      }
+      agregarMemoria('user', textoUsuario);
+      agregarMemoria('model', resp);
+      guardarChat();
+      guardarMemoria(resp);
+      encolarVoz('', function() { if (orbActivo) escucharOrb(); });
+      return;
+    } else {
+      resp = anexarIntrigaNombreSiCorresponde('Te escucho con atención. Para activar mi inteligencia completa, recordá cargar tu clave de API de Gemini en el panel de administración.');
+    }
+
+    let c2 = document.getElementById('chat');
+    if (c2) {
+      c2.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + resp + '</div>';
+      c2.scrollTop = 99999;
+    }
+    agregarMemoria('user', textoUsuario);
+    agregarMemoria('model', resp);
+    guardarChat();
+    guardarMemoria(resp);
+    hablarOrb(resp, function() { if (orbActivo) escucharOrb(); });
+  } catch (e) {
+    orbProcesando = false;
+    reanudarMicrofonosSiCorresponde();
+  }
+}
+
+function iniciarOrbSolo() {
+  try {
+    if (!cuenta) {
+      irASeccion('hablar');
+      mostrarLogin();
+      return;
+    }
+    if (orbActivo) return;
+    orbActivo = true;
+    orbProcesando = false;
+    detenerReconocimientoOrbSeguro();
+    document.getElementById('modoPsico').classList.add('activo');
+    let t = obtenerSaludoProfesional();
+    let chatEl = document.getElementById('chat');
+    if (chatEl) {
+      chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + t + '</div>';
+      chatEl.scrollTop = 99999;
+    }
+    guardarChat();
+    let tr = document.getElementById('orbSoloTranscripcion');
+    if (tr) tr.innerText = 'LIBRE: ' + t;
+    hablarOrb(t, function() {
+      if (orbActivo) escucharOrb();
+    });
+  } catch (e) {}
+}
+
+function cerrarEditor() {
+  try { document.getElementById('panelEditor').style.display = 'none'; } catch (e) {}
+}
+
+function cerrarNoticias() {
+  try { document.getElementById('panelNoticias').style.display = 'none'; } catch (e) {}
+}
+
+function subirFotoEditor(e) {
+  try {
+    let f = e.target.files[0];
+    if (!f) return;
+    let r = new FileReader();
+    r.onload = function(ev) {
+      let img = new Image();
+      img.onload = function() {
+        fotoEditorImg = img;
+        fotoOriginal = img;
+        let el = document.getElementById('imgEditor');
+        el.src = ev.target.result;
+        el.style.display = 'block';
+        aplicarEditor();
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f);
+  } catch (err) {}
+}
+
+function ponerEfectoEditor(ef) {
+  try {
+    efectoEditorActual = ef;
+    aplicarEditor();
+  } catch (e) {}
+}
+
+function aplicarEditor() {
+  try {
+    if (!fotoEditorImg) return;
+    let b = document.getElementById('rBrillo').value;
+    let c = document.getElementById('rContraste').value;
+    let co = document.getElementById('rColor').value;
+    let ca = document.getElementById('rCalidez').value;
+    let cv = document.getElementById('canvasFoto');
+    let ctx = cv.getContext('2d');
+    let maxW = 1200;
+    let es = fotoEditorImg.width > maxW ? maxW / fotoEditorImg.width : 1;
+    cv.width = Math.floor(fotoEditorImg.width * es);
+    cv.height = Math.floor(fotoEditorImg.height * es);
+    let f = 'brightness(' + b + '%) contrast(' + c + '%) saturate(' + co + '%)';
+    if (efectoEditorActual === 'cinematografico') f += ' sepia(0.25) contrast(1.2)';
+    if (efectoEditorActual === 'vista aerea') f += ' saturate(1.6) contrast(1.3)';
+    if (efectoEditorActual === 'super hd') f += ' contrast(1.3) saturate(1.4)';
+    if (efectoEditorActual === '4k vivido') f += ' saturate(1.7) contrast(1.35)';
+    if (efectoEditorActual === 'blanco y negro') f = 'grayscale(1) contrast(1.15)';
+    if (efectoEditorActual === 'sepia') f = 'sepia(0.9)';
+    if (efectoEditorActual === 'atardecer') f += ' sepia(0.45) hue-rotate(-15deg)';
+    if (efectoEditorActual === 'flash') f += ' brightness(1.3)';
+    if (ca > 0) f += ' sepia(' + (ca / 200) + ')';
+    ctx.filter = f;
+    ctx.drawImage(fotoEditorImg, 0, 0, cv.width, cv.height);
+    ctx.filter = 'none';
+    fotoMejoradaURL = cv.toDataURL('image/jpeg', 0.92);
+    document.getElementById('imgEditor').src = fotoMejoradaURL;
+  } catch (e) {}
+}
+
+function descargarEditor() {
+  try {
+    if (!fotoMejoradaURL) {
+      hablar('Primero subí tu foto al editor.');
+      return;
+    }
+    let a = document.createElement('a');
+    a.href = fotoMejoradaURL;
+    a.download = 'foto-aelmia.jpg';
+    a.click();
+    hablar('Listo, te descargué tu foto editada.');
+  } catch (e) {}
+}
+
+async function buscarNoticiasOrdenadas() {
+  try {
+    let pais = document.getElementById('selPais').value;
+    let prov = document.getElementById('inpProvincia').value.trim();
+    let ciudad = document.getElementById('inpCiudad').value.trim();
+    let tema = document.getElementById('selTema').value;
+    let mesSel = document.getElementById('selMes').value;
+    let busqueda = (tema + ' ' + ciudad + ' ' + prov + ' ' + pais).trim();
+    let el = document.getElementById('resultadoNoticias');
+    el.innerHTML = 'Buscando las 10 de ' + busqueda + '...';
+    let mapa = {
+      'Argentina': { hl: 'es-419', gl: 'AR', ceid: 'AR:es-419' },
+      'México': { hl: 'es-419', gl: 'MX', ceid: 'MX:es-419' },
+      'España': { hl: 'es', gl: 'ES', ceid: 'ES:es' },
+      'Colombia': { hl: 'es-419', gl: 'CO', ceid: 'CO:es-419' },
+      'Chile': { hl: 'es-419', gl: 'CL', ceid: 'CL:es-419' },
+      'Estados Unidos': { hl: 'en', gl: 'US', ceid: 'US:en' },
+      'Brasil': { hl: 'pt-BR', gl: 'BR', ceid: 'BR:pt-419' }
+    };
+    let cfg = mapa[pais] || mapa['Argentina'];
+    let u1 = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss/search?q=' + encodeURIComponent(busqueda) + '&hl=' + cfg.hl + '&gl=' + cfg.gl + '&ceid=' + cfg.ceid);
+    let u2 = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.bing.com/news/search?format=rss&q=' + encodeURIComponent(busqueda));
+    let resultados = await Promise.allSettled([fetch(u1).then(function(r) { return r.json(); }), fetch(u2).then(function(r) { return r.json(); })]);
+    let r1 = resultados[0];
+    let r2 = resultados[1];
+    let todas = [];
+    if (r1.status === 'fulfilled' && r1.value.items) todas = todas.concat(r1.value.items);
+    if (r2.status === 'fulfilled' && r2.value.items) todas = todas.concat(r2.value.items);
+    if (!todas.length) {
+      el.innerHTML = 'No encontré noticias de ' + busqueda;
+      return;
+    }
+    todas.sort(function(a, b) { return new Date(b.pubDate) - new Date(a.pubDate); });
+    if (mesSel) {
+      let f = todas.filter(function(it) { return new Date(it.pubDate).getMonth() + 1 == parseInt(mesSel); });
+      if (f.length) todas = f;
+    }
+    let vistas = new Set();
+    let top = [];
+    for (let n of todas) {
+      let t = n.title.slice(0, 60);
+      if (!vistas.has(t)) {
+        vistas.add(t);
+        top.push(n);
+      }
+      if (top.length >= 10) break;
+    }
+    let html = 'Las 10 de ' + busqueda + ':\n\n';
+    for (let i = 0; i < top.length; i++) {
+      let fe = top[i].pubDate ? new Date(top[i].pubDate).toLocaleString('es-AR') : '';
+      html += (i + 1) + '. ' + top[i].title + ' - ' + fe + '\nEntrar: ' + top[i].link + '\n\n';
+    }
+    el.innerHTML = html.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" style="color:#7aa2ff">Entrar</a>');
+    hablar('Listo, estas son las 10 noticias de ' + busqueda + '.');
+  } catch (e) {
+    try { document.getElementById('resultadoNoticias').innerHTML = 'No pude buscar ahora, probá de nuevo.'; } catch (err) {}
+  }
+}
+
+function mostrarLogin() {
+  try {
+    document.getElementById('loginBox').style.display = 'block';
+    document.getElementById('zonaChat').style.display = 'none';
+    if (cuenta) {
+      document.getElementById('loginEmail').value = cuenta.email || '';
+      document.getElementById('loginNombre').value = cuenta.nombre || '';
+      document.getElementById('loginFecha').value = cuenta.fecha || '';
+    }
+  } catch (e) {}
+}
+
+function abrirLogin() {
+  irASeccion('hablar');
+  mostrarLogin();
+}
+
+function mostrarChat() {
+  try {
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('zonaChat').style.display = 'block';
+    let g = '';
+    try { g = localStorage.getItem(claveStorageUsuario('aelmia_chat')) || ''; } catch (e) { g = ''; }
+    if (g) document.getElementById('chat').innerHTML = g;
+  } catch (e) {}
+}
+
+if (cuenta) {
+  try {
+    document.getElementById('loginEmail').value = cuenta.email || '';
+    document.getElementById('loginNombre').value = cuenta.nombre || '';
+    document.getElementById('loginFecha').value = cuenta.fecha || '';
+  } catch (e) {}
+} else {
+  mostrarLogin();
+}
+
+function normalizar(t) {
+  try {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
+  } catch (e) {
+    return '';
+  }
+}
+
+function guardarChat() {
+  try {
+    localStorage.setItem(claveStorageUsuario('aelmia_chat'), document.getElementById('chat').innerHTML);
+  } catch (e) {}
+}
+
+function convertirLinks(t) {
+  try {
+    if (!t) return '';
+    if (t.includes('<a href')) return t;
+    let p = String(t).split(/(https?:\/\/[^\s]+)/g);
+    let o = '';
+    for (let x of p) {
+      if (x.startsWith('http')) {
+        let u = x.replace(/[.,)]$/, '');
+        o += '<br><a href="' + u + '" target="_blank" style="color:#7aa2ff;font-weight:bold">Entrar</a>';
+      } else {
+        o += x;
+      }
+    }
+    return o;
+  } catch (e) {
+    return String(t || '');
+  }
+}
+
+function mostrarPanelAdmin() {
+  try {
+    document.getElementById('panelAdmin').style.display = 'block';
+    irASeccion('hablar');
+    if (esAdmin) {
+      document.getElementById('loginAdmin').style.display = 'none';
+      document.getElementById('zonaClave').style.display = 'block';
+      document.getElementById('estadoClave').innerText = claveGemini ? 'Estado: Clave guardada' : 'Estado: Sin clave';
+      if (claveGemini) document.getElementById('clave').value = claveGemini;
+    } else {
+      document.getElementById('loginAdmin').style.display = 'block';
+      document.getElementById('zonaClave').style.display = 'none';
+    }
+  } catch (e) {}
+}
+
+function verificarAdmin() {
+  try {
+    let v = document.getElementById('passAdmin').value.trim().toUpperCase();
+    if (v === 'AELMIA2026') {
+      esAdmin = true;
+      yaSePresentoEnSesion = false;
+      try {
+        localStorage.setItem('aelmia_admin', 'si');
+      } catch (e) {}
+      document.getElementById('nombreNav').innerText = (nombreReal || usuario || 'Invitado') + ' - Admin';
+      document.getElementById('loginAdmin').style.display = 'none';
+      document.getElementById('zonaClave').style.display = 'block';
+      cargarDatosDeUsuarioActual();
+      mostrarChat();
+      hablar(obtenerSaludoProfesional());
+    } else {
+      hablar('Esa no es la clave de administración.');
+    }
+  } catch (e) {}
+}
+
+function elegirPlan(p) {
+  try {
+    irASeccion('hablar');
+    setTimeout(function() {
+      if (!cuenta) {
+        mostrarLogin();
+        hablar('Para elegir un plan, primero ingresá con tu cuenta.');
+        return;
+      }
+      if (p === 'gratis') hablar('Excelente elección. Ya tenés activo el plan GRATIS con todas las herramientas principales de LIBRE.');
+      if (p === 'pro') hablar('Excelente elección, plan PRO. Tenés acceso al editor avanzado y mayor capacidad de memoria.');
+      if (p === 'negocios') hablar('Excelente elección, plan NEGOCIOS. Decime "Soy un negocio" y lo configuramos juntos.');
+      if (p === 'escuelas') hablar('Excelente elección, plan ESCUELAS. Decime "Soy una escuela" y arrancamos.');
+    }, 500);
+  } catch (e) {}
+}
+
+function guardarClave() {
+  try {
+    if (!esAdmin) {
+      hablar('Solo el administrador puede gestionar la clave.');
+      return;
+    }
+    let c = document.getElementById('clave').value.trim();
+    if (!c) {
+      hablar('Pegá tu clave de API de Gemini.');
+      return;
+    }
+    claveGemini = c;
+    try { localStorage.setItem('aelmia_clave', c); } catch (e) {}
+    document.getElementById('estadoClave').innerText = 'Estado: Clave guardada';
+    hablar('Listo, clave de API guardada correctamente.');
+  } catch (e) {}
+}
+
+function verClave() {
+  try {
+    if (!esAdmin) return;
+    let el = document.getElementById('claveVisible');
+    if (el.style.display === 'none') {
+      el.style.display = 'block';
+      el.innerText = claveGemini ? 'Tu clave es: ' + claveGemini : 'Sin clave.';
+    } else {
+      el.style.display = 'none';
+    }
+  } catch (e) {}
+}
+
+async function probarGeminiAhora() {
+  try {
+    let el = document.getElementById('resultadoPrueba');
+    if (!el) return;
+    el.innerText = 'Probando conexión con Google Gemini...\nModelo: ' + MODELO_GEMINI + '\nLongitud de clave: ' + (claveGemini ? claveGemini.length : '0');
+    let r = await preguntarGeminiStreaming('Responde solo: CONECTADO', null, false);
+    if (r) {
+      el.innerText += '\nResultado: ' + r + '\nESTADO: CONECTADO OK';
+    } else {
+      let r2 = await preguntarGeminiNormal('Responde solo: CONECTADO', false);
+      if (r2) {
+        el.innerText += '\nResultado (modo normal): ' + r2 + '\nESTADO: CONECTADO OK';
+      } else {
+        el.innerText += '\nResultado: ERROR\nDetalle: ' + (ultimoErrorGemini || 'Verificá tu clave de API.');
+      }
+    }
+  } catch (e) {}
+}
+
+function entrarConCuenta(tipo) {
+  try {
+    let email = document.getElementById('loginEmail').value.trim();
+    let nombre = document.getElementById('loginNombre').value.trim();
+    let fecha = document.getElementById('loginFecha').value;
+    if (!email || !email.includes('@')) {
+      alert('Poné tu correo electrónico.');
+      return;
+    }
+    if (!nombre) {
+      alert('Poné tu nombre.');
+      return;
+    }
+    if (!fecha) {
+      alert('Poné tu fecha de nacimiento.');
+      return;
+    }
+    nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase();
+    cuenta = { email: email, nombre: nombre, fecha: fecha, tipo: tipo };
+    usuario = nombre;
+    nombreReal = nombre;
+    emailActual = email;
+    yaSePresentoEnSesion = false;
+    yaPreguntoNombrePorIntriga = true;
+    try { localStorage.setItem('aelmia_cuenta', JSON.stringify(cuenta)); } catch (e) {}
+    cargarDatosDeUsuarioActual();
+    guardarMemoria('Ingresó con correo: ' + nombre);
+    esAdmin = false;
+    try { localStorage.setItem('aelmia_admin', 'no'); } catch (e) {}
+    document.getElementById('nombreNav').innerText = nombre;
+    document.getElementById('panelAdmin').style.display = 'none';
+    mostrarChat();
+    document.getElementById('chat').innerHTML = '';
+    hablar(obtenerSaludoProfesional());
+  } catch (e) {}
+}
+
+function cerrarSesion() {
+  try {
+    cuenta = null;
+    usuario = 'Invitado';
+    nombreReal = '';
+    emailActual = '';
+    googleToken = '';
+    esAdmin = false;
+    yaSePresentoEnSesion = false;
+    yaPreguntoNombrePorIntriga = false;
+    turnosConversacion = 0;
+    try {
+      localStorage.removeItem('aelmia_cuenta');
+      localStorage.removeItem('aelmia_google_token');
+      localStorage.setItem('aelmia_admin', 'no');
+    } catch (e) {}
+    document.getElementById('nombreNav').innerText = 'Invitado';
+    document.getElementById('chat').innerHTML = '';
+    mostrarLogin();
+  } catch (e) {}
+}
+
+function salirAdmin() {
+  try {
+    esAdmin = false;
+    try { localStorage.setItem('aelmia_admin', 'no'); } catch (e) {}
+    document.getElementById('panelAdmin').style.display = 'none';
+    document.getElementById('claveVisible').style.display = 'none';
+    document.getElementById('passAdmin').value = '';
+    document.getElementById('nombreNav').innerText = usuario;
+    hablar('Saliste del modo administrador.');
+  } catch (e) {}
+}
+
+function cambiarVoz() {
+  try {
+    conVoz = !conVoz;
+    detenerVoz();
+    document.getElementById('btnVoz').innerHTML = conVoz ? 'Sonido: ACTIVADO' : 'Sonido: SILENCIADO';
+    if (conVoz) {
+      hablar('Sonido activado.');
+    } else {
+      reanudarMicrofonosSiCorresponde();
+    }
+  } catch (e) {}
+}
+
+function limpiarChat() {
+  try {
+    document.getElementById('chat').innerHTML = '';
+    try { localStorage.removeItem(claveStorageUsuario('aelmia_chat')); } catch (e) {}
+    try { localStorage.removeItem('aelmia_pasoCV'); } catch (e) {}
+    try { localStorage.removeItem('aelmia_pasoNegocio'); } catch (e) {}
+    try { localStorage.removeItem('aelmia_pasoEscuela'); } catch (e) {}
+    hablar(obtenerSaludoProfesional());
+  } catch (e) {}
+}
+
+function descargarChat() {
+  try {
+    let texto = document.getElementById('chat').innerText;
+    let contenido = 'AELMIA - La Casa de LIBRE\nUsuario: ' + (!esNombreGenericoOPendiente(nombreReal) ? nombreReal : 'Invitado') + '\n\n' + texto;
+    let blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+    let a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'AELMIA-conversacion.txt';
+    a.click();
+    hablar('Listo, te descargué la conversación.');
+    setTimeout(function() {
+      try { window.print(); } catch (e) {}
+    }, 800);
+  } catch (e) {}
+}
+
+function verFotoGrande(src) {
+  try {
+    document.getElementById('modalImg').src = src;
+    document.getElementById('modalFoto').style.display = 'flex';
+  } catch (e) {}
+}
+
+function grabarAudio() {
+  try {
+    let btn = document.getElementById('btnMic');
+    let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Rec) {
+      hablar('Tu navegador no admite dictado por voz acá. Probá en Chrome.');
+      return;
+    }
+    if (!grabando) {
+      grabando = true;
+      btn.classList.add('grabando');
+      hablar('Te escucho. Hablá tranquilo.');
+    } else {
+      grabando = false;
+      btn.classList.remove('grabando');
+      detenerReconocimientoChatSeguro();
+    }
+  } catch (e) {}
+}
+
+function iniciarReconocimientoChat() {
+  try {
+    if (!grabando || hablandoAhora || colaVoz.length || orbActivo || reconocimiento || llamadaEnCurso) {
+      return;
+    }
+    let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Rec) return;
+    let rec = new Rec();
+    reconocimiento = rec;
+    rec.lang = 'es-AR';
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+
+    rec.onresult = function(e) {
+      try {
+        if (hablandoAhora || orbActivo) return;
+        let txt = e.results[e.results.length - 1][0].transcript;
+        if (!txt || !txt.trim()) return;
+        detenerReconocimientoChatSeguro();
+        document.getElementById('texto').value = txt;
+        preguntar();
+      } catch (err) {}
+    };
+
+    rec.onerror = function() {
+      if (reconocimiento === rec) reconocimiento = null;
+    };
+
+    rec.onend = function() {
+      if (reconocimiento === rec) reconocimiento = null;
+      if (grabando && !hablandoAhora && !colaVoz.length && !orbActivo && !llamadaEnCurso) {
+        if (chatRecTimer) clearTimeout(chatRecTimer);
+        chatRecTimer = setTimeout(function() {
+          if (grabando && !hablandoAhora && !orbActivo && !llamadaEnCurso) {
+            iniciarReconocimientoChat();
+          }
+        }, 650);
+      } else if (!grabando) {
+        try { document.getElementById('btnMic').classList.remove('grabando'); } catch (e) {}
+      }
+    };
+
+    try {
+      rec.start();
+    } catch (e) {
+      reconocimiento = null;
+    }
+  } catch (err) {}
+}
+
+async function buscarNoticias(temaCrudo) {
+  try {
+    let tema = String(temaCrudo || '').trim();
+    let mesDetectado = '';
+    let meses = { 'enero': 1, 'febrero': 2, 'marzo': 3, 'abril': 4, 'mayo': 5, 'junio': 6, 'julio': 7, 'agosto': 8, 'septiembre': 9, 'octubre': 10, 'noviembre': 11, 'diciembre': 12 };
+    for (let k in meses) {
+      if (tema.toLowerCase().includes(k)) mesDetectado = String(meses[k]);
+    }
+    let mMes = tema.match(/mes\s*(\d+)/i);
+    if (mMes) mesDetectado = mMes[1];
+    tema = tema.replace(/quiero que me digas cual es la ultima noticia de/i, '').replace(/quiero ver las noticias de/i, '').replace(/dame las noticias de/i, '').replace(/noticias de/i, '').replace(/del mes \d+/gi, '').replace(/mes \d+/gi, '').replace(/enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre/gi, '').replace(/\?/g, '').trim();
+    if (!tema || tema.length < 2) tema = 'Argentina';
+    hablar('Dale, te abro Noticias y busco las 10 más recientes de ' + tema + '...');
+    document.getElementById('panelNoticias').style.display = 'block';
+    if (mesDetectado) document.getElementById('selMes').value = mesDetectado;
+    setTimeout(function() { buscarNoticiasOrdenadas(); }, 500);
+  } catch (e) {}
+}
+
+async function buscarClima(cruda) {
+  try {
+    let ciudad = String(cruda || '').trim().replace(/clima en/i, '').replace(/clima de/i, '').replace(/clima/i, '').replace(/tiempo en/i, '').replace(/ahora/i, '').replace(/\?/g, '').trim();
+    if (!ciudad || ciudad.length < 2) ciudad = 'Córdoba';
+    hablar('Buscando el clima actual en ' + ciudad + '...');
+    let g = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(ciudad) + '&count=1&language=es&format=json');
+    let gd = await g.json();
+    if (!gd.results || !gd.results.length) {
+      hablar('No encontré la ciudad ' + ciudad + '.');
+      return;
+    }
+    let lugar = gd.results[0];
+    let r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lugar.latitude + '&longitude=' + lugar.longitude + '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=auto');
+    let d = await r.json();
+    let temp = d.current.temperature_2m;
+    let hum = d.current.relative_humidity_2m;
+    let viento = d.current.wind_speed_10m;
+    let cod = d.current.weather_code;
+    let est = cod == 0 ? 'Despejado' : cod < 3 ? 'Mayormente despejado' : cod < 50 ? 'Nublado' : cod < 70 ? 'Lluvia' : cod < 80 ? 'Lluvia fuerte' : 'Tormenta';
+    hablar('En ' + lugar.name + ' ahora hace ' + temp + ' grados, el cielo está ' + est + ', la humedad es del ' + hum + '% y el viento corre a ' + viento + ' kilómetros por hora.');
+  } catch (e) {
+    hablar('No pude consultar el clima en este momento, probá de nuevo.');
+  }
+}
+
+function buscarYouTube(tema) {
+  try {
+    let q = String(tema || '').replace(/youtube/gi, '').replace(/pasame/gi, '').replace(/mostrame/gi, '').replace(/temas de/gi, '').replace(/tema de/gi, '').replace(/video de/gi, '').trim();
+    if (!q) q = 'Música relajante';
+    toggleBarraMusica(true);
+    buscarMusicaYouTube(q);
+    hablar('Listo, te abrí ' + q + ' con video en YouTube acá adentro.');
+  } catch (e) {}
+}
+
+function generarImagen(pr, esPro) {
+  try {
+    let pf = String(pr || '').trim() + ', a color, alta calidad, hermoso, detallado';
+    if (esPro) pf += ', ultra alta calidad, 4K, PRO';
+    let url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(pf) + '?width=' + (esPro ? '1536' : '1024') + '&height=' + (esPro ? '1536' : '1024') + '&seed=' + Math.floor(Math.random() * 99999) + '&nologo=true';
+    let id = 'img_' + Date.now();
+    document.getElementById('chat').innerHTML += '<div class="msgLibre"><b>LIBRE:</b> Acá está tu imagen.</div><p id="' + id + '">Generando tu imagen...</p>';
+    document.getElementById('chat').scrollTop = 99999;
+    guardarChat();
+    let img = new Image();
+    img.onload = function() {
+      let el = document.getElementById(id);
+      if (el) {
+        el.innerHTML = '<img class="fotoGrande" src="' + url + '" onclick="verFotoGrande(this.src)" alt="Imagen generada"><br><a href="' + url + '" download="imagen-aelmia.jpg" target="_blank" style="color:#7aa2ff">Descargar imagen</a>';
+      }
+      guardarChat();
+    };
+    img.onerror = function() {
+      let el = document.getElementById(id);
+      if (el) el.innerHTML = 'No pude generar la imagen, probá de nuevo en unos segundos.';
+    };
+    img.src = url;
+  } catch (e) {}
+}
+
+function subirFotoChat(e) {
+  try {
+    let f = e.target.files[0];
+    if (!f) return;
+    let r = new FileReader();
+    r.onload = function(ev) {
+      let img = new Image();
+      img.onload = function() {
+        fotoOriginal = img;
+        fotoEditorImg = img;
+        document.getElementById('chat').innerHTML += '<div class="msgUser"><b>' + (!esNombreGenericoOPendiente(nombreReal) ? nombreReal : 'Tú') + ':</b><br><img class="fotoGrande" src="' + ev.target.result + '" onclick="verFotoGrande(this.src)" alt="Tu foto"></div>';
+        document.getElementById('chat').scrollTop = 99999;
+        guardarChat();
+        hablar('Ya recibí tu foto. Te abrí el Editor PRO para que elijas el efecto que más te guste.');
+        document.getElementById('panelEditor').style.display = 'block';
+        let el = document.getElementById('imgEditor');
+        el.src = ev.target.result;
+        el.style.display = 'block';
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f);
+    e.target.value = '';
+  } catch (err) {}
+}
+
+function rapido(t) {
+  try {
+    if (!cuenta) {
+      mostrarLogin();
+      return;
+    }
+    document.getElementById('texto').value = t;
+    preguntar();
+  } catch (e) {}
+}
+
+async function preguntar() {
+  try {
+    if (!cuenta) {
+      mostrarLogin();
+      return;
+    }
+    let m = document.getElementById('texto').value.trim();
+    if (!m) return;
+    let ml = normalizar(m);
+    turnosConversacion++;
+    const nomDetectado = extraerNombreDeMensaje(m);
+    if (nomDetectado) registrarNombreDetectado(nomDetectado);
+
+    try { document.getElementById('sugerencias').style.display = 'none'; } catch (e) {}
+    let chatEl = document.getElementById('chat');
+    if (chatEl) {
+      chatEl.innerHTML += '<div class="msgUser"><b>' + (!esNombreGenericoOPendiente(nombreReal) ? nombreReal : 'Tú') + ':</b> ' + m + '</div>';
+      chatEl.scrollTop = 99999;
+    }
+    document.getElementById('texto').value = '';
+    guardarChat();
+    guardarMemoria(m);
+
+    if (ml.includes('vaciar chat') || ml.includes('limpiar chat')) {
+      limpiarChat();
+      return;
+    }
+    if (ml.includes('limpiar memoria')) {
+      limpiarMemoriaTotal();
+      return;
+    }
+    if (ml.includes('abrir admin')) {
+      mostrarPanelAdmin();
+      hablar('Abriendo el panel de administración.');
+      return;
+    }
+    if (ml.includes('quien sos') || ml.includes('que podes hacer')) {
+      hablar(obtenerSaludoProfesional());
+      return;
+    }
+
+    // Llamadas habilitadas cuando se escribe en el chat libre
+    if (pendienteConfirmarLlamada || esIntencionDeLlamada(ml)) {
+      agregarMemoria('user', m);
+      manejarSolicitudLlamadaChatLibre(m);
+      return;
+    }
+
+    // Música y video en YouTube dentro de LIBRE
+    if (esperandoConfirmacionMusica || detectarIntencionMusical(m)) {
+      agregarMemoria('user', m);
+      procesarFlujoMusical(m, false);
+      return;
+    }
+
+    if (ml.includes('adiccion') || ml.includes('droga') || ml.includes('fumo') || ml.includes('quiero dejar') || ml.includes('morir') || ml.includes('matarme') || ml.includes('suicidio') || ml.includes('necesito ayuda') || ml.includes('me siento mal')) {
+      hablar('Gracias por confiar en mí. No estás solo, estoy acá para escucharte. Si es urgente, llamá al 911. Si te sentís muy mal, llamá gratis al 135 en Argentina. Contame qué te pasa, vamos paso a paso.');
+      return;
+    }
+
+    if (ml.includes('youtube') || ml.includes('pasame temas')) {
+      buscarYouTube(m);
+      return;
+    }
+
+    if (ml.includes('soy un negocio') || ml.includes('tengo un negocio') || ml.includes('quiero vender') || localStorage.getItem('aelmia_pasoNegocio')) {
+      let paso = localStorage.getItem('aelmia_pasoNegocio') || '0';
+      if (ml.includes('soy un negocio') || ml.includes('tengo un negocio')) paso = '0';
+      if (paso === '0') {
+        localStorage.setItem('aelmia_pasoNegocio', '1');
+        hablar('Vamos con tu negocio. Decime: ¿Cómo se llama tu negocio?');
+        return;
+      }
+      if (paso === '1') {
+        localStorage.setItem('aelmia_neg_nombre', m);
+        localStorage.setItem('aelmia_pasoNegocio', '2');
+        hablar('Genial, ' + m + '. ¿Qué productos o servicios ofrecés?');
+        return;
+      }
+      if (paso === '2') {
+        localStorage.setItem('aelmia_neg_que', m);
+        localStorage.setItem('aelmia_pasoNegocio', '3');
+        hablar('Perfecto. ¿Qué precios manejás y en qué ciudad estás?');
+        return;
+      }
+      if (paso === '3') {
+        let nn = localStorage.getItem('aelmia_neg_nombre') || '';
+        let qq = localStorage.getItem('aelmia_neg_que') || '';
+        localStorage.setItem('aelmia_pasoNegocio', '0');
+        hablar('Listo. Perfil AELMIA NEGOCIOS para ' + nn + ': Ofrecemos ' + qq + '. ' + m + '. Saludo automático: Hola, bienvenido a ' + nn + ', ¿en qué te podemos ayudar?');
+        return;
+      }
+    }
+
+    if (ml.includes('soy una escuela') || ml.includes('soy escuela') || localStorage.getItem('aelmia_pasoEscuela')) {
+      let paso = localStorage.getItem('aelmia_pasoEscuela') || '0';
+      if (ml.includes('soy una escuela') || ml.includes('soy escuela')) paso = '0';
+      if (paso === '0') {
+        localStorage.setItem('aelmia_pasoEscuela', '1');
+        hablar('Vamos con tu escuela. ¿Cómo se llama la institución?');
+        return;
+      }
+      if (paso === '1') {
+        localStorage.setItem('aelmia_esc_nombre', m);
+        localStorage.setItem('aelmia_pasoEscuela', '2');
+        hablar('Genial. ¿En qué materia necesitás apoyo?');
+        return;
+      }
+      if (paso === '2') {
+        let ne = localStorage.getItem('aelmia_esc_nombre') || '';
+        localStorage.setItem('aelmia_pasoEscuela', '0');
+        hablar('Listo. AELMIA ESCUELAS para ' + ne + ': Te acompaño con ' + m + '. ¿Qué tema o tarea tenés hoy?');
+        return;
+      }
+    }
+
+    if (ml.includes('haceme un cv') || ml.includes('hacer cv') || localStorage.getItem('aelmia_pasoCV')) {
+      let paso = localStorage.getItem('aelmia_pasoCV') || '0';
+      if (ml.includes('haceme un cv') || ml.includes('hacer cv')) paso = '0';
+      if (paso === '0') {
+        localStorage.setItem('aelmia_pasoCV', '1');
+        hablar('Dale, armemos tu CV profesional. ¿Cuál es tu nombre completo?');
+        return;
+      }
+      if (paso === '1') {
+        localStorage.setItem('aelmia_cv_nombre', m);
+        localStorage.setItem('aelmia_pasoCV', '2');
+        hablar('Perfecto, ' + m + '. ¿A qué puesto o trabajo te postulás?');
+        return;
+      }
+      if (paso === '2') {
+        localStorage.setItem('aelmia_cv_trabajo', m);
+        localStorage.setItem('aelmia_pasoCV', '3');
+        hablar('Muy bien. Contame tu experiencia o habilidades principales.');
+        return;
+      }
+      if (paso === '3') {
+        localStorage.setItem('aelmia_pasoCV', '0');
+        hablar('Listo, acá tenés el borrador de tu CV:\nNombre: ' + localStorage.getItem('aelmia_cv_nombre') + '\nObjetivo laboral: ' + localStorage.getItem('aelmia_cv_trabajo') + '\nHabilidades y experiencia: ' + m + '\n¿Querés que lo desarrolle más completo?');
+        return;
+      }
+    }
+
+    if (ml.includes('foto') || ml.includes('imagen')) {
+      if (ml.includes('genera') || ml.includes('crea') || ml.includes('hazme')) {
+        generarImagen(m, false);
+        return;
+      }
+      document.getElementById('panelEditor').style.display = 'block';
+      hablar('Te abrí el Editor PRO. Subí tu foto y elegí el efecto que prefieras.');
+      return;
+    }
+
+    if (ml.includes('clima') || ml.includes('tiempo')) {
+      buscarClima(m);
+      return;
+    }
+
+    if (ml.includes('noticia') || ml.includes('ultimo momento') || ml.includes('robo') || ml.includes('que paso')) {
+      buscarNoticias(m);
+      return;
+    }
+
+    if (ml.includes('trabajo') || ml.includes('facu') || ml.includes('universidad')) {
+      let idS = 'chat-stream-' + Date.now();
+      if (chatEl) {
+        chatEl.innerHTML += '<div class="msgLibre" id="' + idS + '"><b>LIBRE:</b> </div>';
+        chatEl.scrollTop = 99999;
+      }
+      let r = await preguntarGeminiStreaming('Hacé la PARTE 1 de un trabajo académico sobre: ' + m + '. Introducción, Desarrollo y Conclusión, bien fundamentado.', function(chunk, total) {
+        try {
+          let el = document.getElementById(idS);
+          if (el) el.innerHTML = '<b>LIBRE:</b> ' + total;
+        } catch (e) {}
+      }, true);
+      if (!r) {
+        let el2 = document.getElementById(idS);
+        if (el2) el2.innerHTML = '<b>LIBRE:</b> Error de conexión: ' + (ultimoErrorGemini || 'verificá tu clave de API.');
+        return;
+      }
+      const finalTxt = anexarIntrigaNombreSiCorresponde(r);
+      let elFinalTrab = document.getElementById(idS);
+      if (elFinalTrab && finalTxt !== r) elFinalTrab.innerHTML = '<b>LIBRE:</b> ' + finalTxt;
+      agregarMemoria('user', m);
+      agregarMemoria('model', finalTxt);
+      guardarChat();
+      encolarVoz(finalTxt, null);
+      return;
+    }
+
+    if (claveGemini) {
+      let idS2 = 'chat-stream-' + Date.now();
+      if (chatEl) {
+        chatEl.innerHTML += '<div class="msgLibre" id="' + idS2 + '"><b>LIBRE:</b> </div>';
+        chatEl.scrollTop = 99999;
+      }
+      let buf = '';
+      let r = await preguntarGeminiStreaming(m, function(chunk, total) {
+        try {
+          let el = document.getElementById(idS2);
+          if (el) {
+            el.innerHTML = '<b>LIBRE:</b> ' + total;
+            let c = document.getElementById('chat');
+            if (c) c.scrollTop = 99999;
+          }
+          buf += chunk;
+          let idx = buf.lastIndexOf('. ');
+          if (idx > 80) {
+            let frase = buf.slice(0, idx + 1);
+            buf = buf.slice(idx + 1);
+            encolarVoz(frase, null);
+          }
+        } catch (e) {}
+      }, false);
+      if (r) {
+        const finalResp = anexarIntrigaNombreSiCorresponde(r);
+        let elFinal = document.getElementById(idS2);
+        if (elFinal && finalResp !== r) {
+          elFinal.innerHTML = '<b>LIBRE:</b> ' + finalResp;
+        }
+        if (finalResp.startsWith(r) && finalResp.length > r.length) {
+          buf += finalResp.slice(r.length);
+        }
+        if (buf.trim()) encolarVoz(buf, null);
+        agregarMemoria('user', m);
+        agregarMemoria('model', finalResp);
+        guardarChat();
+        return;
+      }
+      let elErr = document.getElementById(idS2);
+      if (elErr) {
+        elErr.innerHTML = '<b>LIBRE:</b> Error de conexión: ' + (ultimoErrorGemini || 'revisá tu clave de API en el panel de administración.');
+      }
+      return;
+    }
+
+    hablar(anexarIntrigaNombreSiCorresponde('Te escucho. Recordá ingresar tu clave de API de Gemini en el panel de administración para activar todas mis respuestas.'));
+  } catch (e) {}
+}
+</script>
+</body>
+</html>
