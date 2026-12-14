@@ -1031,6 +1031,7 @@ let orbHablando = false;
 let orbMemoria = [];
 let orbProcesando = false;
 let orbTimer = null;
+let orbCiclosVacios = 0;
 let callbackAlTerminarColaVoz = null;
 let ultimoTemaMusica = '';
 let listaMusica = [];
@@ -1141,7 +1142,7 @@ function pausarMicrofonosMientrasHabla() {
  orbReconocimiento.onend = null;
  orbReconocimiento.onerror = null;
  orbReconocimiento.onresult = null;
- try { orbReconocimiento.stop(); } catch (e) {}
+ try { orbReconocimiento.abort(); } catch (e) {}
  orbReconocimiento = null;
  }
  if (chatRecTimer) {
@@ -1152,7 +1153,7 @@ function pausarMicrofonosMientrasHabla() {
  reconocimiento.onend = null;
  reconocimiento.onerror = null;
  reconocimiento.onresult = null;
- try { reconocimiento.stop(); } catch (e) {}
+ try { reconocimiento.abort(); } catch (e) {}
  reconocimiento = null;
  }
  } catch (e) {}
@@ -1160,22 +1161,21 @@ function pausarMicrofonosMientrasHabla() {
 
 function reanudarMicrofonosDespuesDeHablar() {
  try {
+ orbCiclosVacios = 0;
  if (orbActivo && !orbProcesando && !hablandoAhora && colaVoz.length === 0) {
  if (orbTimer) clearTimeout(orbTimer);
  orbTimer = setTimeout(function() {
  if (orbActivo && !hablandoAhora && !orbProcesando && colaVoz.length === 0) {
- orbReconocimiento = null;
  escucharOrb();
  }
- }, 550);
+ }, 750);
  } else if (grabando && !hablandoAhora && colaVoz.length === 0) {
  if (chatRecTimer) clearTimeout(chatRecTimer);
  chatRecTimer = setTimeout(function() {
  if (grabando && !hablandoAhora && colaVoz.length === 0) {
- reconocimiento = null;
  iniciarReconocimientoChat();
  }
- }, 550);
+ }, 750);
  }
  } catch (e) {}
 }
@@ -1210,6 +1210,7 @@ function detenerOrbSolo() {
  orbActivo = false;
  orbHablando = false;
  orbProcesando = false;
+ orbCiclosVacios = 0;
  callbackAlTerminarColaVoz = null;
  pausarMicrofonosMientrasHabla();
  detenerVoz();
@@ -1225,6 +1226,7 @@ function callarOrb() {
  detenerVoz();
  orbHablando = false;
  orbProcesando = false;
+ orbCiclosVacios = 0;
  callbackAlTerminarColaVoz = null;
  setOrb('escuchando');
  let tr = document.getElementById('orbSoloTranscripcion');
@@ -1668,13 +1670,25 @@ function programarReinicioOrb(demora) {
  try {
  if (orbTimer) {
  clearTimeout(orbTimer);
+ orbTimer = null;
+ }
+ if (!orbActivo || orbHablando || orbProcesando || hablandoAhora || colaVoz.length > 0) {
+ return;
+ }
+ if (orbCiclosVacios >= 3) {
+ setOrb('idle');
+ let ts = document.getElementById('orbSoloTexto');
+ if (ts) {
+ ts.innerText = 'Tocá el círculo cuando quieras hablar.';
+ }
+ return;
  }
  orbTimer = setTimeout(function() {
  if (orbActivo && !orbHablando && !orbProcesando && !hablandoAhora && colaVoz.length === 0) {
  orbReconocimiento = null;
  escucharOrb();
  }
- }, demora || 800);
+ }, demora || 1600);
  } catch (e) {}
 }
 
@@ -1684,13 +1698,8 @@ function escucharOrb() {
  return;
  }
  if (orbReconocimiento) {
- try {
- orbReconocimiento.onend = null;
- orbReconocimiento.onerror = null;
- orbReconocimiento.onresult = null;
- orbReconocimiento.stop();
- } catch (e) {}
- orbReconocimiento = null;
+ setOrb('escuchando');
+ return;
  }
  let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
  if (!Rec) {
@@ -1704,8 +1713,12 @@ function escucharOrb() {
  rec.interimResults = false;
  rec.continuous = false;
 
+ let recibioResultado = false;
+
  rec.onresult = function(e) {
  try {
+ recibioResultado = true;
+ orbCiclosVacios = 0;
  if (!orbActivo || orbHablando || orbProcesando || hablandoAhora) {
  return;
  }
@@ -1754,12 +1767,15 @@ function escucharOrb() {
  }
  let errName = ev && ev.error ? ev.error : '';
  if (errName === 'not-allowed' || errName === 'service-not-allowed' || errName === 'audio-capture') {
+ orbCiclosVacios = 99;
  orbActivo = false;
  setOrb('idle');
  let ts = document.getElementById('orbSoloTexto');
  if (ts) {
- ts.innerText = 'Revisá el permiso del micrófono en el navegador.';
+ ts.innerText = 'Permiso de micrófono bloqueado o no disponible.';
  }
+ } else if (!recibioResultado) {
+ orbCiclosVacios++;
  }
  };
 
@@ -1767,8 +1783,11 @@ function escucharOrb() {
  if (orbReconocimiento === rec) {
  orbReconocimiento = null;
  }
+ if (!recibioResultado && !orbProcesando) {
+ orbCiclosVacios++;
+ }
  if (orbActivo && !orbHablando && !orbProcesando && !hablandoAhora && colaVoz.length === 0) {
- programarReinicioOrb(900);
+ programarReinicioOrb(1600);
  }
  };
 
@@ -1776,7 +1795,8 @@ function escucharOrb() {
  rec.start();
  } catch (e) {
  orbReconocimiento = null;
- programarReinicioOrb(1100);
+ orbCiclosVacios++;
+ programarReinicioOrb(1800);
  }
  } catch (e) {}
 }
@@ -2205,6 +2225,7 @@ function iniciarOrbSolo() {
  return;
  }
  desbloquearAudioNavegador();
+ orbCiclosVacios = 0;
  if (orbActivo) {
  if (!hablandoAhora && colaVoz.length === 0 && !orbProcesando) {
  escucharOrb();
@@ -2771,15 +2792,6 @@ function iniciarReconocimientoChat() {
  if (!grabando || hablandoAhora) {
  return;
  }
- if (reconocimiento) {
- try {
- reconocimiento.onend = null;
- reconocimiento.onerror = null;
- reconocimiento.onresult = null;
- reconocimiento.stop();
- } catch (e) {}
- reconocimiento = null;
- }
  let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
  if (!Rec) {
  return;
@@ -2801,9 +2813,16 @@ function iniciarReconocimientoChat() {
  } catch (err) {}
  };
 
- rec.onerror = function() {
+ rec.onerror = function(ev) {
  if (reconocimiento === rec) {
  reconocimiento = null;
+ }
+ let errName = ev && ev.error ? ev.error : '';
+ if (errName === 'not-allowed' || errName === 'service-not-allowed' || errName === 'audio-capture') {
+ grabando = false;
+ try {
+ document.getElementById('btnMic').classList.remove('grabando');
+ } catch (e) {}
  }
  };
 
@@ -2817,7 +2836,7 @@ function iniciarReconocimientoChat() {
  if (grabando && !hablandoAhora) {
  iniciarReconocimientoChat();
  }
- }, 600);
+ }, 900);
  } else if (!grabando) {
  try {
  document.getElementById('btnMic').classList.remove('grabando');
